@@ -273,7 +273,7 @@ const DEFAULT_CONDITIONS = () => [
 const DEFAULT_SETTINGS = () => ({
   tagline:'Muebles, diseño y decoración',
   nextNum:1700,
-  sellers:['Mili', 'Vane', 'Nori', 'Ceci', 'Rochi'],
+  sellers:['Vanesa', 'Cecilia', 'Nora', 'Milagros', 'Rosario'],
   followDays:2,
   templates:[
     { name:'Primer mensaje', text:'Hola {nombre}, ¿cómo estás? Soy {vendedora}, de La Ferme. Te escribo por el presupuesto N° {numero} ({producto}). ¿Pudiste verlo? Si tenés alguna duda, te ayudo.' },
@@ -309,6 +309,15 @@ let APP = { settings:null, budget:null, history:[] };
 try { const j = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); if (j) APP = { ...APP, ...j }; } catch(_) {}
 APP.settings = { ...DEFAULT_SETTINGS(), ...(APP.settings || {}) };
 if (!APP.budget) APP.budget = newBudget();
+// Nombres de vendedoras: pasa los apodos anteriores a los nombres completos
+const RENAME = { Mili:'Milagros', Vane:'Vanesa', Nori:'Nora', Ceci:'Cecilia', Rochi:'Rosario' };
+const fullName = n => RENAME[n] || n;
+(function(){
+  const st = APP.settings, old = ['Mili', 'Vane', 'Nori', 'Ceci', 'Rochi'];
+  if (Array.isArray(st.sellers)) st.sellers = st.sellers.length === old.length && st.sellers.every(n => old.includes(n))
+    ? ['Vanesa', 'Cecilia', 'Nora', 'Milagros', 'Rosario'] : [...new Set(st.sellers.map(fullName))];
+  if (APP.me) APP.me = fullName(APP.me);
+})();
 let B = APP.budget;
 const fixStatus = b => (b.items || []).forEach(it => { if (/^stock$/i.test(String(it.status || '').trim())) it.status = 'En stock'; });
 fixStatus(B); (APP.history || []).forEach(h => fixStatus(h.budget));
@@ -992,7 +1001,7 @@ function fillTpl(t, x){
   return String(t || '').replace(/\{nombre\}/g, firstName(x.client)).replace(/\{numero\}/g, x.num || '')
     .replace(/\{producto\}/g, shortItem(x.firstItem) || 'los muebles').replace(/\{vendedora\}/g, APP.me || '');
 }
-const normSum = x => ({ status:'enviado', nextContact:'', owner:'', contacts:0, phone:'', notes:'', firstItem:'', ...x });
+const normSum = x => { const y = { status:'enviado', nextContact:'', owner:'', contacts:0, phone:'', notes:'', firstItem:'', ...x }; y.owner = fullName(y.owner); return y; };
 const isOpen = x => x.status === 'enviado' || x.status === 'seguimiento';
 const isDue = x => isOpen(x) && x.nextContact && daysFrom(x.nextContact) <= 0;
 
