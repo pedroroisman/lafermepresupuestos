@@ -10,6 +10,7 @@
 //   POST /api/budgets?action=save              → guarda/actualiza los datos (y asigna número)
 //   POST /api/budgets?action=pdf               → guarda el PDF de un presupuesto
 //   POST /api/budgets?action=setnext           → cambia el próximo número
+//   POST /api/budgets?action=stats             → resumen del mes (pide RESUMEN_USER / RESUMEN_PASSWORD)
 //   POST /api/budgets?action=crm               → seguimiento: estado, próximo contacto, contactos, WhatsApp, notas
 
 const START = 1700;
@@ -86,10 +87,38 @@ const summaryOf = r => {
     id: r.id, num: r.num, client: r.client, date: r.date, total: r.total, branch: r.branch, items: r.itemsCount,
     savedAt: r.savedAt, createdAt: r.createdAt, hasPdf: !!r.pdfUrl,
     phone: b.phone || '', status: c.status || 'enviado', nextContact: c.nextContact || '', owner: c.owner || '',
-    lostReason: c.lostReason || '', contacts: contacts.length, lastContact: last ? last.at : 0,
+    lostReason: c.lostReason || '', stage: c.stage || '', delivery: c.delivery || '', soldAt: c.soldAt || '', lostAt: c.lostAt || '', contacts: contacts.length, followups: contacts.filter(x => x.kind === 'whatsapp').length, lastContact: last ? last.at : 0,
     firstItem: first ? String(first.desc || '').slice(0, 90) : '', notes: String(b.clientNotes || '').slice(0, 240),
   };
 };
+
+// ---------- Resumen mensual (privado) ----------
+function safeEqual(a, b) {
+  a = String(a || ''); b = String(b || '');
+  let r = a.length ^ b.length;
+  for (let i = 0; i < Math.max(a.length, b.length); i++) r |= (a.charCodeAt(i) || 0) ^ (b.charCodeAt(i) || 0);
+  return r === 0;
+}
+async function monthStats(month) {
+  const flat = await redis(['HGETALL', KEY.sum]) || [];
+  const all = [];
+  for (let i = 0; i < flat.length; i += 2) { try { all.push(JSON.parse(flat[i + 1])); } catch (_) {} }
+  const ym = ts => { if (!ts) return ''; const d = new Date(+ts - 3 * 3600e3); return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`; }; // hora de Argentina
+  const sent = all.filter(x => ym(x.createdAt) === month);
+  const sold = all.filter(x => x.status === 'vendido' && (x.soldAt ? String(x.soldAt).startsWith(month) : ym(x.savedAt) === month));
+  const open = sent.filter(x => !x.status || x.status === 'enviado' || x.status === 'seguimiento');
+  const lost = sent.filter(x => x.status === 'perdido');
+  const reasons = {}; lost.forEach(x => { const k = x.lostReason || 'Sin motivo'; reasons[k] = (reasons[k] || 0) + 1; });
+  const sellers = {};
+  const row = n => (sellers[n] = sellers[n] || { name: n, sent: 0, sentSold: 0, sold: 0, amount: 0 });
+  sent.forEach(x => { const r = row(x.owner || 'Sin asignar'); r.sent++; if (x.status === 'vendido') r.sentSold++; });
+  sold.forEach(x => { const r = row(x.owner || 'Sin asignar'); r.sold++; r.amount += +x.total || 0; });
+  return {
+    month, sent: sent.length, sold: sold.length, soldAmount: sold.reduce((a, x) => a + (+x.total || 0), 0),
+    cohortSold: sent.filter(x => x.status === 'vendido').length, open: open.length, lost: lost.length,
+    reasons, sellers: Object.values(sellers),
+  };
+}
 
 async function nextNumber() {
   const n = parseInt(await redis(['GET', KEY.counter]), 10);
@@ -224,7 +253,7 @@ module.exports = async (req, res) => {
         const rec = JSON.parse(raw), b = rec.budget = rec.budget || {};
         const c = b.crm = b.crm || { status: 'enviado', contacts: [] };
         const patch = body.patch || {};
-        for (const k of ['status', 'nextContact', 'owner', 'lostReason']) if (k in patch) c[k] = String(patch[k] ?? '').slice(0, 80);
+        for (const k of ['status', 'nextContact', 'owner', 'lostReason', 'stage', 'delivery', 'soldAt', 'lostAt']) if (k in patch) c[k] = String(patch[k] ?? '').slice(0, 80);
         if (body.contact) {
           c.contacts = c.contacts || [];
           c.contacts.push({ at: Date.now(), by: String(body.contact.by || '').slice(0, 40), kind: String(body.contact.kind || 'nota').slice(0, 20), note: String(body.contact.note || '').slice(0, 600) });
@@ -238,6 +267,17 @@ module.exports = async (req, res) => {
           ['HSET', KEY.sum, id, JSON.stringify(summaryOf(rec))],
         ]);
         return res.status(200).json({ summary: summaryOf(rec), crm: c, phone: b.phone || '', clientNotes: b.clientNotes || '' });
+      }
+
+      if (action === 'stats') {
+        const user = process.env.RESUMEN_USER || 'admin', pass = process.env.RESUMEN_PASSWORD;
+        if (!pass) return res.status(503).json({ error: 'Falta configurar RESUMEN_PASSWORD en Vercel (Environment Variables).' });
+        if (!safeEqual(body.user, user) || !safeEqual(body.password, pass)) {
+          await new Promise(r => setTimeout(r, 900));   // frena intentos al azar
+          return res.status(401).json({ error: 'Usuario o contraseña incorrectos.' });
+        }
+        const month = /^\d{4}-\d{2}$/.test(body.month || '') ? body.month : new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 7);
+        return res.status(200).json(await monthStats(month));
       }
 
       if (action === 'setnext') {
