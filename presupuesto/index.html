@@ -187,6 +187,27 @@
   .btn.wa{background:#1F7A4D;border-color:#1F7A4D;color:#fff}
   .btn.wa:hover{background:#17603C}
   .btn.wa:disabled{background:#9DBFAE;border-color:#9DBFAE}
+  .crow-acts .btn.big{font-size:17px;min-height:52px;padding:12px 20px;border-radius:9px}
+  .crow-acts.main{align-items:center}
+  .morebtn{background:none;border:0;color:var(--label);font:500 15px var(--sans);text-decoration:underline;padding:8px;cursor:pointer;margin-left:auto}
+  .sum-nav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+  .sum-nav h2{font:400 26px var(--serif)}
+  .sum-nav .btn{font-size:15px;min-height:42px;padding:9px 16px;border-radius:7px;border:1.5px solid var(--field);background:#fff}
+  .sum-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:14px}
+  .sc{background:#fff;border:1px solid #DDD5C8;border-radius:12px;padding:18px 20px}
+  .sc .v{font:600 30px var(--sans);margin-bottom:4px}
+  .sc.ok .v{color:#2E6B2A}
+  .sc .l{font-size:15px;color:var(--label);line-height:1.35}
+  .sum-box{background:#fff;border:1px solid #DDD5C8;border-radius:12px;padding:18px 20px;margin-bottom:14px}
+  .sum-box h3{font:600 17px var(--sans);margin-bottom:12px}
+  .sum-box .hint{font-size:14px;color:var(--label);margin-top:10px}
+  .bars div{display:grid;grid-template-columns:140px 1fr 40px;gap:10px;align-items:center;margin-bottom:8px;font-size:15px}
+  .bars i{display:block;height:16px;border-radius:8px;min-width:3px}
+  .bars b{font-weight:600;text-align:right}
+  .sum-t{width:100%;border-collapse:collapse;font-size:16px}
+  .sum-t th{text-align:right;font-weight:500;color:var(--label);font-size:14px;padding:6px 8px;border-bottom:1px solid #E5DED2}
+  .sum-t td{text-align:right;padding:9px 8px;border-bottom:1px solid #F0EBE3}
+  .sum-t td:first-child,.sum-t th:first-child{text-align:left;font-weight:600}
   .btn.sold{border-color:#2E6B2A!important;color:#2E6B2A}
   .crm-panel{margin-top:14px;padding:16px;border-radius:10px;background:#F8F4EE;border:1.5px solid #E5DCCD}
   .crm-panel h3{font:600 16px var(--sans);margin-bottom:10px}
@@ -209,6 +230,22 @@
   .modal .who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
   .modal .who button{font:600 18px var(--sans);padding:16px;border-radius:10px;border:1.5px solid var(--field);background:#fff}
   .modal .who button:hover,.modal .who button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .modal .box.after{text-align:left;max-width:600px}
+  .modal .ok{font:600 17px var(--sans);color:var(--ok);margin-bottom:6px}
+  .modal .big{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+  .modal .big button{font:600 18px var(--sans);padding:16px;border-radius:10px;border:1.5px solid var(--field);background:#fff}
+  .modal .big button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .modal .rowx{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
+  .modal .rowx input{font-size:17px;padding:12px;border:1.5px solid var(--field);border-radius:8px;flex:1;min-width:180px;font-family:var(--sans)}
+  .modal .rowx .btn{font-size:16px;min-height:48px;padding:12px 18px;border-radius:8px}
+  .modal .skip{background:none;border:0;color:var(--label);font-size:16px;text-decoration:underline;margin-top:14px;cursor:pointer}
+  .modal .phone{background:#FBF1E6;border:1.5px solid #E2C9A8;border-radius:10px;padding:14px;margin-top:6px}
+  .modal .phone b{display:block;margin-bottom:8px;font-weight:600}
+  .modal .box{max-height:94vh;overflow:auto}
+  .sendinfo{background:#EEF5EC;border:1.5px solid #BFD8B8;color:#2E4F28;border-radius:10px;padding:14px 16px;font-size:16px;line-height:1.6}
+  .sendinfo .t{font-weight:600;margin-bottom:4px}
+  .sendinfo b{font-weight:600}
+  .sendinfo .file{display:inline-block;background:#fff;border-radius:6px;padding:2px 8px;margin:4px 0;font-weight:600}
   .waprev{font-size:14px;color:var(--ok);margin:-8px 0 12px}
   .waprev.bad{color:var(--err)}
   .warn{background:#FBF1E6;border:1.5px solid #E2C9A8;color:#6B4A22;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.5;margin:0 24px 14px}
@@ -244,6 +281,8 @@
 </div>
 <main class="page-crm" id="pageCrm" hidden></main>
 <div class="modal" id="whoModal" hidden></div>
+<div class="modal" id="afterModal" hidden></div>
+<div class="modal" id="dueModal" hidden></div>
 <input type="file" id="file" accept="image/*" hidden>
 
 <script>
@@ -275,6 +314,11 @@ const DEFAULT_SETTINGS = () => ({
   nextNum:1700,
   sellers:['Vanesa', 'Cecilia', 'Nora', 'Milagros', 'Rosario'],
   followDays:2,
+  sendTemplate:'Hola {nombre}, ¿cómo estás? Soy {vendedora}, de La Ferme. Te paso el presupuesto N° {numero}. Cualquier duda, escribime.',
+  postTemplates:[
+    { name:'¿Llegó todo bien?', text:'Hola {nombre}, ¿cómo estás? Soy {vendedora}, de La Ferme. Queríamos saber si llegó todo bien con {producto}. Cualquier cosa que necesites, acá estamos.' },
+    { name:'A los 30 días', text:'Hola {nombre}! Ya pasó un mes desde que recibiste {producto}. ¿Cómo quedó? Si querés mandarnos una foto en su lugar nos encantaría verla. ¡Gracias por elegirnos!' },
+  ],
   templates:[
     { name:'Primer mensaje', text:'Hola {nombre}, ¿cómo estás? Soy {vendedora}, de La Ferme. Te escribo por el presupuesto N° {numero} ({producto}). ¿Pudiste verlo? Si tenés alguna duda, te ayudo.' },
     { name:'Segundo mensaje', text:'Hola {nombre}, ¿cómo va? Quería saber si pudiste pensar el presupuesto de {producto}. Si te sirve, te mando fotos de piezas parecidas o de la madera para que la veas mejor.' },
@@ -439,9 +483,29 @@ async function serverInit(){
   } catch(_) { if (SERVER !== 'off') SERVER = 'error'; }
   renderForm(); refresh(); setupTabs();
 }
+let dueChecked = false;
+function checkDueAlert(){
+  if (dueChecked || !serverList || !APP.me || !$('#whoModal').hidden) return;
+  dueChecked = true;
+  const n = crmLists().hoy.length;
+  if (!n || (APP.dueAlertAt && Date.now() - APP.dueAlertAt < 3 * 3600e3)) return;   // como mucho cada 3 horas
+  APP.dueAlertAt = Date.now(); save();
+  const m = $('#dueModal');
+  m.innerHTML = `<div class="box"><h2>Hola ${esc(APP.me)} 👋</h2>
+    <p style="font-size:19px;color:var(--ink)">Hoy tenés <b>${n} cliente${n > 1 ? 's' : ''}</b> para escribir${n > 1 ? 'les' : 'le'}.</p>
+    <div class="rowx" style="justify-content:center"><button class="btn wa" data-act="due-go" style="font-size:18px;min-height:54px;padding:12px 28px">Ver ahora</button>
+      <button class="btn ghost" data-act="due-later" style="font-size:16px;min-height:54px">Más tarde</button></div></div>`;
+  m.hidden = false;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'due-go') { $('#dueModal').hidden = true; crmFilter = 'hoy'; APP.crmFilter = 'hoy'; save(); go('crm'); }
+  if (b.dataset.act === 'due-later') $('#dueModal').hidden = true;
+});
 async function loadList(){
   try { serverList = (await srvGet({ action:'list' })).items; serverMsg = ''; }
   catch(e) { serverMsg = e.message; }
+  setTimeout(checkDueAlert, 0);
   const box = $('#savedList'); if (box) box.innerHTML = savedListHTML();
   renderCrm(); renderTabs();
 }
@@ -652,7 +716,6 @@ function missing(){
   if (!String(B.client || '').trim()) m.push('el nombre del cliente');
   if (!String(B.num || '').trim()) m.push('el número de presupuesto');
   if (!B.items.length) m.push('al menos un producto');
-  if (SERVER === 'ok' && !waNumber(B.phone)) m.push('el WhatsApp del cliente (para poder hacerle el seguimiento)');
   B.items.forEach((it, k) => {
     const name = it.desc ? `“${it.desc.slice(0, 40)}${it.desc.length > 40 ? '…' : ''}”` : `el producto ${k + 1}`;
     if (!String(it.desc || '').trim()) m.push(`la descripción del producto ${k + 1}`);
@@ -698,15 +761,9 @@ async function download(){
       try { await srv('pdf', { id:B.serverId, pdf:doc.output('datauristring').split(',')[1] }); } catch(e) { warn = e.message; }
     }
     const open = !B.crm || B.crm.status === 'enviado' || B.crm.status === 'seguimiento';
-    if (SERVER === 'ok' && !warn && wasSaved && open) {
-      $('#warnBox').innerHTML = `<div class="warn" style="background:#EEF5EC;border-color:#BFD8B8;color:#2E4F28"><b>Presupuesto N° ${esc(B.num)} actualizado. ¿Cuándo le volvemos a escribir${B.client ? ' a ' + esc(firstName(B.client)) : ''}?</b>
-        <div class="inline" style="margin-top:10px"><button class="btn ghost" data-act="resend-next" data-d="2">En 2 días</button><button class="btn ghost" data-act="resend-next" data-d="7">En 1 semana</button>
-          <button class="btn ghost" data-act="resend-next" data-d="15">En 15 días</button>
-          <input type="date" id="rsDate" min="${isoToday()}" style="font-size:15px;padding:9px 10px;border:1.5px solid var(--field);border-radius:7px"><button class="btn ghost" data-act="resend-date">Guardar fecha</button>
-          <button class="btn ghost" data-act="resend-skip">No cambiar</button></div></div>`;
-    }
-    if (SERVER === 'ok' && wasSaved && open && !warn) { status(`Presupuesto N° ${B.num} actualizado.`, 'ok'); loadList(); }
-    if (SERVER === 'ok' && !(wasSaved && open && !warn)) { warn ? status('El PDF se descargó, pero no se pudo guardar en el archivo central: ' + warn, 'err') : status(`Presupuesto N° ${B.num} guardado. Queda en Seguimiento para volver a escribirle el ${fmtDay(B.crm && B.crm.nextContact)}.`, 'ok'); loadList(); }
+    if (SERVER === 'ok' && !warn && open) showAfter(wasSaved);
+    if (SERVER === 'ok' && open && !warn) { status(`Presupuesto N° ${B.num} ${wasSaved ? 'actualizado' : 'guardado'}.`, 'ok'); loadList(); }
+    if (SERVER === 'ok' && !(open && !warn)) { warn ? status('El PDF se descargó, pero no se pudo guardar en el archivo central: ' + warn, 'err') : status(`Presupuesto N° ${B.num} guardado. Queda en Seguimiento para volver a escribirle el ${fmtDay(B.crm && B.crm.nextContact)}.`, 'ok'); loadList(); }
     // el próximo presupuesto sugiere el número siguiente
     const n = parseInt(String(B.num).replace(/\D/g, ''), 10);
     if (!isNaN(n) && n >= (+APP.settings.nextNum || 0)) APP.settings.nextNum = n + 1;
@@ -733,7 +790,6 @@ function secHeader(){
       <div class="f"><label>Email (opcional)</label><input type="text" data-path="email" value="${esc(B.email || '')}"></div></div>
     <div class="waprev ${B.phone && !waNumber(B.phone) ? 'bad' : ''}" id="waPrev">${waPreview(B.phone)}</div>
     ${fArea('Notas del cliente (no salen en el PDF)', 'clientNotes', B.clientNotes || '', 2, 'ej. Es para el living de la casa nueva, se muda en marzo')}
-    <label class="tog" style="margin-bottom:14px"><input type="checkbox" data-path="consent" ${B.consent ? 'checked' : ''}> Acepta que lo contactemos por WhatsApp</label>
     <div class="f"><label>Sucursal</label><select data-path="branch" data-num>${st.branches.map((b, i) =>
       `<option value="${i}" ${+B.branch === i ? 'selected' : ''}>${esc(b.name)} — ${esc(b.address)}</option>`).join('')}</select></div></div>`;
 }
@@ -851,6 +907,8 @@ function secSettings(){
     <div class="f"><label>Vendedoras (separadas por coma)</label><input type="text" id="sellersIn" value="${esc((st.sellers || []).join(', '))}"></div>
     <div class="f"><label>Días hasta el primer recordatorio</label><input type="number" step="1" min="0" data-path="S:followDays" data-num value="${esc(st.followDays ?? 2)}"></div>
     <p class="help" style="margin-bottom:8px">Mensajes de WhatsApp. Podés usar {nombre}, {numero}, {producto} y {vendedora}.</p>
+    ${(st.postTemplates || []).map((t, k) => `<div class="f"><label>Postventa: ${esc(t.name)}</label><textarea rows="3" data-path="S:postTemplates.${k}.text">${esc(t.text)}</textarea></div>`).join('')}
+    <div class="f"><label>Mensaje para mandar el presupuesto</label><textarea rows="3" data-path="S:sendTemplate">${esc(st.sendTemplate || '')}</textarea></div>
     ${(st.templates || []).map((t, k) => `<div class="f"><label>${esc(t.name)}</label><textarea rows="4" data-path="S:templates.${k}.text">${esc(t.text)}</textarea></div>`).join('')}
     <h3 style="font:600 16px var(--sans);margin:16px 0 10px">Presupuesto</h3>
     ${fText('Frase bajo el logo', 'S:tagline', st.tagline)}${fText('Web (pie de página)', 'S:web', st.web)}
@@ -970,6 +1028,63 @@ document.addEventListener('click', e => {
 });
 
 /* =========================================================
+   Después de descargar: ¿cuándo le volvemos a escribir?
+   ========================================================= */
+let afterFor = null;
+function showAfter(resend){
+  afterFor = { id:B.serverId, resend, name:firstName(B.client), file:fileName(), sent:false };
+  const needPhone = !waNumber(B.phone);
+  const m = $('#afterModal');
+  m.innerHTML = `<div class="box after">
+    <div class="ok">✓ Listo, el presupuesto N° ${esc(B.num)} ${resend ? 'se actualizó y ' : ''}se descargó.</div>
+    ${needPhone ? `<div class="phone"><b>Anotá el WhatsApp${afterFor.name ? ' de ' + esc(afterFor.name) : ''}:</b><div class="rowx" style="margin:0"><input type="tel" id="afPhone" placeholder="ej. 11 2345 6789"></div></div>` : ''}
+    <div id="afSend" style="margin:14px 0 4px"><button class="btn wa" data-act="after-wa" style="width:100%;font-size:18px;min-height:54px;border-radius:10px">Mandárselo ahora por WhatsApp</button></div>
+    <h2 style="text-align:left;margin-top:18px">¿Cuándo le volvemos a escribir${afterFor.name ? ' a ' + esc(afterFor.name) : ''}?</h2>
+    <div class="big">
+      <button data-act="after" data-d="1">Mañana</button><button data-act="after" data-d="2">En 2 días</button>
+      <button data-act="after" data-d="7">En 1 semana</button><button data-act="after" data-d="15">En 15 días</button>
+    </div>
+    <div class="rowx"><input type="date" id="afDate" min="${isoToday()}"><button class="btn ghost" data-act="after-date">Elegir esta fecha</button></div>
+    <button class="skip" data-act="after-skip">${resend ? 'No cambiar el recordatorio' : 'No hace falta volver a escribirle'}</button>
+  </div>`;
+  m.hidden = false;
+}
+async function afterSave(iso){
+  const f = afterFor; if (!f || !f.id) return;
+  const phoneEl = $('#afPhone'), phone = phoneEl ? phoneEl.value.trim() : '';
+  if (phone && !waNumber(phone) && !confirm('El WhatsApp no parece completo (característica + número). ¿Guardarlo igual?')) return;
+  $('#afterModal').hidden = true;
+  const payload = { patch:{} };
+  if (iso !== undefined) { payload.patch.nextContact = iso; if (f.resend) payload.patch.status = 'seguimiento'; }
+  if (f.resend && iso) payload.contact = { kind:'nota', by:APP.me || '', note:'Se reenvió el presupuesto actualizado' };
+  if (phone && !(f.sent && phone === B.phone)) { payload.phone = phone; B.phone = phone; save(); }
+  if (!Object.keys(payload.patch).length && !phone) return;
+  const r = await crmUpdate(f.id, payload);
+  if (r) status(iso ? `Listo: te lo vamos a recordar el ${fmtDay(iso)}.` : iso === '' ? 'Listo: no vamos a recordarlo.' : 'Listo.', 'ok');
+}
+function afterWhatsApp(){
+  const f = afterFor; if (!f) return;
+  const phoneEl = $('#afPhone'), phone = phoneEl ? phoneEl.value.trim() : B.phone;
+  const n = waNumber(phone);
+  if (!n) { alert('Primero anotá el WhatsApp del cliente (característica + número, ej. 11 2345 6789).'); if (phoneEl) phoneEl.focus(); return; }
+  const text = fillTpl(APP.settings.sendTemplate || DEFAULT_SETTINGS().sendTemplate, { client:B.client, num:B.num, firstItem:(B.items[0] || {}).desc || '' });
+  window.open(`https://wa.me/${n}?text=${encodeURIComponent(text)}`, '_blank');
+  if (phoneEl && phone !== B.phone) { B.phone = phone; save(); }
+  f.sent = true;
+  srv('crm', { id:f.id, phone, contact:{ kind:'envio', by:APP.me || '', note:'Se le mandó el presupuesto por WhatsApp' } })
+    .then(r => { const k = (serverList || []).findIndex(x => x.id === f.id); if (k >= 0) serverList[k] = r.summary; renderCrm(); }).catch(() => {});
+  $('#afSend').innerHTML = `<div class="sendinfo"><div class="t" style="margin:0">✓ Se abrió WhatsApp con el mensaje listo.</div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'after-wa') afterWhatsApp();
+  if (a === 'after') afterSave(isoAdd(+b.dataset.d));
+  if (a === 'after-date') { const v = ($('#afDate') || {}).value; if (!v) { alert('Elegí una fecha en el calendario.'); return; } afterSave(v); }
+  if (a === 'after-skip') { if (afterFor && afterFor.resend && !($('#afPhone') || {}).value) { $('#afterModal').hidden = true; return; } afterSave(afterFor && afterFor.resend ? undefined : ''); }
+});
+
+/* =========================================================
    Seguimiento (CRM)
    ========================================================= */
 const STATUS = { enviado:'Enviado', seguimiento:'En seguimiento', vendido:'Vendido', perdido:'Perdido' };
@@ -1003,10 +1118,14 @@ function fillTpl(t, x){
 }
 const normSum = x => { const y = { status:'enviado', nextContact:'', owner:'', contacts:0, phone:'', notes:'', firstItem:'', ...x }; y.owner = fullName(y.owner); return y; };
 const isOpen = x => x.status === 'enviado' || x.status === 'seguimiento';
-const isDue = x => isOpen(x) && x.nextContact && daysFrom(x.nextContact) <= 0;
+const isPost = x => x.status === 'vendido' && (x.stage === 'post1' || x.stage === 'post2');
+const isDue = x => (isOpen(x) || isPost(x)) && x.nextContact && daysFrom(x.nextContact) <= 0;
+const isoFrom = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(y, m - 1, d); t.setDate(t.getDate() + n); return isoOf(t); };
+const laterOf = (a, b) => (a > b ? a : b);
 
 let crmFilter = APP.crmFilter || 'hoy', crmMine = APP.crmMine !== false, crmQuery = '', TAB = 'editor';
-const crmUI = {};   // id -> { mode:'wa'|'next'|'lost'|'more', text, tpl, detail }
+const crmUI = {};
+const moreOpen = new Set();   // id -> { mode:'wa'|'next'|'lost'|'more', text, tpl, detail }
 
 function crmLists(){
   const all = (serverList || []).map(normSum);
@@ -1041,7 +1160,17 @@ function showWho(){
   m.hidden = false;
 }
 function dueHTML(x){
-  if (x.status === 'vendido') return `<div class="due">Vendido 🎉</div>`;
+  if (x.status === 'vendido') {
+    const ent = x.delivery ? ` · entrega ${fmtDay(x.delivery)}` : '';
+    if (isPost(x) && x.nextContact) {
+      const d = daysFrom(x.nextContact), what = x.stage === 'post1' ? 'preguntarle si llegó todo bien' : 'preguntarle cómo quedó (30 días)';
+      if (d < 0) return `<div class="due late"><b>Postventa atrasada ${-d} día${d === -1 ? '' : 's'}</b> · ${what}${ent}</div>`;
+      if (d === 0) return `<div class="due today"><b>Postventa hoy:</b> ${what}${ent}</div>`;
+      return `<div class="due">Vendido 🎉${ent} · postventa el <b>${fmtDay(x.nextContact)}</b> (${what})</div>`;
+    }
+    if (x.stage === 'done') return `<div class="due">Vendido 🎉${ent} · postventa completa</div>`;
+    return `<div class="due">Vendido 🎉 · falta anotar la fecha de entrega</div>`;
+  }
   if (x.status === 'perdido') return `<div class="due">Perdido${x.lostReason ? ': ' + esc(x.lostReason) : ''}</div>`;
   if (!x.nextContact) return `<div class="due">Sin fecha para volver a escribirle.</div>`;
   const d = daysFrom(x.nextContact);
@@ -1051,12 +1180,22 @@ function dueHTML(x){
 }
 function panelHTML(x){
   const u = crmUI[x.id]; if (!u) return '';
+  if (u.mode === 'sold' || u.mode === 'delivery') {
+    return `<div class="crm-panel"><h3>${u.mode === 'sold' ? '¡Felicitaciones! 🎉 ¿Cuándo se entrega?' : '¿Cuándo se entrega?'}</h3>
+      <div class="row"><button class="btn ghost" data-act="deliv" data-id="${x.id}" data-d="0">Hoy</button>
+        <input type="date" id="dv-${x.id}" style="width:auto"><button class="btn dark" data-act="deliv-date" data-id="${x.id}">Guardar fecha</button>
+        ${u.mode === 'sold' ? `<button class="btn ghost" data-act="deliv-none" data-id="${x.id}">Todavía no sé</button>` : ''}
+        <button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cancelar</button></div>
+      <div class="hint">Te vamos a recordar escribirle al día siguiente de la entrega y a los 30 días.</div></div>`;
+  }
+  if (u.mode === 'postdone') return `<div class="crm-panel" style="background:#EEF5EC;border-color:#BFD8B8"><h3 style="color:#2E4F28;margin:0">✓ ${esc(u.msg)}</h3>
+      <div class="row"><button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cerrar</button></div></div>`;
   if (u.mode === 'wa') {
-    const tpls = APP.settings.templates || [];
+    const tpls = (u.post ? APP.settings.postTemplates : APP.settings.templates) || [];
     return `<div class="crm-panel"><h3>Mensaje para ${esc(firstName(x.client) || 'el cliente')}</h3>
       <div class="tpls">${tpls.map((t, k) => `<button data-act="tpl" data-id="${x.id}" data-k="${k}" class="${u.tpl === k ? 'on' : ''}">${esc(t.name)}</button>`).join('')}</div>
       <textarea id="wa-${x.id}">${esc(u.text)}</textarea>
-      <div class="hint">Podés cambiar el texto antes de enviarlo. ${x.contacts ? `Ya le escribiste ${x.contacts} ${x.contacts === 1 ? 'vez' : 'veces'}.` : ''}${x.contacts >= 3 ? ' Si no responde, quizás convenga dejarlo como perdido.' : ''}</div>
+      <div class="hint">Podés cambiar el texto antes de enviarlo.${!u.post && (x.followups ?? x.contacts) ? ` Ya le escribiste ${x.followups ?? x.contacts} ${(x.followups ?? x.contacts) === 1 ? 'vez' : 'veces'}.` : ''}${!u.post && (x.followups ?? x.contacts) >= 3 ? ' Si no responde, quizás convenga dejarlo como perdido.' : ''}</div>
       <div class="row"><button class="btn wa" data-act="wa-send" data-id="${x.id}">Abrir WhatsApp</button><button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cancelar</button></div></div>`;
   }
   if (u.mode === 'next') {
@@ -1093,19 +1232,94 @@ function rowHTML(x){
       ${dueHTML(x)}</div>
       <div class="amt">${x.total ? money(x.total) : ''}</div></div>
     ${x.notes ? `<div class="cnotes">${esc(x.notes)}</div>` : ''}
-    <div class="crow-acts">
-      ${isOpen(x) ? `<button class="btn wa" data-act="wa" data-id="${x.id}" ${wa ? '' : 'disabled title="Falta el WhatsApp del cliente"'}>WhatsApp</button>
-        <button class="btn ghost" data-act="remind" data-id="${x.id}">Recordar en…</button>
-        <button class="btn ghost sold" data-act="sold" data-id="${x.id}">Vendido</button>
-        <button class="btn ghost" data-act="lost" data-id="${x.id}">No le interesa</button>`
-      : `<button class="btn ghost" data-act="reopen" data-id="${x.id}">Volver a seguimiento</button>`}
-      ${!wa && isOpen(x) ? '<button class="btn ghost" data-act="more" data-id="' + x.id + '">Agregar WhatsApp</button>' : `<button class="btn ghost" data-act="more" data-id="${x.id}">Notas e historial</button>`}
-      ${x.hasPdf ? `<a class="btn ghost" href="/api/budgets?action=pdf&id=${encodeURIComponent(x.id)}">Bajar PDF</a>` : ''}
-      <button class="btn ghost" data-act="srv-open" data-id="${x.id}">Abrir</button>
-      <button class="btn ghost" data-act="srv-copy" data-id="${x.id}">Usar como base</button>
+    <div class="crow-acts main">
+      ${isOpen(x) ? `${wa ? `<button class="btn wa big" data-act="wa" data-id="${x.id}">Escribirle por WhatsApp</button>`
+                         : `<button class="btn wa big" data-act="more" data-id="${x.id}">Anotar su WhatsApp</button>`}
+        <button class="btn ghost big" data-act="remind" data-id="${x.id}">Recordar otro día</button>
+        <button class="btn ghost big sold" data-act="sold" data-id="${x.id}">Vendido</button>`
+      : isPost(x) ? `${wa ? `<button class="btn wa big" data-act="wa" data-id="${x.id}">Escribirle por WhatsApp</button>` : `<button class="btn wa big" data-act="more" data-id="${x.id}">Anotar su WhatsApp</button>`}
+        <button class="btn ghost big" data-act="remind" data-id="${x.id}">Recordar otro día</button>`
+      : x.status === 'vendido' && x.stage !== 'done' ? `<button class="btn ghost big" data-act="delivery" data-id="${x.id}">Anotar fecha de entrega</button>`
+      : x.status === 'perdido' ? `<button class="btn ghost big" data-act="reopen" data-id="${x.id}">Volver a seguimiento</button>` : ''}
+      <button class="morebtn" data-act="more-toggle" data-id="${x.id}">${moreOpen.has(x.id) ? 'Menos opciones ▴' : 'Más opciones ▾'}</button>
     </div>
+    ${moreOpen.has(x.id) ? `<div class="crow-acts">
+      ${isOpen(x) ? `<button class="btn ghost" data-act="lost" data-id="${x.id}">No le interesa</button>` : ''}
+      ${isPost(x) ? `<button class="btn ghost" data-act="post-done" data-id="${x.id}">Ya hablé con el cliente</button><button class="btn ghost" data-act="delivery" data-id="${x.id}">Cambiar fecha de entrega</button>` : ''}
+      ${x.status === 'vendido' ? `<button class="btn ghost" data-act="reopen" data-id="${x.id}">No se concretó (volver a seguimiento)</button>` : ''}
+      <button class="btn ghost" data-act="more" data-id="${x.id}">${wa ? 'Notas e historial' : 'Notas e historial'}</button>
+      ${x.hasPdf ? `<a class="btn ghost" href="/api/budgets?action=pdf&id=${encodeURIComponent(x.id)}">Bajar PDF</a>` : ''}
+      <button class="btn ghost" data-act="srv-open" data-id="${x.id}">Abrir el presupuesto</button>
+      <button class="btn ghost" data-act="srv-copy" data-id="${x.id}">Usar como base</button>
+    </div>` : ''}
     ${panelHTML(x)}</div>`;
 }
+let sumMonth = 0;   // 0 = mes actual, -1 = anterior…
+const MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+let statsAuth = null, statsData = {}, statsErr = '', statsBusy = false;
+try { const a = JSON.parse(sessionStorage.getItem('lf-resumen') || 'null'); if (a && a.user) statsAuth = a; } catch(_) {}
+const sumKey = () => { const d = new Date(); d.setDate(1); d.setMonth(d.getMonth() + sumMonth); return `${d.getFullYear()}-${p2(d.getMonth() + 1)}`; };
+async function loadStats(auth){
+  const key = sumKey(); statsBusy = true; statsErr = ''; renderCrm();
+  try {
+    const d = await srv('stats', { user:auth.user, password:auth.password, month:key });
+    statsAuth = auth; statsData[key] = d;
+    try { sessionStorage.setItem('lf-resumen', JSON.stringify(auth)); } catch(_) {}
+  } catch(e) {
+    statsErr = e.message;
+    if (/incorrect/i.test(e.message)) { statsAuth = null; statsData = {}; try { sessionStorage.removeItem('lf-resumen'); } catch(_) {} }
+  }
+  statsBusy = false; renderCrm();
+}
+function summaryHTML(){
+  if (!statsAuth) {
+    return `<div class="sum-box" style="max-width:460px;margin:24px auto;text-align:center;padding:28px">
+      <h3 style="font-size:20px">🔒 El resumen es privado</h3>
+      <p class="hint" style="margin:0 0 16px">Ingresá usuario y contraseña para verlo.</p>
+      <input class="crm-search" id="stU" placeholder="Usuario" autocomplete="username" style="width:100%;margin-bottom:10px">
+      <input class="crm-search" id="stP" type="password" placeholder="Contraseña" autocomplete="current-password" style="width:100%;margin-bottom:14px">
+      <button class="btn dark" data-act="st-login" style="width:100%;font-size:17px;min-height:50px;border-radius:9px" ${statsBusy ? 'disabled' : ''}>${statsBusy ? 'Verificando…' : 'Ver resumen'}</button>
+      ${statsErr ? `<p class="msg err" style="margin-top:12px">${esc(statsErr)}</p>` : ''}</div>`;
+  }
+  const key = sumKey(), [y, mm] = key.split('-').map(Number), m = mm - 1, D = statsData[key];
+  const nav = `<div class="sum-nav"><button class="btn ghost" data-act="sum-prev">‹ Mes anterior</button><h2>${MESES[m][0].toUpperCase() + MESES[m].slice(1)} ${y}</h2>
+      <div class="inline"><button class="btn ghost" data-act="sum-next" ${sumMonth >= 0 ? 'disabled' : ''}>Mes siguiente ›</button><button class="btn ghost" data-act="st-logout" title="Cerrar el resumen">🔒 Cerrar</button></div></div>`;
+  if (!D) {
+    if (!statsBusy && !statsErr) setTimeout(() => loadStats(statsAuth), 0);
+    return `<div class="sum">${nav}<div class="crm-empty">${statsErr ? esc(statsErr) : 'Cargando…'}</div></div>`;
+  }
+  const pct = D.sent ? Math.round(D.cohortSold * 100 / D.sent) : 0, w = n => D.sent ? n * 100 / D.sent : 0;
+  const order = APP.settings.sellers || [];
+  const rows = D.sellers.slice().sort((a, b) => ((order.indexOf(a.name) + 1) || 99) - ((order.indexOf(b.name) + 1) || 99));
+  return `<div class="sum">${nav}
+    <div class="sum-cards">
+      <div class="sc"><div class="v">${D.sent}</div><div class="l">presupuestos enviados</div></div>
+      <div class="sc ok"><div class="v">${D.sold}</div><div class="l">ventas en el mes</div></div>
+      <div class="sc ok"><div class="v">${money(D.soldAmount)}</div><div class="l">vendido en el mes</div></div>
+      <div class="sc"><div class="v">${pct}%</div><div class="l">de los enviados en ${MESES[m]} ya se vendieron</div></div>
+    </div>
+    <div class="sum-box"><h3>De los ${D.sent} presupuestos enviados en ${MESES[m]}</h3>
+      <div class="bars">
+        <div><span>Vendidos</span><i style="width:${w(D.cohortSold)}%;background:#5E8F55"></i><b>${D.cohortSold}</b></div>
+        <div><span>En seguimiento</span><i style="width:${w(D.open)}%;background:#B9925F"></i><b>${D.open}</b></div>
+        <div><span>Perdidos</span><i style="width:${w(D.lost)}%;background:#B5ADA2"></i><b>${D.lost}</b></div>
+      </div>
+      ${D.lost ? `<p class="hint">Motivos de los perdidos: ${Object.entries(D.reasons).sort((a, b) => b[1] - a[1]).map(([r, c]) => `${esc(r)} (${c})`).join(' · ')}</p>` : ''}</div>
+    ${rows.length ? `<div class="sum-box"><h3>Por vendedora</h3><table class="sum-t"><tr><th></th><th>Enviados</th><th>Ventas</th><th>Vendido</th><th>% cierre</th></tr>
+      ${rows.map(r => `<tr><td>${esc(fullName(r.name))}</td><td>${r.sent}</td><td>${r.sold}</td><td>${money(r.amount)}</td><td>${r.sent ? Math.round(r.sentSold * 100 / r.sent) : 0}%</td></tr>`).join('')}</table>
+      <p class="hint">"% cierre": de los presupuestos que envió en el mes, cuántos ya se vendieron.</p></div>` : ''}
+  </div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'st-login') {
+    const user = ($('#stU') || {}).value || '', password = ($('#stP') || {}).value || '';
+    if (!user || !password) { statsErr = 'Completá usuario y contraseña.'; renderCrm(); return; }
+    loadStats({ user:user.trim(), password });
+  }
+  if (b.dataset.act === 'st-logout') { statsAuth = null; statsData = {}; statsErr = ''; try { sessionStorage.removeItem('lf-resumen'); } catch(_) {} renderCrm(); }
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && (e.target.id === 'stP' || e.target.id === 'stU')) { const b = document.querySelector('[data-act="st-login"]'); if (b) b.click(); } });
 function renderCrm(){
   const el = $('#pageCrm'); if (!el || el.hidden) return;
   const y = el.scrollTop;
@@ -1117,17 +1331,30 @@ function renderCrm(){
   else list.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
   const n = L.hoy.length;
   const chips = [['hoy', 'Para hoy'], ['seguimiento', 'En seguimiento'], ['vendido', 'Vendidos'], ['perdido', 'Perdidos'], ['todos', 'Todos']];
+  const isSum = crmFilter === 'resumen';
   el.innerHTML = `<div class="crm-wrap">
     <div class="crm-head"><h1>${APP.me ? `Hola ${esc(APP.me)}` : 'Seguimiento'}</h1>
       <p>${n ? `Hoy tenés <b>${n} cliente${n > 1 ? 's' : ''}</b> para escribirle${n > 1 ? 's' : ''}.` : 'No tenés clientes pendientes para hoy.'}</p></div>
     <div class="crm-tools">
-      <div class="chips">${chips.map(([k, l]) => `<button data-act="chip" data-k="${k}" class="${crmFilter === k ? 'on' : ''}">${l}<span class="n">${L[k].length}</span></button>`).join('')}</div>
-      <input class="crm-search" id="crmQ" value="${esc(crmQuery)}" placeholder="Buscar cliente, número o producto">
-      ${APP.me ? `<label class="tog"><input type="checkbox" id="crmMine" ${crmMine ? 'checked' : ''}> Solo mis clientes</label>` : ''}
+      <div class="chips">${chips.map(([k, l]) => `<button data-act="chip" data-k="${k}" class="${crmFilter === k ? 'on' : ''}">${l}<span class="n">${L[k].length}</span></button>`).join('')}
+        <button data-act="chip" data-k="resumen" class="${isSum ? 'on' : ''}">📊 Resumen del mes</button></div>
+      ${isSum ? '' : `<input class="crm-search" id="crmQ" value="${esc(crmQuery)}" placeholder="Buscar cliente, número o producto">
+      ${APP.me ? `<label class="tog"><input type="checkbox" id="crmMine" ${crmMine ? 'checked' : ''}> Solo mis clientes</label>` : ''}`}
     </div>
-    ${list.length ? list.map(rowHTML).join('') : `<div class="crm-empty">${q ? 'No hay resultados para esa búsqueda.' : crmFilter === 'hoy' ? '¡Todo al día! No hay clientes para escribirle hoy.' : 'No hay presupuestos en esta lista.'}</div>`}
+    ${isSum ? summaryHTML() : list.length ? list.map(rowHTML).join('') : `<div class="crm-empty">${q ? 'No hay resultados para esa búsqueda.' : crmFilter === 'hoy' ? '¡Todo al día! No hay clientes para escribirle hoy.' : 'No hay presupuestos en esta lista.'}</div>`}
   </div>`;
   el.scrollTop = y;
+}
+function postAdvance(x, note){
+  const id = x.id;
+  if (x.stage === 'post1') {
+    const next = laterOf(isoFrom(x.delivery || isoToday(), 30), isoAdd(1));
+    crmUI[id] = { mode:'postdone', msg:`Listo. Te vamos a recordar el ${fmtDay(next)} para preguntarle cómo quedó.` };
+    crmUpdate(id, { patch:{ stage:'post2', nextContact:next }, contact:{ kind:'postventa', by:APP.me || '', note } });
+  } else {
+    crmUI[id] = { mode:'postdone', msg:'¡Listo! Postventa completa. Gracias por cuidar al cliente.' };
+    crmUpdate(id, { patch:{ stage:'done', nextContact:'' }, contact:{ kind:'postventa', by:APP.me || '', note } });
+  }
 }
 async function crmUpdate(id, payload, okMsg){
   try {
@@ -1153,26 +1380,41 @@ document.addEventListener('click', e => {
   switch (a) {
     case 'tab': go(b.dataset.t); break;
     case 'who': showWho(); break;
-    case 'set-me': APP.me = b.dataset.n; save(); $('#whoModal').hidden = true; renderTabs(); renderCrm(); break;
+    case 'set-me': APP.me = b.dataset.n; save(); $('#whoModal').hidden = true; renderTabs(); renderCrm(); checkDueAlert(); break;
     case 'chip': crmFilter = b.dataset.k; APP.crmFilter = crmFilter; save(); renderCrm(); break;
-    case 'wa': { const x = sumById(id), k = Math.min(x.contacts || 0, (APP.settings.templates || []).length - 1);
+    case 'wa': { const x = sumById(id);
+      if (isPost(x)) { const k = x.stage === 'post2' ? 1 : 0; crmUI[id] = { mode:'wa', post:true, tpl:k, text:fillTpl((APP.settings.postTemplates[k] || {}).text, x) }; renderCrm(); break; }
+      const k = Math.min(x.followups ?? x.contacts ?? 0, (APP.settings.templates || []).length - 1);
       crmUI[id] = { mode:'wa', tpl:k, text:fillTpl((APP.settings.templates[k] || {}).text, x) }; renderCrm(); break; }
-    case 'tpl': { const x = sumById(id), k = +b.dataset.k; crmUI[id] = { mode:'wa', tpl:k, text:fillTpl(APP.settings.templates[k].text, x) }; renderCrm(); break; }
+    case 'tpl': { const x = sumById(id), k = +b.dataset.k, post = !!(crmUI[id] && crmUI[id].post), list = post ? APP.settings.postTemplates : APP.settings.templates;
+      crmUI[id] = { mode:'wa', post, tpl:k, text:fillTpl(list[k].text, x) }; renderCrm(); break; }
     case 'wa-send': { const x = sumById(id), u = crmUI[id], text = ($('#wa-' + id) || {}).value || u.text, n = waNumber(x.phone);
       if (!n) { alert('Falta el WhatsApp del cliente.'); break; }
       window.open(`https://wa.me/${n}?text=${encodeURIComponent(text)}`, '_blank');
+      if (u.post) { postAdvance(x, 'WhatsApp de postventa: ' + text.slice(0, 140) + (text.length > 140 ? '…' : '')); break; }
       crmUI[id] = { mode:'next', sent:true };
       crmUpdate(id, { patch:{ status:'seguimiento' }, contact:{ kind:'whatsapp', by:APP.me || '', note:'WhatsApp: ' + text.slice(0, 160) + (text.length > 160 ? '…' : '') } });
       break; }
     case 'remind': crmUI[id] = { mode:'next' }; renderCrm(); break;
     case 'next': { const d = b.dataset.d; delete crmUI[id];
-      crmUpdate(id, { patch:{ nextContact:d === 'none' ? '' : isoAdd(+d), status:'seguimiento' } }); break; }
+      crmUpdate(id, { patch:{ nextContact:d === 'none' ? '' : isoAdd(+d), ...(isPost(sumById(id)) ? {} : { status:'seguimiento' }) } }); break; }
     case 'next-date': { const v = ($('#nd-' + id) || {}).value; if (!v) { alert('Elegí una fecha.'); break; } delete crmUI[id];
-      crmUpdate(id, { patch:{ nextContact:v, status:'seguimiento' } }); break; }
-    case 'sold': if (confirm('¿Marcar este presupuesto como vendido? 🎉')) { delete crmUI[id]; crmUpdate(id, { patch:{ status:'vendido', nextContact:'' }, contact:{ kind:'estado', by:APP.me || '', note:'Marcado como vendido' } }); } break;
+      crmUpdate(id, { patch:{ nextContact:v, ...(isPost(sumById(id)) ? {} : { status:'seguimiento' }) } }); break; }
+    case 'sold': crmUI[id] = { mode:'sold' }; renderCrm(); break;
+    case 'delivery': crmUI[id] = { mode:'delivery' }; renderCrm(); break;
+    case 'deliv': case 'deliv-date': case 'deliv-none': {
+      const x = sumById(id), first = crmUI[id] && crmUI[id].mode === 'sold';
+      const dv = a === 'deliv' ? isoToday() : a === 'deliv-date' ? ($('#dv-' + id) || {}).value : '';
+      if (a === 'deliv-date' && !dv) { alert('Elegí la fecha de entrega en el calendario.'); break; }
+      const patch = { status:'vendido', delivery:dv, stage:dv ? 'post1' : '', nextContact:dv ? laterOf(isoFrom(dv, 1), isoToday()) : '' };
+      if (first || x.status !== 'vendido') patch.soldAt = isoToday();
+      crmUI[id] = { mode:'postdone', msg: dv ? `Anotado. Te vamos a recordar escribirle el ${fmtDay(patch.nextContact)} para saber si llegó todo bien.` : '¡Vendido! Cuando sepas la fecha de entrega, anotala para activar la postventa.' };
+      crmUpdate(id, { patch, contact:{ kind:'estado', by:APP.me || '', note: first ? `Vendido${dv ? ' · entrega ' + fmtDay(dv) : ''}` : `Fecha de entrega: ${fmtDay(dv)}` } });
+      break; }
+    case 'post-done': postAdvance(sumById(id), 'Postventa hecha (sin WhatsApp)'); break;
     case 'lost': crmUI[id] = { mode:'lost' }; renderCrm(); break;
-    case 'lost-set': delete crmUI[id]; crmUpdate(id, { patch:{ status:'perdido', lostReason:b.dataset.r, nextContact:'' }, contact:{ kind:'estado', by:APP.me || '', note:'Perdido: ' + b.dataset.r } }); break;
-    case 'reopen': crmUI[id] = { mode:'next' }; crmUpdate(id, { patch:{ status:'seguimiento', lostReason:'' }, contact:{ kind:'estado', by:APP.me || '', note:'Volvió a seguimiento' } }); break;
+    case 'lost-set': delete crmUI[id]; crmUpdate(id, { patch:{ status:'perdido', lostReason:b.dataset.r, nextContact:'', lostAt:isoToday() }, contact:{ kind:'estado', by:APP.me || '', note:'Perdido: ' + b.dataset.r } }); break;
+    case 'reopen': crmUI[id] = { mode:'next' }; crmUpdate(id, { patch:{ status:'seguimiento', lostReason:'', stage:'', soldAt:'', lostAt:'' }, contact:{ kind:'estado', by:APP.me || '', note:'Volvió a seguimiento' } }); break;
     case 'more': crmUI[id] = { mode:'more', detail:null }; renderCrm();
       srvGet({ action:'get', id }).then(d => { if (crmUI[id] && crmUI[id].mode === 'more') { const c = (d.budget && d.budget.crm) || {}; crmUI[id].detail = { phone:d.budget.phone || '', clientNotes:d.budget.clientNotes || '', contacts:c.contacts || [] }; renderCrm(); } }).catch(() => {});
       break;
@@ -1180,6 +1422,9 @@ document.addEventListener('click', e => {
       if (phone.trim() && !waNumber(phone) && !confirm('El WhatsApp no parece válido (característica + número). ¿Guardar igual?')) break;
       delete crmUI[id]; crmUpdate(id, { phone, clientNotes:notes, patch:{ owner } }); break; }
     case 'crm-close': delete crmUI[id]; renderCrm(); break;
+    case 'sum-prev': sumMonth--; statsErr = ''; renderCrm(); break;
+    case 'sum-next': if (sumMonth < 0) sumMonth++; statsErr = ''; renderCrm(); break;
+    case 'more-toggle': moreOpen.has(id) ? moreOpen.delete(id) : moreOpen.add(id); renderCrm(); break;
   }
 });
 
