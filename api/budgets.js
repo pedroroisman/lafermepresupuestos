@@ -10,6 +10,7 @@
 //   POST /api/budgets?action=save              → guarda/actualiza los datos (y asigna número)
 //   POST /api/budgets?action=pdf               → guarda el PDF de un presupuesto
 //   POST /api/budgets?action=setnext           → cambia el próximo número
+//   POST /api/budgets?action=crm               → seguimiento: estado, próximo contacto, contactos, WhatsApp, notas
 
 const START = 1700;
 const P = 'lf:pres:';
@@ -79,7 +80,16 @@ async function readBody(req) {
   const chunks = []; for await (const c of req) chunks.push(c);
   return JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
 }
-const summaryOf = r => ({ id: r.id, num: r.num, client: r.client, date: r.date, total: r.total, branch: r.branch, items: r.itemsCount, savedAt: r.savedAt, createdAt: r.createdAt, hasPdf: !!r.pdfUrl });
+const summaryOf = r => {
+  const b = r.budget || {}, c = b.crm || {}, contacts = c.contacts || [], last = contacts[contacts.length - 1], first = (b.items || [])[0];
+  return {
+    id: r.id, num: r.num, client: r.client, date: r.date, total: r.total, branch: r.branch, items: r.itemsCount,
+    savedAt: r.savedAt, createdAt: r.createdAt, hasPdf: !!r.pdfUrl,
+    phone: b.phone || '', status: c.status || 'enviado', nextContact: c.nextContact || '', owner: c.owner || '',
+    lostReason: c.lostReason || '', contacts: contacts.length, lastContact: last ? last.at : 0,
+    firstItem: first ? String(first.desc || '').slice(0, 90) : '', notes: String(b.clientNotes || '').slice(0, 240),
+  };
+};
 
 async function nextNumber() {
   const n = parseInt(await redis(['GET', KEY.counter]), 10);
@@ -170,6 +180,8 @@ module.exports = async (req, res) => {
           }
         }
         delete budget.serverId; delete budget.autoNum;
+        const pc = prev && prev.budget && prev.budget.crm;
+        if (pc && (!budget.crm || (+pc.updatedAt || 0) > (+budget.crm.updatedAt || 0))) budget.crm = pc;
 
         const now = Date.now();
         const rec = {
@@ -203,6 +215,29 @@ module.exports = async (req, res) => {
         ]);
         if (old && old !== f.url) { try { await blob().del(old, { token: blobToken() }); } catch (_) { /* queda la versión vieja */ } }
         return res.status(200).json({ ok: true, access: oldAccess || f.access });
+      }
+
+      if (action === 'crm') {
+        const id = cleanId(body.id);
+        const raw = await redis(['GET', KEY.rec(id)]);
+        if (!raw) return res.status(404).json({ error: 'No se encontró ese presupuesto.' });
+        const rec = JSON.parse(raw), b = rec.budget = rec.budget || {};
+        const c = b.crm = b.crm || { status: 'enviado', contacts: [] };
+        const patch = body.patch || {};
+        for (const k of ['status', 'nextContact', 'owner', 'lostReason']) if (k in patch) c[k] = String(patch[k] ?? '').slice(0, 80);
+        if (body.contact) {
+          c.contacts = c.contacts || [];
+          c.contacts.push({ at: Date.now(), by: String(body.contact.by || '').slice(0, 40), kind: String(body.contact.kind || 'nota').slice(0, 20), note: String(body.contact.note || '').slice(0, 600) });
+          if (c.contacts.length > 100) c.contacts = c.contacts.slice(-100);
+        }
+        if ('phone' in body) b.phone = String(body.phone || '').slice(0, 40);
+        if ('clientNotes' in body) b.clientNotes = String(body.clientNotes || '').slice(0, 2000);
+        c.updatedAt = Date.now();
+        await pipeline([
+          ['SET', KEY.rec(id), JSON.stringify(rec)],
+          ['HSET', KEY.sum, id, JSON.stringify(summaryOf(rec))],
+        ]);
+        return res.status(200).json({ summary: summaryOf(rec), crm: c, phone: b.phone || '', clientNotes: b.clientNotes || '' });
       }
 
       if (action === 'setnext') {
