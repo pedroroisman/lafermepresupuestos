@@ -19,6 +19,7 @@
     --serif:"Libre Caslon Text",Georgia,serif; --sans:"Instrument Sans",system-ui,sans-serif;
   }
   *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
   body{font-family:var(--sans);color:var(--ink);background:var(--offwhite);font-size:14px}
   button{font:inherit;cursor:pointer;color:inherit}
   input,textarea,select{font:inherit;color:inherit}
@@ -48,7 +49,7 @@
   .sec h3 .count{font-weight:500;letter-spacing:0;text-transform:none}
   .f{display:flex;flex-direction:column;gap:5px;margin-bottom:10px;min-width:0;flex:1}
   .f label{font-size:12px;color:var(--muted)}
-  .in,.f input[type=text],.f input[type=number],.f textarea,.f select{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:#fff;width:100%}
+  .in,.f input[type=text],.f input[type=tel],.f input[type=number],.f textarea,.f select{border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:#fff;width:100%}
   .f textarea{resize:vertical;min-height:58px;line-height:1.4}
   .in:focus,.f input:focus,.f textarea:focus,.f select:focus{outline:2px solid rgba(139,107,74,.35);border-color:var(--oak)}
   .row2{display:flex;gap:10px}
@@ -101,7 +102,7 @@
   .side .sec h3 .count{font:500 15px var(--sans);color:var(--label);margin-left:auto}
   .side .f{gap:6px;margin-bottom:14px}
   .side .f label{font-size:15px;color:var(--label);font-weight:500}
-  .side .in,.side .f input[type=text],.side .f input[type=number],.side .f textarea,.side .f select{font-size:16px;padding:11px 12px;border:1.5px solid var(--field);border-radius:7px;background:#fff}
+  .side .in,.side .f input[type=text],.side .f input[type=tel],.side .f input[type=number],.side .f textarea,.side .f select{font-size:16px;padding:11px 12px;border:1.5px solid var(--field);border-radius:7px;background:#fff}
   .side .in:focus,.side .f input:focus,.side .f textarea:focus,.side .f select:focus{outline:3px solid rgba(139,107,74,.45);outline-offset:0;border-color:var(--oak)}
   .side input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);flex:none;cursor:pointer}
   .side .tog{font-size:16px;gap:10px}
@@ -141,6 +142,75 @@
   .saved-row .sr-main b{font-weight:600;font-size:16px}
   .saved-row .sr-main span{font-size:14px;color:var(--label)}
   .side a.tbtn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+  /* ===== Pestañas y seguimiento ===== */
+  .bar{gap:18px}
+  .tabs{display:flex;gap:6px;margin-right:auto;margin-left:10px}
+  .tabs button{border:0;background:none;font:500 16px var(--sans);padding:10px 16px;border-radius:8px;color:var(--label);display:flex;align-items:center;gap:8px}
+  .tabs button:hover{background:var(--light);color:var(--ink)}
+  .tabs button.on{background:var(--ink);color:#fff}
+  .tabs .badge{background:#C0392B;color:#fff;border-radius:999px;font:600 13px var(--sans);padding:1px 8px;min-width:22px;text-align:center}
+  .tabs button.on .badge{background:#fff;color:var(--ink)}
+  .mebtn{border:1.5px solid var(--field);background:#fff;border-radius:999px;padding:7px 14px;font:500 15px var(--sans)}
+  .mebtn:hover{border-color:var(--ink)}
+  .page-crm{height:calc(100vh - 64px);overflow:auto;background:var(--panel);padding:28px 24px 80px;font-size:16px}
+  .crm-wrap{max-width:1080px;margin:0 auto}
+  .crm-head h1{font:400 32px/1.15 var(--serif);margin-bottom:6px}
+  .crm-head p{font-size:17px;color:var(--label);margin-bottom:22px}
+  .crm-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chips button{border:1.5px solid var(--field);background:#fff;border-radius:999px;padding:9px 16px;font:500 15px var(--sans)}
+  .chips button.on{background:var(--ink);border-color:var(--ink);color:#fff}
+  .chips button .n{opacity:.7;margin-left:4px}
+  .crm-search{flex:1;min-width:220px;font-size:16px;padding:11px 14px;border:1.5px solid var(--field);border-radius:8px;background:#fff}
+  .crm-tools .tog{font-size:15px;display:flex;gap:8px;align-items:center;cursor:pointer}
+  .crm-tools input[type=checkbox]{width:20px;height:20px;accent-color:var(--ink)}
+  .crow{background:#fff;border:1px solid #DDD5C8;border-radius:12px;padding:18px 20px;margin-bottom:12px}
+  .crow.late{border-left:5px solid #C0392B}
+  .crow.today{border-left:5px solid var(--oak)}
+  .crow-top{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+  .crow-top h2{font:600 19px var(--sans);margin-bottom:4px}
+  .crow-top .sub{color:var(--label);font-size:15px;line-height:1.5}
+  .crow-top .amt{font:600 19px var(--sans);text-align:right;white-space:nowrap}
+  .pill{display:inline-block;border-radius:999px;font:600 13px var(--sans);padding:3px 11px;margin-left:8px;vertical-align:middle}
+  .pill.enviado{background:#EDE9E2;color:#5A5348}
+  .pill.seguimiento{background:#F4E7D6;color:#7A4E1D}
+  .pill.vendido{background:#DDEFD9;color:#2E6B2A}
+  .pill.perdido{background:#EEE;color:#777}
+  .due{font-size:15px;margin-top:8px}
+  .due b{font-weight:600}
+  .due.late b{color:#C0392B} .due.today b{color:var(--oak)}
+  .cnotes{background:#F8F4EE;border-radius:8px;padding:9px 12px;font-size:15px;margin-top:10px;color:#4A443C;white-space:pre-wrap}
+  .crow-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;align-items:center}
+  .crow-acts .btn,.crm-panel .btn{font-size:15px;min-height:42px;padding:9px 16px;border-radius:7px}
+  .crow-acts .btn.ghost,.crm-panel .btn.ghost{border:1.5px solid var(--field);background:#fff}
+  .crow-acts a.btn{text-decoration:none;color:var(--ink);display:inline-flex;align-items:center}
+  .btn.wa{background:#1F7A4D;border-color:#1F7A4D;color:#fff}
+  .btn.wa:hover{background:#17603C}
+  .btn.wa:disabled{background:#9DBFAE;border-color:#9DBFAE}
+  .btn.sold{border-color:#2E6B2A!important;color:#2E6B2A}
+  .crm-panel{margin-top:14px;padding:16px;border-radius:10px;background:#F8F4EE;border:1.5px solid #E5DCCD}
+  .crm-panel h3{font:600 16px var(--sans);margin-bottom:10px}
+  .crm-panel textarea,.crm-panel input[type=text],.crm-panel input[type=tel],.crm-panel input[type=date]{width:100%;font-size:16px;padding:11px 12px;border:1.5px solid var(--field);border-radius:7px;background:#fff;font-family:var(--sans)}
+  .crm-panel textarea{min-height:120px;line-height:1.45;resize:vertical}
+  .crm-panel .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+  .crm-panel .tpls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+  .crm-panel .tpls button{border:1.5px solid var(--field);background:#fff;border-radius:999px;padding:6px 12px;font:500 14px var(--sans)}
+  .crm-panel .tpls button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .crm-panel .hint{font-size:14px;color:var(--label);margin-top:8px}
+  .hist-list{margin-top:6px}
+  .hist-list div{font-size:14px;padding:6px 0;border-top:1px solid #E5DCCD}
+  .hist-list span{color:var(--label)}
+  .crm-empty{background:#fff;border-radius:12px;padding:30px;text-align:center;font-size:17px;color:var(--label)}
+  .modal{position:fixed;inset:0;background:rgba(42,38,32,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal[hidden]{display:none}
+  .modal .box{background:#fff;border-radius:14px;padding:30px;max-width:520px;width:100%;text-align:center}
+  .modal h2{font:400 28px var(--serif);margin-bottom:8px}
+  .modal p{color:var(--label);font-size:16px;margin-bottom:20px}
+  .modal .who{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+  .modal .who button{font:600 18px var(--sans);padding:16px;border-radius:10px;border:1.5px solid var(--field);background:#fff}
+  .modal .who button:hover,.modal .who button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .waprev{font-size:14px;color:var(--ok);margin:-8px 0 12px}
+  .waprev.bad{color:var(--err)}
   .warn{background:#FBF1E6;border:1.5px solid #E2C9A8;color:#6B4A22;border-radius:8px;padding:12px 14px;font-size:15px;line-height:1.5;margin:0 24px 14px}
   .warn ul{margin:6px 0 10px 20px}
   .warn .inline{gap:10px}
@@ -156,8 +226,10 @@
 <body>
 <header class="bar">
   <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254.933 42.0613" aria-label="La Ferme"> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 52.730469 13.566406 L 52.578125 13.566406 C 51.011719 17.761719 49.441406 22.007812 47.976562 26.105469 L 57.027344 26.105469 Z M 57.53125 40.109375 L 57.53125 38.644531 C 60.71875 38.238281 61.121094 37.785156 60.414062 35.761719 C 59.808594 33.890625 58.847656 31.261719 57.785156 28.378906 L 47.167969 28.378906 C 46.410156 30.503906 45.699219 32.578125 44.992188 34.648438 C 43.980469 37.734375 44.386719 38.238281 48.179688 38.644531 L 48.179688 40.109375 L 37.105469 40.109375 L 37.105469 38.644531 C 40.339844 38.1875 41.050781 37.835938 42.769531 33.4375 L 53.234375 6.992188 L 55.003906 6.488281 C 58.140625 15.183594 61.527344 24.691406 64.761719 33.4375 C 66.378906 37.835938 67.035156 38.289062 70.324219 38.644531 L 70.324219 40.109375 Z M 57.53125 40.109375 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 139.53125 32.070312 C 139.226562 33.839844 138.214844 38.542969 137.761719 40.109375 L 113.136719 40.109375 L 113.136719 38.644531 C 117.6875 38.289062 118.09375 37.933594 118.09375 33.738281 L 118.09375 13.769531 C 118.09375 9.21875 117.6875 9.066406 113.796875 8.710938 L 113.796875 7.246094 L 136.546875 7.246094 C 136.597656 8.410156 136.851562 11.898438 137.003906 14.578125 L 135.484375 14.832031 C 135.03125 12.757812 134.472656 11.542969 133.765625 10.484375 C 133.058594 9.421875 131.695312 9.066406 128.207031 9.066406 L 124.566406 9.066406 C 122.949219 9.066406 122.847656 9.21875 122.847656 10.734375 L 122.847656 22.109375 L 127.394531 22.109375 C 131.894531 22.109375 132.199219 21.707031 132.855469 18.316406 L 134.375 18.316406 L 134.375 28.078125 L 132.855469 28.078125 C 132.199219 24.488281 131.796875 24.183594 127.394531 24.183594 L 122.847656 24.183594 L 122.847656 33.539062 C 122.847656 35.964844 123.148438 37.078125 124.058594 37.683594 C 125.019531 38.289062 126.789062 38.289062 129.164062 38.289062 C 132.804688 38.289062 134.324219 37.882812 135.433594 36.621094 C 136.292969 35.558594 137.253906 33.839844 138.015625 31.816406 Z M 139.53125 32.070312 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 154.007812 24.082031 C 156.488281 24.082031 158.15625 23.675781 159.417969 22.667969 C 161.289062 21.148438 162.097656 19.128906 162.097656 16.398438 C 162.097656 10.9375 158.609375 8.914062 154.96875 8.914062 C 153.554688 8.914062 152.695312 9.117188 152.289062 9.421875 C 151.9375 9.722656 151.785156 10.28125 151.785156 11.59375 L 151.785156 24.082031 Z M 172.667969 40.515625 C 172.109375 40.515625 171.503906 40.515625 170.945312 40.464844 C 166.648438 40.210938 164.578125 39.046875 162.351562 35.8125 C 160.632812 33.386719 158.914062 30.300781 157.449219 27.824219 C 156.539062 26.359375 155.726562 25.75 153.25 25.75 L 151.785156 25.75 L 151.785156 33.6875 C 151.785156 37.988281 152.238281 38.339844 156.234375 38.644531 L 156.234375 40.109375 L 142.632812 40.109375 L 142.632812 38.644531 C 146.679688 38.339844 147.132812 37.988281 147.132812 33.6875 L 147.132812 13.515625 C 147.132812 9.269531 146.730469 9.015625 142.835938 8.710938 L 142.835938 7.246094 L 155.628906 7.246094 C 159.472656 7.246094 161.949219 7.703125 163.867188 8.964844 C 165.890625 10.28125 167.257812 12.554688 167.257812 15.589844 C 167.257812 19.988281 164.527344 22.617188 160.835938 24.234375 C 161.695312 25.800781 163.769531 29.1875 165.285156 31.464844 C 167.105469 34.195312 168.117188 35.507812 169.328125 36.824219 C 170.644531 38.238281 171.753906 38.796875 172.867188 39.148438 Z M 172.667969 40.515625 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 204.457031 40.109375 L 204.457031 38.644531 C 208.550781 38.238281 208.703125 37.933594 208.652344 32.675781 L 208.5 12.300781 L 208.296875 12.300781 L 196.164062 39.757812 L 195.101562 39.757812 L 183.929688 12.960938 L 183.828125 12.960938 L 183.070312 27.167969 C 182.867188 31.3125 182.867188 33.585938 182.96875 35.507812 C 183.070312 37.886719 184.234375 38.289062 187.621094 38.59375 L 187.621094 40.109375 L 175.738281 40.109375 L 175.738281 38.59375 C 178.671875 38.289062 179.632812 37.683594 179.984375 35.609375 C 180.289062 33.890625 180.59375 31.566406 180.996094 26.308594 L 181.707031 15.890625 C 182.160156 9.472656 181.855469 9.167969 177.304688 8.710938 L 177.304688 7.246094 L 186.054688 7.246094 L 197.226562 31.96875 L 208.652344 7.246094 L 217.5 7.246094 L 217.5 8.710938 C 213.101562 9.117188 212.796875 9.269531 212.949219 14.324219 L 213.40625 32.675781 C 213.558594 37.933594 213.710938 38.238281 218.058594 38.644531 L 218.058594 40.109375 Z M 204.457031 40.109375 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 248.304688 32.070312 C 248.003906 33.839844 246.992188 38.542969 246.535156 40.109375 L 221.914062 40.109375 L 221.914062 38.644531 C 226.464844 38.289062 226.867188 37.933594 226.867188 33.738281 L 226.867188 13.769531 C 226.867188 9.21875 226.464844 9.066406 222.570312 8.710938 L 222.570312 7.246094 L 245.324219 7.246094 C 245.375 8.410156 245.625 11.898438 245.777344 14.578125 L 244.261719 14.832031 C 243.804688 12.757812 243.25 11.542969 242.542969 10.484375 C 241.835938 9.421875 240.46875 9.066406 236.980469 9.066406 L 233.339844 9.066406 C 231.722656 9.066406 231.621094 9.21875 231.621094 10.734375 L 231.621094 22.109375 L 236.171875 22.109375 C 240.671875 22.109375 240.972656 21.707031 241.632812 18.316406 L 243.148438 18.316406 L 243.148438 28.078125 L 241.632812 28.078125 C 240.972656 24.488281 240.570312 24.183594 236.171875 24.183594 L 231.621094 24.183594 L 231.621094 33.539062 C 231.621094 35.964844 231.925781 37.078125 232.835938 37.683594 C 233.796875 38.289062 235.566406 38.289062 237.941406 38.289062 C 241.582031 38.289062 243.097656 37.882812 244.210938 36.621094 C 245.070312 35.558594 246.03125 33.839844 246.789062 31.816406 Z M 248.304688 32.070312 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 36.261719 30.574219 C 35.898438 32.457031 34.621094 38.226562 34.078125 40.109375 L 6.5625 40.109375 L 6.5625 38.410156 C 11.664062 38.042969 12.148438 37.617188 12.148438 32.457031 L 12.148438 8.160156 C 12.148438 2.996094 11.785156 2.695312 6.804688 2.328125 L 6.804688 0.628906 L 22.65625 0.628906 L 22.65625 2.328125 C 17.859375 2.695312 17.3125 2.9375 17.3125 8.160156 L 17.3125 32.152344 C 17.3125 35.433594 17.617188 36.648438 18.710938 37.253906 C 19.921875 37.921875 21.988281 38.042969 24.539062 38.042969 C 27.882812 38.042969 29.945312 37.742188 31.34375 36.160156 C 32.4375 34.945312 33.53125 33.003906 34.441406 30.210938 Z M 36.261719 30.574219 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 107.960938 9.800781 C 107.414062 7.371094 107.050781 6.15625 106.261719 4.941406 C 105.230469 3.242188 103.953125 2.691406 99.339844 2.691406 L 94.722656 2.691406 C 92.898438 2.691406 92.71875 2.875 92.71875 4.636719 L 92.71875 19.09375 L 98.972656 19.09375 C 104.5 19.09375 104.804688 18.546875 105.53125 14.597656 L 107.292969 14.597656 L 107.292969 26.320312 L 105.53125 26.320312 C 104.804688 22.128906 104.5 21.460938 98.972656 21.460938 L 92.71875 21.460938 L 92.71875 32.457031 C 92.71875 37.679688 93.203125 38.042969 98.730469 38.410156 L 98.730469 40.109375 L 82.210938 40.109375 L 82.210938 38.410156 C 87.066406 38.042969 87.554688 37.679688 87.554688 32.457031 L 87.554688 8.222656 C 87.554688 2.996094 87.066406 2.691406 82.390625 2.328125 L 82.390625 0.628906 L 109.117188 0.628906 C 109.175781 2.816406 109.480469 6.640625 109.722656 9.558594 Z M 107.960938 9.800781 "/> </svg><span class="crumb">Presupuestos</span></div>
+  <nav class="tabs" id="tabs" hidden></nav>
+  <div class="inline" id="meBox"></div>
 </header>
-<div class="editor">
+<div class="editor" id="pageEditor">
   <aside class="side" id="side"></aside>
   <div class="resizer" id="resizer" title="Arrastrá para cambiar el ancho del panel (doble clic: mitad y mitad)"></div>
   <section class="stage">
@@ -170,6 +242,8 @@
     <div class="preview"><iframe id="pv" title="Vista previa del presupuesto"></iframe></div>
   </section>
 </div>
+<main class="page-crm" id="pageCrm" hidden></main>
+<div class="modal" id="whoModal" hidden></div>
 <input type="file" id="file" accept="image/*" hidden>
 
 <script>
@@ -199,6 +273,13 @@ const DEFAULT_CONDITIONS = () => [
 const DEFAULT_SETTINGS = () => ({
   tagline:'Muebles, diseño y decoración',
   nextNum:1700,
+  sellers:['Mili', 'Vane', 'Nori', 'Ceci', 'Rochi'],
+  followDays:2,
+  templates:[
+    { name:'Primer mensaje', text:'Hola {nombre}, ¿cómo estás? Soy {vendedora}, de La Ferme. Te escribo por el presupuesto N° {numero} ({producto}). ¿Pudiste verlo? Si tenés alguna duda, te ayudo.' },
+    { name:'Segundo mensaje', text:'Hola {nombre}, ¿cómo va? Quería saber si pudiste pensar el presupuesto de {producto}. Si te sirve, te mando fotos de piezas parecidas o de la madera para que la veas mejor.' },
+    { name:'Cierre', text:'Hola {nombre}, te escribo por el presupuesto N° {numero}. Como los precios están sujetos al valor del dólar, si te interesa avanzar conviene confirmarlo pronto. Cualquier cosa, acá estoy. Saludos, {vendedora} de La Ferme.' },
+  ],
   web:'laferme.com.ar',
   branches:[
     { name:'San Isidro', address:'Blanco Encalada 2665 - La Horqueta', email:'sanisidro@laferme.com.ar', phone:'' },
@@ -212,7 +293,7 @@ const DEFAULT_SETTINGS = () => ({
 const today = () => { const d = new Date(); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
 function newBudget(){
   const st = APP.settings;
-  return { serverId:null, autoNum:true, num:String(APP.settings.nextNum || 1700), date:today(), client:'', ref:'', branch:0, items:[], notes:'', photos:true,
+  return { serverId:null, autoNum:true, phone:'', email:'', clientNotes:'', consent:false, crm:null, num:String(APP.settings.nextNum || 1700), date:today(), client:'', ref:'', branch:0, items:[], notes:'', photos:true,
            conditions: JSON.parse(JSON.stringify(st.conditions)),
            discounts: JSON.parse(JSON.stringify(st.discounts)), discountBase: st.discountBase,
            deposit: { ...st.deposit } };
@@ -347,12 +428,13 @@ async function serverInit(){
     APP.settings.nextNum = d.next;
     loadList();
   } catch(_) { if (SERVER !== 'off') SERVER = 'error'; }
-  renderForm(); refresh();
+  renderForm(); refresh(); setupTabs();
 }
 async function loadList(){
   try { serverList = (await srvGet({ action:'list' })).items; serverMsg = ''; }
   catch(e) { serverMsg = e.message; }
   const box = $('#savedList'); if (box) box.innerHTML = savedListHTML();
+  renderCrm(); renderTabs();
 }
 async function suggestNext(){
   if (SERVER !== 'ok') return;
@@ -551,7 +633,7 @@ async function renderPreview(){
     $('#pv').src = url + '#toolbar=0&navpanes=0&view=FitH';
     if (pvURL) setTimeout(((u) => () => URL.revokeObjectURL(u))(pvURL), 3000);
     pvURL = url;
-    $('#pvHint').textContent = 'Vista previa del PDF. Se actualiza mientras editás.'; $('#pvHint').style.color = '';
+    if ($('#pvHint').dataset.kind !== 'ok' && $('#pvHint').dataset.kind !== 'err') { $('#pvHint').textContent = 'Vista previa del PDF. Se actualiza mientras editás.'; $('#pvHint').style.color = ''; }
   } catch(e) { $('#pvHint').textContent = e.message; $('#pvHint').style.color = 'var(--err)'; }
   pvBusy = false;
   if (pvAgain) { pvAgain = false; renderPreview(); }
@@ -561,6 +643,7 @@ function missing(){
   if (!String(B.client || '').trim()) m.push('el nombre del cliente');
   if (!String(B.num || '').trim()) m.push('el número de presupuesto');
   if (!B.items.length) m.push('al menos un producto');
+  if (SERVER === 'ok' && !waNumber(B.phone)) m.push('el WhatsApp del cliente (para poder hacerle el seguimiento)');
   B.items.forEach((it, k) => {
     const name = it.desc ? `“${it.desc.slice(0, 40)}${it.desc.length > 40 ? '…' : ''}”` : `el producto ${k + 1}`;
     if (!String(it.desc || '').trim()) m.push(`la descripción del producto ${k + 1}`);
@@ -569,22 +652,32 @@ function missing(){
   });
   return m;
 }
+let dateAsked = false;
 function askDownload(){
-  const m = missing(), box = $('#warnBox');
+  const box = $('#warnBox');
+  if (B.serverId && !dateAsked && String(B.date || '').trim() !== today()) {
+    box.innerHTML = `<div class="warn"><b>Este presupuesto tiene fecha ${esc(B.date || '(sin fecha)')}. ¿Actualizamos la fecha a hoy (${today()})?</b>
+      <div class="inline" style="margin-top:10px"><button class="btn dark" data-act="date-today">Sí, poner la de hoy</button><button class="btn ghost" data-act="date-keep">No, dejar la original</button></div></div>`;
+    return;
+  }
+  dateAsked = false;
+  const m = missing();
   if (!m.length) { box.innerHTML = ''; return download(); }
   box.innerHTML = `<div class="warn"><b>Antes de descargar, revisá que falta completar:</b><ul>${m.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
     <div class="inline"><button class="btn ghost" data-act="warn-close">Volver a completar</button><button class="btn dark" data-act="force-dl">Descargar igual</button></div></div>`;
 }
-function status(text, kind){ const h = $('#pvHint'); h.textContent = text; h.style.color = kind === 'err' ? 'var(--err)' : kind === 'ok' ? 'var(--ok)' : ''; }
+function status(text, kind){ const h = $('#pvHint'); h.textContent = text; h.dataset.kind = kind || ''; h.style.color = kind === 'err' ? 'var(--err)' : kind === 'ok' ? 'var(--ok)' : ''; }
 async function download(){
   const btn = $('#dlBtn'); btn.disabled = true; btn.textContent = 'Generando…';
   let warn = '';
+  const wasSaved = !!B.serverId;
   try {
     // 1) Guarda los datos en el archivo central (asigna el número definitivo si es nuevo)
     if (SERVER === 'ok') {
       try {
+        if (!B.crm) B.crm = { status:'enviado', owner:APP.me || '', sentAt:isoToday(), nextContact:isoAdd(+APP.settings.followDays || 2), contacts:[], updatedAt:Date.now() };
         const r = await srv('save', { id:B.serverId, autoNum:!B.serverId && B.autoNum !== false, total:calc().subtotal, budget:JSON.parse(JSON.stringify(B)) });
-        B.serverId = r.id; B.num = String(r.num); B.autoNum = false; B.items = r.budget.items; saveNow(); renderForm();
+        B.serverId = r.id; B.num = String(r.num); B.autoNum = false; B.items = r.budget.items; if (r.budget.crm) B.crm = r.budget.crm; saveNow(); renderForm();
       } catch(e) { warn = e.message; }
     }
     // 2) Arma y descarga el PDF
@@ -595,7 +688,16 @@ async function download(){
       btn.textContent = 'Guardando copia…';
       try { await srv('pdf', { id:B.serverId, pdf:doc.output('datauristring').split(',')[1] }); } catch(e) { warn = e.message; }
     }
-    if (SERVER === 'ok') { warn ? status('El PDF se descargó, pero no se pudo guardar en el archivo central: ' + warn, 'err') : status(`Presupuesto N° ${B.num} guardado en el archivo central.`, 'ok'); loadList(); }
+    const open = !B.crm || B.crm.status === 'enviado' || B.crm.status === 'seguimiento';
+    if (SERVER === 'ok' && !warn && wasSaved && open) {
+      $('#warnBox').innerHTML = `<div class="warn" style="background:#EEF5EC;border-color:#BFD8B8;color:#2E4F28"><b>Presupuesto N° ${esc(B.num)} actualizado. ¿Cuándo le volvemos a escribir${B.client ? ' a ' + esc(firstName(B.client)) : ''}?</b>
+        <div class="inline" style="margin-top:10px"><button class="btn ghost" data-act="resend-next" data-d="2">En 2 días</button><button class="btn ghost" data-act="resend-next" data-d="7">En 1 semana</button>
+          <button class="btn ghost" data-act="resend-next" data-d="15">En 15 días</button>
+          <input type="date" id="rsDate" min="${isoToday()}" style="font-size:15px;padding:9px 10px;border:1.5px solid var(--field);border-radius:7px"><button class="btn ghost" data-act="resend-date">Guardar fecha</button>
+          <button class="btn ghost" data-act="resend-skip">No cambiar</button></div></div>`;
+    }
+    if (SERVER === 'ok' && wasSaved && open && !warn) { status(`Presupuesto N° ${B.num} actualizado.`, 'ok'); loadList(); }
+    if (SERVER === 'ok' && !(wasSaved && open && !warn)) { warn ? status('El PDF se descargó, pero no se pudo guardar en el archivo central: ' + warn, 'err') : status(`Presupuesto N° ${B.num} guardado. Queda en Seguimiento para volver a escribirle el ${fmtDay(B.crm && B.crm.nextContact)}.`, 'ok'); loadList(); }
     // el próximo presupuesto sugiere el número siguiente
     const n = parseInt(String(B.num).replace(/\D/g, ''), 10);
     if (!isNaN(n) && n >= (+APP.settings.nextNum || 0)) APP.settings.nextNum = n + 1;
@@ -618,6 +720,11 @@ function secHeader(){
   return `${SERVER === 'ok' ? '' : '<div class="saved">Todo se guarda automáticamente en esta computadora.</div>'}<div class="sec"><h3><span class="step">1</span>Datos del presupuesto</h3>
     <div class="row2">${fText('N°', 'num', B.num)}${fText('Fecha', 'date', B.date)}</div>
     ${fText('Cliente', 'client', B.client)}
+    <div class="row2"><div class="f"><label>WhatsApp del cliente</label><input type="tel" data-path="phone" id="phoneIn" value="${esc(B.phone || '')}" placeholder="ej. 11 2345 6789"></div>
+      <div class="f"><label>Email (opcional)</label><input type="text" data-path="email" value="${esc(B.email || '')}"></div></div>
+    <div class="waprev ${B.phone && !waNumber(B.phone) ? 'bad' : ''}" id="waPrev">${waPreview(B.phone)}</div>
+    ${fArea('Notas del cliente (no salen en el PDF)', 'clientNotes', B.clientNotes || '', 2, 'ej. Es para el living de la casa nueva, se muda en marzo')}
+    <label class="tog" style="margin-bottom:14px"><input type="checkbox" data-path="consent" ${B.consent ? 'checked' : ''}> Acepta que lo contactemos por WhatsApp</label>
     <div class="f"><label>Sucursal</label><select data-path="branch" data-num>${st.branches.map((b, i) =>
       `<option value="${i}" ${+B.branch === i ? 'selected' : ''}>${esc(b.name)} — ${esc(b.address)}</option>`).join('')}</select></div></div>`;
 }
@@ -731,6 +838,12 @@ function secSettings(){
   const st = APP.settings;
   return `<div class="sec"><details class="cfg"><summary>Configuración</summary>
     <div style="margin-top:12px"><div class="f"><label>Próximo número de presupuesto</label><input type="number" step="1" min="1" id="nextNumIn" data-path="S:nextNum" data-num value="${esc(st.nextNum || 1700)}"></div>
+    <h3 style="font:600 16px var(--sans);margin:16px 0 10px">Seguimiento</h3>
+    <div class="f"><label>Vendedoras (separadas por coma)</label><input type="text" id="sellersIn" value="${esc((st.sellers || []).join(', '))}"></div>
+    <div class="f"><label>Días hasta el primer recordatorio</label><input type="number" step="1" min="0" data-path="S:followDays" data-num value="${esc(st.followDays ?? 2)}"></div>
+    <p class="help" style="margin-bottom:8px">Mensajes de WhatsApp. Podés usar {nombre}, {numero}, {producto} y {vendedora}.</p>
+    ${(st.templates || []).map((t, k) => `<div class="f"><label>${esc(t.name)}</label><textarea rows="4" data-path="S:templates.${k}.text">${esc(t.text)}</textarea></div>`).join('')}
+    <h3 style="font:600 16px var(--sans);margin:16px 0 10px">Presupuesto</h3>
     ${fText('Frase bajo el logo', 'S:tagline', st.tagline)}${fText('Web (pie de página)', 'S:web', st.web)}
     ${st.branches.map((b, i) => `<div class="branch"><div class="inline" style="justify-content:space-between"><strong style="font-weight:600">Sucursal ${i + 1}</strong>
         ${st.branches.length > 1 ? `<button class="tbtn danger" data-act="br-del" data-i="${i}">Quitar</button>` : ''}</div>
@@ -746,11 +859,12 @@ function secSettings(){
 function renderForm(){
   const side = $('#side'), y = side.scrollTop;
   const focus = document.activeElement && document.activeElement.id;
-  side.innerHTML = secSaved() + secHeader() + secItems() + secTotals() + secConditions() + secSettings()
-    + `<div class="sec"><h3>¿Terminaste?</h3><p class="help" style="margin-bottom:12px">Para armar otro presupuesto desde cero. ${SERVER === 'ok' ? 'El actual queda en “Presupuestos guardados” si ya lo descargaste.' : 'El actual queda en “Presupuestos descargados” si ya lo descargaste.'}</p>
+  side.innerHTML = secHeader() + secItems() + secTotals() + secConditions() + secSettings()
+    + `<div class="sec"><h3>¿Terminaste?</h3><p class="help" style="margin-bottom:12px">Para armar otro presupuesto desde cero. ${SERVER === 'ok' ? 'El actual queda en “Seguimiento” si ya lo descargaste.' : 'El actual queda en “Presupuestos descargados” si ya lo descargaste.'}</p>
        <button class="btn ghost" data-act="new">Empezar un presupuesto nuevo</button></div>`;
   side.scrollTop = y;
   if (focus && $('#' + CSS.escape(focus))) $('#' + CSS.escape(focus)).focus();
+  if (typeof renderTabs === 'function') renderTabs();
 }
 
 /* =========================================================
@@ -763,6 +877,7 @@ document.addEventListener('input', e => {
   if ('money' in el.dataset) v = parseNum(v);
   if (p.startsWith('S:')) setPath(APP.settings, p.slice(2), v); else setPath(B, p, v);
   if (p === 'num') B.autoNum = false;
+  if (p === 'phone') { const w = $('#waPrev'); if (w) { w.innerHTML = waPreview(B.phone); w.className = 'waprev' + (B.phone && !waNumber(B.phone) ? ' bad' : ''); } }
   if ('rerender' in el.dataset) renderForm(); else updateLive();
   save(); refresh();
 });
@@ -788,21 +903,31 @@ document.addEventListener('click', e => {
   switch (a) {
     case 'new':
       if (B.items.length && !confirm('¿Empezar un presupuesto nuevo? El actual se borra (si lo descargaste, queda en “Descargados recientemente”).')) break;
-      APP.budget = B = newBudget(); for (const k in openSearch) delete openSearch[k]; rr(); window.scrollTo(0, 0); $('#side').scrollTop = 0; suggestNext(); break;
+      APP.budget = B = newBudget(); for (const k in openSearch) delete openSearch[k]; rr(); window.scrollTo(0, 0); $('#side').scrollTop = 0; suggestNext(); status('Vista previa del PDF. Se actualiza mientras editás.', ''); break;
     case 'srv-open': case 'srv-copy': {
       if (B.items.length && !confirm(a === 'srv-open' ? '¿Abrir este presupuesto? Se reemplaza el que estás editando.' : '¿Usar este presupuesto como base de uno nuevo? Se reemplaza el que estás editando.')) break;
       srvGet({ action:'get', id:b.dataset.id }).then(d => {
         const nb = { ...newBudget(), ...d.budget };
         if (a === 'srv-open') { nb.serverId = d.id; nb.num = String(d.num); nb.autoNum = false; }
-        else { nb.serverId = null; nb.autoNum = true; nb.date = today(); }
+        else { nb.serverId = null; nb.autoNum = true; nb.date = today(); nb.crm = null; }
         APP.budget = B = nb; for (const k in openSearch) delete openSearch[k];
-        rr(); $('#side').scrollTop = 0;
+        rr(); $('#side').scrollTop = 0; go('editor');
         if (a === 'srv-copy') suggestNext();
         status(a === 'srv-open' ? `Abriste el presupuesto N° ${B.num}. Si lo cambiás y lo volvés a descargar, se actualiza.` : 'Presupuesto nuevo armado a partir de uno guardado.', 'ok');
       }).catch(err => alert(err.message));
       break; }
     case 'download': askDownload(); break;
     case 'force-dl': $('#warnBox').innerHTML = ''; download(); break;
+    case 'date-today': B.date = today(); save(); renderForm(); refresh(); dateAsked = true; askDownload(); break;
+    case 'date-keep': dateAsked = true; askDownload(); break;
+    case 'resend-next': case 'resend-date': {
+      const v = a === 'resend-next' ? isoAdd(+b.dataset.d) : ($('#rsDate') || {}).value;
+      if (!v) { alert('Elegí una fecha.'); break; }
+      $('#warnBox').innerHTML = '';
+      crmUpdate(B.serverId, { patch:{ nextContact:v, status:'seguimiento' }, contact:{ kind:'nota', by:APP.me || '', note:'Se reenvió el presupuesto actualizado' } })
+        .then(r => { if (r) status(`Listo: le volvemos a escribir el ${fmtDay(v)}.`, 'ok'); });
+      break; }
+    case 'resend-skip': $('#warnBox').innerHTML = ''; break;
     case 'warn-close': $('#warnBox').innerHTML = ''; break;
     case 'open-tab': if (pvURL) window.open(pvURL, '_blank'); break;
     case 'add': { const it = newItem(); B.items.push(it); if (!isLocalFile) openSearch[it.id] = { q:'', results:[], msg:'Buscá el producto para completar nombre, precio y foto, o escribilos a mano.' };
@@ -832,6 +957,220 @@ document.addEventListener('click', e => {
     case 'open-hist':
       if (B.items.length && !confirm('¿Abrir este presupuesto? Se reemplaza el que estás editando.')) break;
       APP.budget = B = JSON.parse(JSON.stringify(APP.history[i].budget)); rr(); break;
+  }
+});
+
+/* =========================================================
+   Seguimiento (CRM)
+   ========================================================= */
+const STATUS = { enviado:'Enviado', seguimiento:'En seguimiento', vendido:'Vendido', perdido:'Perdido' };
+const LOST = ['Precio', 'Plazo de entrega', 'Compró en otro lado', 'No respondió', 'Otro'];
+const p2 = n => String(n).padStart(2, '0');
+const isoOf = d => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const isoToday = () => isoOf(new Date());
+const isoAdd = n => { const d = new Date(); d.setDate(d.getDate() + n); return isoOf(d); };
+const fmtDay = iso => { if (!iso) return '—'; const [y, m, d] = iso.split('-'); return `${+d}/${+m}`; };
+function daysFrom(iso){ if (!iso) return null; const [y, m, d] = iso.split('-').map(Number); const a = new Date(y, m - 1, d), t = new Date(); t.setHours(0, 0, 0, 0); return Math.round((a - t) / 864e5); }
+// Número para WhatsApp (Argentina): 54 9 + característica + número, sin 0 ni 15
+function waNumber(raw){
+  let d = String(raw || '').replace(/\D/g, '');
+  if (!d) return '';
+  if (d.startsWith('00')) d = d.slice(2);
+  if (d.startsWith('54')) { d = d.slice(2); if (d.startsWith('9')) d = d.slice(1); }
+  if (d.startsWith('0')) d = d.slice(1);
+  if (d.length === 12) { for (const k of [2, 3, 4]) if (d.slice(k, k + 2) === '15') { d = d.slice(0, k) + d.slice(k + 2); break; } }
+  return d.length === 10 ? '549' + d : '';
+}
+function waPreview(raw){
+  if (!String(raw || '').trim()) return '';
+  const n = waNumber(raw);
+  return n ? `✓ WhatsApp: +54 9 ${n.slice(3, 5)} ${n.slice(5, 9)}-${n.slice(9)} (si la característica no es 11, revisalo)` : 'Revisá el número: tiene que tener característica + número (ej. 11 2345 6789).';
+}
+const firstName = s => String(s || '').trim().split(/\s+/)[0] || '';
+const shortItem = s => { s = String(s || '').split(/[.,;]/)[0].replace(/\s+de\s*\d.*$/i, '').trim(); return s.length > 45 ? s.slice(0, 43) + '…' : s; };
+function fillTpl(t, x){
+  return String(t || '').replace(/\{nombre\}/g, firstName(x.client)).replace(/\{numero\}/g, x.num || '')
+    .replace(/\{producto\}/g, shortItem(x.firstItem) || 'los muebles').replace(/\{vendedora\}/g, APP.me || '');
+}
+const normSum = x => ({ status:'enviado', nextContact:'', owner:'', contacts:0, phone:'', notes:'', firstItem:'', ...x });
+const isOpen = x => x.status === 'enviado' || x.status === 'seguimiento';
+const isDue = x => isOpen(x) && x.nextContact && daysFrom(x.nextContact) <= 0;
+
+let crmFilter = APP.crmFilter || 'hoy', crmMine = APP.crmMine !== false, crmQuery = '', TAB = 'editor';
+const crmUI = {};   // id -> { mode:'wa'|'next'|'lost'|'more', text, tpl, detail }
+
+function crmLists(){
+  const all = (serverList || []).map(normSum);
+  const mine = all.filter(x => !crmMine || !APP.me || x.owner === APP.me || !x.owner);
+  const by = { hoy:mine.filter(isDue), seguimiento:mine.filter(isOpen), vendido:mine.filter(x => x.status === 'vendido'), perdido:mine.filter(x => x.status === 'perdido'), todos:mine };
+  return by;
+}
+function renderTabs(){
+  const t = $('#tabs'); if (!t || SERVER !== 'ok') return;
+  const n = crmLists().hoy.length;
+  t.innerHTML = `<button data-act="tab" data-t="crm" class="${TAB === 'crm' ? 'on' : ''}">Seguimiento ${n ? `<span class="badge">${n}</span>` : ''}</button>
+    <button data-act="tab" data-t="editor" class="${TAB === 'editor' ? 'on' : ''}">${B.serverId ? `Presupuesto N° ${esc(B.num)}` : 'Nuevo presupuesto'}</button>`;
+  $('#meBox').innerHTML = `<button class="mebtn" data-act="who" title="Cambiar de vendedora">${APP.me ? 'Soy ' + esc(APP.me) : '¿Quién sos?'} ▾</button>`;
+}
+function go(tab){
+  if (SERVER !== 'ok') tab = 'editor';
+  TAB = tab; $('#pageEditor').hidden = tab !== 'editor'; $('#pageCrm').hidden = tab !== 'crm';
+  if (tab === 'crm') { renderCrm(); loadList(); }
+  renderTabs();
+}
+function setupTabs(){
+  if (SERVER !== 'ok') return;
+  $('#tabs').hidden = false;
+  if (!APP.me) showWho();
+  go('crm');
+  setInterval(() => { if (TAB === 'crm' && !Object.keys(crmUI).length) loadList(); }, 120000);
+}
+function showWho(){
+  const m = $('#whoModal');
+  m.innerHTML = `<div class="box"><h2>¿Quién sos?</h2><p>Así sabemos quién atiende cada presupuesto. Se elige una sola vez en esta computadora.</p>
+    <div class="who">${(APP.settings.sellers || []).map(n => `<button data-act="set-me" data-n="${esc(n)}" class="${APP.me === n ? 'on' : ''}">${esc(n)}</button>`).join('')}</div></div>`;
+  m.hidden = false;
+}
+function dueHTML(x){
+  if (x.status === 'vendido') return `<div class="due">Vendido 🎉</div>`;
+  if (x.status === 'perdido') return `<div class="due">Perdido${x.lostReason ? ': ' + esc(x.lostReason) : ''}</div>`;
+  if (!x.nextContact) return `<div class="due">Sin fecha para volver a escribirle.</div>`;
+  const d = daysFrom(x.nextContact);
+  if (d < 0) return `<div class="due late"><b>Atrasado ${-d} día${d === -1 ? '' : 's'}</b> · había que escribirle el ${fmtDay(x.nextContact)}</div>`;
+  if (d === 0) return `<div class="due today"><b>Escribirle hoy</b></div>`;
+  return `<div class="due">Próximo contacto: <b>${d === 1 ? 'mañana' : fmtDay(x.nextContact)}</b></div>`;
+}
+function panelHTML(x){
+  const u = crmUI[x.id]; if (!u) return '';
+  if (u.mode === 'wa') {
+    const tpls = APP.settings.templates || [];
+    return `<div class="crm-panel"><h3>Mensaje para ${esc(firstName(x.client) || 'el cliente')}</h3>
+      <div class="tpls">${tpls.map((t, k) => `<button data-act="tpl" data-id="${x.id}" data-k="${k}" class="${u.tpl === k ? 'on' : ''}">${esc(t.name)}</button>`).join('')}</div>
+      <textarea id="wa-${x.id}">${esc(u.text)}</textarea>
+      <div class="hint">Podés cambiar el texto antes de enviarlo. ${x.contacts ? `Ya le escribiste ${x.contacts} ${x.contacts === 1 ? 'vez' : 'veces'}.` : ''}${x.contacts >= 3 ? ' Si no responde, quizás convenga dejarlo como perdido.' : ''}</div>
+      <div class="row"><button class="btn wa" data-act="wa-send" data-id="${x.id}">Abrir WhatsApp</button><button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cancelar</button></div></div>`;
+  }
+  if (u.mode === 'next') {
+    return `<div class="crm-panel"><h3>${u.sent ? '¡Listo! ¿Cuándo le volvemos a escribir?' : '¿Cuándo le volvemos a escribir?'}</h3>
+      <div class="row"><button class="btn ghost" data-act="next" data-id="${x.id}" data-d="2">En 2 días</button><button class="btn ghost" data-act="next" data-id="${x.id}" data-d="7">En 1 semana</button>
+        <button class="btn ghost" data-act="next" data-id="${x.id}" data-d="15">En 15 días</button>
+        <input type="date" id="nd-${x.id}" min="${isoToday()}" style="width:auto"><button class="btn ghost" data-act="next-date" data-id="${x.id}">Guardar fecha</button></div>
+      <div class="row"><button class="btn ghost" data-act="next" data-id="${x.id}" data-d="none">No volver a recordar</button><button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cerrar</button></div></div>`;
+  }
+  if (u.mode === 'lost') {
+    return `<div class="crm-panel"><h3>¿Por qué no avanzó?</h3><div class="row">${LOST.map(l => `<button class="btn ghost" data-act="lost-set" data-id="${x.id}" data-r="${esc(l)}">${esc(l)}</button>`).join('')}
+      <button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cancelar</button></div></div>`;
+  }
+  if (u.mode === 'more') {
+    const d = u.detail;
+    return `<div class="crm-panel">
+      <div class="row2" style="display:flex;gap:10px;flex-wrap:wrap">
+        <div style="flex:1;min-width:200px"><h3>WhatsApp</h3><input type="tel" id="ph-${x.id}" value="${esc(d ? d.phone : x.phone)}" placeholder="ej. 11 2345 6789"></div>
+        <div style="flex:1;min-width:200px"><h3>Atiende</h3><select id="ow-${x.id}" class="crm-search" style="min-width:0;width:100%">${['', ...(APP.settings.sellers || [])].map(n => `<option ${n === x.owner ? 'selected' : ''} value="${esc(n)}">${n ? esc(n) : 'Sin asignar'}</option>`).join('')}</select></div>
+      </div>
+      <h3 style="margin-top:12px">Notas del cliente</h3><textarea id="nt-${x.id}" style="min-height:80px">${esc(d ? d.clientNotes : x.notes)}</textarea>
+      <div class="row"><button class="btn dark" data-act="more-save" data-id="${x.id}">Guardar cambios</button><button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cerrar</button></div>
+      <h3 style="margin-top:16px">Historial</h3>
+      <div class="hist-list">${!d ? '<div>Cargando…</div>' : (d.contacts || []).length ? d.contacts.slice().reverse().map(c => `<div>${esc(c.note || c.kind)}<br><span>${new Date(c.at).toLocaleString('es-AR', { dateStyle:'short', timeStyle:'short' })}${c.by ? ' · ' + esc(c.by) : ''}</span></div>`).join('') : '<div>Todavía no hay contactos registrados.</div>'}</div></div>`;
+  }
+  return '';
+}
+function rowHTML(x){
+  const d = x.nextContact ? daysFrom(x.nextContact) : null, cls = isOpen(x) && d !== null ? (d < 0 ? 'late' : d === 0 ? 'today' : '') : '';
+  const wa = waNumber(x.phone);
+  return `<div class="crow ${cls}" id="row-${x.id}">
+    <div class="crow-top"><div><h2>${esc(x.client || 'Sin cliente')} <span class="pill ${x.status}">${STATUS[x.status] || x.status}</span></h2>
+      <div class="sub">N° ${esc(x.num)} · ${esc(x.firstItem ? shortItem(x.firstItem) : '')}${x.items > 1 ? ` y ${x.items - 1} más` : ''} · ${esc(x.date || '')}${x.owner ? ' · Atiende ' + esc(x.owner) : ''}</div>
+      ${dueHTML(x)}</div>
+      <div class="amt">${x.total ? money(x.total) : ''}</div></div>
+    ${x.notes ? `<div class="cnotes">${esc(x.notes)}</div>` : ''}
+    <div class="crow-acts">
+      ${isOpen(x) ? `<button class="btn wa" data-act="wa" data-id="${x.id}" ${wa ? '' : 'disabled title="Falta el WhatsApp del cliente"'}>WhatsApp</button>
+        <button class="btn ghost" data-act="remind" data-id="${x.id}">Recordar en…</button>
+        <button class="btn ghost sold" data-act="sold" data-id="${x.id}">Vendido</button>
+        <button class="btn ghost" data-act="lost" data-id="${x.id}">No le interesa</button>`
+      : `<button class="btn ghost" data-act="reopen" data-id="${x.id}">Volver a seguimiento</button>`}
+      ${!wa && isOpen(x) ? '<button class="btn ghost" data-act="more" data-id="' + x.id + '">Agregar WhatsApp</button>' : `<button class="btn ghost" data-act="more" data-id="${x.id}">Notas e historial</button>`}
+      ${x.hasPdf ? `<a class="btn ghost" href="/api/budgets?action=pdf&id=${encodeURIComponent(x.id)}">Bajar PDF</a>` : ''}
+      <button class="btn ghost" data-act="srv-open" data-id="${x.id}">Abrir</button>
+      <button class="btn ghost" data-act="srv-copy" data-id="${x.id}">Usar como base</button>
+    </div>
+    ${panelHTML(x)}</div>`;
+}
+function renderCrm(){
+  const el = $('#pageCrm'); if (!el || el.hidden) return;
+  const y = el.scrollTop;
+  if (!serverList) { el.innerHTML = `<div class="crm-wrap"><div class="crm-empty">${serverMsg ? esc(serverMsg) : 'Cargando…'}</div></div>`; return; }
+  const L = crmLists();
+  const q = norm(crmQuery);
+  let list = (L[crmFilter] || L.todos).filter(x => !q || norm(`${x.num} ${x.client} ${x.firstItem} ${x.notes} ${x.phone}`).includes(q));
+  if (crmFilter === 'hoy' || crmFilter === 'seguimiento') list.sort((a, b) => (a.nextContact || '9999').localeCompare(b.nextContact || '9999'));
+  else list.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+  const n = L.hoy.length;
+  const chips = [['hoy', 'Para hoy'], ['seguimiento', 'En seguimiento'], ['vendido', 'Vendidos'], ['perdido', 'Perdidos'], ['todos', 'Todos']];
+  el.innerHTML = `<div class="crm-wrap">
+    <div class="crm-head"><h1>${APP.me ? `Hola ${esc(APP.me)}` : 'Seguimiento'}</h1>
+      <p>${n ? `Hoy tenés <b>${n} cliente${n > 1 ? 's' : ''}</b> para escribirle${n > 1 ? 's' : ''}.` : 'No tenés clientes pendientes para hoy.'}</p></div>
+    <div class="crm-tools">
+      <div class="chips">${chips.map(([k, l]) => `<button data-act="chip" data-k="${k}" class="${crmFilter === k ? 'on' : ''}">${l}<span class="n">${L[k].length}</span></button>`).join('')}</div>
+      <input class="crm-search" id="crmQ" value="${esc(crmQuery)}" placeholder="Buscar cliente, número o producto">
+      ${APP.me ? `<label class="tog"><input type="checkbox" id="crmMine" ${crmMine ? 'checked' : ''}> Solo mis clientes</label>` : ''}
+    </div>
+    ${list.length ? list.map(rowHTML).join('') : `<div class="crm-empty">${q ? 'No hay resultados para esa búsqueda.' : crmFilter === 'hoy' ? '¡Todo al día! No hay clientes para escribirle hoy.' : 'No hay presupuestos en esta lista.'}</div>`}
+  </div>`;
+  el.scrollTop = y;
+}
+async function crmUpdate(id, payload, okMsg){
+  try {
+    const r = await srv('crm', { id, ...payload });
+    const k = serverList.findIndex(x => x.id === id); if (k >= 0) serverList[k] = r.summary;
+    if (B.serverId === id) { B.crm = r.crm; B.phone = r.phone; B.clientNotes = r.clientNotes; save(); if (TAB === 'editor') renderForm(); }
+    renderCrm(); renderTabs();
+    return r;
+  } catch(e) { alert(e.message); }
+}
+const sumById = id => normSum((serverList || []).find(x => x.id === id) || {});
+document.addEventListener('input', e => {
+  if (e.target.id === 'crmQ') { crmQuery = e.target.value; const pos = e.target.selectionStart; renderCrm(); const q = $('#crmQ'); if (q) { q.focus(); q.setSelectionRange(pos, pos); } }
+  const m = (e.target.id || '').match(/^wa-(.+)$/); if (m && crmUI[m[1]]) crmUI[m[1]].text = e.target.value;
+});
+document.addEventListener('change', e => {
+  if (e.target.id === 'sellersIn') { APP.settings.sellers = e.target.value.split(',').map(x => x.trim()).filter(Boolean); save(); renderTabs(); }
+  if (e.target.id === 'crmMine') { crmMine = e.target.checked; APP.crmMine = crmMine; save(); renderCrm(); renderTabs(); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act, id = b.dataset.id;
+  switch (a) {
+    case 'tab': go(b.dataset.t); break;
+    case 'who': showWho(); break;
+    case 'set-me': APP.me = b.dataset.n; save(); $('#whoModal').hidden = true; renderTabs(); renderCrm(); break;
+    case 'chip': crmFilter = b.dataset.k; APP.crmFilter = crmFilter; save(); renderCrm(); break;
+    case 'wa': { const x = sumById(id), k = Math.min(x.contacts || 0, (APP.settings.templates || []).length - 1);
+      crmUI[id] = { mode:'wa', tpl:k, text:fillTpl((APP.settings.templates[k] || {}).text, x) }; renderCrm(); break; }
+    case 'tpl': { const x = sumById(id), k = +b.dataset.k; crmUI[id] = { mode:'wa', tpl:k, text:fillTpl(APP.settings.templates[k].text, x) }; renderCrm(); break; }
+    case 'wa-send': { const x = sumById(id), u = crmUI[id], text = ($('#wa-' + id) || {}).value || u.text, n = waNumber(x.phone);
+      if (!n) { alert('Falta el WhatsApp del cliente.'); break; }
+      window.open(`https://wa.me/${n}?text=${encodeURIComponent(text)}`, '_blank');
+      crmUI[id] = { mode:'next', sent:true };
+      crmUpdate(id, { patch:{ status:'seguimiento' }, contact:{ kind:'whatsapp', by:APP.me || '', note:'WhatsApp: ' + text.slice(0, 160) + (text.length > 160 ? '…' : '') } });
+      break; }
+    case 'remind': crmUI[id] = { mode:'next' }; renderCrm(); break;
+    case 'next': { const d = b.dataset.d; delete crmUI[id];
+      crmUpdate(id, { patch:{ nextContact:d === 'none' ? '' : isoAdd(+d), status:'seguimiento' } }); break; }
+    case 'next-date': { const v = ($('#nd-' + id) || {}).value; if (!v) { alert('Elegí una fecha.'); break; } delete crmUI[id];
+      crmUpdate(id, { patch:{ nextContact:v, status:'seguimiento' } }); break; }
+    case 'sold': if (confirm('¿Marcar este presupuesto como vendido? 🎉')) { delete crmUI[id]; crmUpdate(id, { patch:{ status:'vendido', nextContact:'' }, contact:{ kind:'estado', by:APP.me || '', note:'Marcado como vendido' } }); } break;
+    case 'lost': crmUI[id] = { mode:'lost' }; renderCrm(); break;
+    case 'lost-set': delete crmUI[id]; crmUpdate(id, { patch:{ status:'perdido', lostReason:b.dataset.r, nextContact:'' }, contact:{ kind:'estado', by:APP.me || '', note:'Perdido: ' + b.dataset.r } }); break;
+    case 'reopen': crmUI[id] = { mode:'next' }; crmUpdate(id, { patch:{ status:'seguimiento', lostReason:'' }, contact:{ kind:'estado', by:APP.me || '', note:'Volvió a seguimiento' } }); break;
+    case 'more': crmUI[id] = { mode:'more', detail:null }; renderCrm();
+      srvGet({ action:'get', id }).then(d => { if (crmUI[id] && crmUI[id].mode === 'more') { const c = (d.budget && d.budget.crm) || {}; crmUI[id].detail = { phone:d.budget.phone || '', clientNotes:d.budget.clientNotes || '', contacts:c.contacts || [] }; renderCrm(); } }).catch(() => {});
+      break;
+    case 'more-save': { const phone = $('#ph-' + id).value, notes = $('#nt-' + id).value, owner = $('#ow-' + id).value;
+      if (phone.trim() && !waNumber(phone) && !confirm('El WhatsApp no parece válido (característica + número). ¿Guardar igual?')) break;
+      delete crmUI[id]; crmUpdate(id, { phone, clientNotes:notes, patch:{ owner } }); break; }
+    case 'crm-close': delete crmUI[id]; renderCrm(); break;
   }
 });
 
