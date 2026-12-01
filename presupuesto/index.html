@@ -150,6 +150,9 @@
   .tabs button.on{background:var(--ink);color:#fff}
   .tabs .badge{background:#C0392B;color:#fff;border-radius:999px;font:600 13px var(--sans);padding:1px 8px;min-width:22px;text-align:center}
   .tabs button.on .badge{background:#fff;color:var(--ink)}
+  .tabs .newbtn{border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:600}
+  .tabs .newbtn:hover{background:var(--ink);color:#fff}
+  .tabs .editing{align-self:center;font-size:14px;color:var(--label);margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
   .mebtn{border:1.5px solid var(--field);background:#fff;border-radius:999px;padding:7px 14px;font:500 15px var(--sans)}
   .mebtn:hover{border-color:var(--ink)}
   .page-crm{height:calc(100vh - 64px);overflow:auto;background:var(--panel);padding:28px 24px 80px;font-size:16px}
@@ -283,6 +286,7 @@
 <div class="modal" id="whoModal" hidden></div>
 <div class="modal" id="afterModal" hidden></div>
 <div class="modal" id="dueModal" hidden></div>
+<div class="modal" id="newModal" hidden></div>
 <input type="file" id="file" accept="image/*" hidden>
 
 <script>
@@ -481,8 +485,32 @@ async function serverInit(){
     APP.settings.nextNum = d.next;
     loadList();
   } catch(_) { if (SERVER !== 'off') SERVER = 'error'; }
-  renderForm(); refresh(); setupTabs();
+  renderForm(); refresh(); setupTabs(); renderTabs();
 }
+function startNew(){
+  APP.budget = B = newBudget(); for (const k in openSearch) delete openSearch[k];
+  saveNow(); renderForm(); refresh(); go('editor'); $('#side').scrollTop = 0; window.scrollTo(0, 0);
+  status('Vista previa del PDF. Se actualiza mientras editás.', ''); $('#warnBox').innerHTML = '';
+  suggestNext();
+}
+function askNew(){
+  const pending = B.items.length && B._dirty;
+  if (!pending) return startNew();
+  const who = B.client ? ` para <b>${esc(B.client)}</b>` : '';
+  const m = $('#newModal');
+  m.innerHTML = `<div class="box"><h2>Tenés un presupuesto empezado</h2>
+    <p>${B.serverId ? `El presupuesto N° ${esc(B.num)}${who} tiene cambios sin descargar.` : `Hay un presupuesto${who} que todavía no descargaste.`}</p>
+    <div class="rowx" style="justify-content:center;flex-direction:column;align-items:stretch">
+      <button class="btn dark" data-act="new-continue" style="font-size:17px;min-height:52px">Seguir con ese presupuesto</button>
+      <button class="btn ghost" data-act="new-start" style="font-size:17px;min-height:52px">Empezar uno nuevo (se borra el anterior)</button></div></div>`;
+  m.hidden = false;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  if (b.dataset.act === 'new-budget') askNew();
+  if (b.dataset.act === 'new-continue') { $('#newModal').hidden = true; go('editor'); }
+  if (b.dataset.act === 'new-start') { $('#newModal').hidden = true; startNew(); }
+});
 let dueChecked = false;
 function checkDueAlert(){
   if (dueChecked || !serverList || !APP.me || !$('#whoModal').hidden) return;
@@ -770,7 +798,7 @@ async function download(){
     // guarda en recientes (sin fotos subidas, para no ocupar espacio)
     const snap = JSON.parse(JSON.stringify(B, (k, v) => typeof v === 'string' && v.startsWith('data:') ? '' : v));
     APP.history = [{ at:Date.now(), name:fileName().replace(/\.pdf$/, ''), budget:snap }, ...APP.history.filter(h => h.name !== fileName().replace(/\.pdf$/, ''))].slice(0, 20);
-    saveNow(); renderForm();
+    B._dirty = false; saveNow(); renderForm();
   } catch(e) { alert(e.message); }
   btn.disabled = false; btn.textContent = 'Descargar PDF';
 }
@@ -926,9 +954,7 @@ function secSettings(){
 function renderForm(){
   const side = $('#side'), y = side.scrollTop;
   const focus = document.activeElement && document.activeElement.id;
-  side.innerHTML = secHeader() + secItems() + secTotals() + secConditions() + secSettings()
-    + `<div class="sec"><h3>¿Terminaste?</h3><p class="help" style="margin-bottom:12px">Para armar otro presupuesto desde cero. ${SERVER === 'ok' ? 'El actual queda en “Seguimiento” si ya lo descargaste.' : 'El actual queda en “Presupuestos descargados” si ya lo descargaste.'}</p>
-       <button class="btn ghost" data-act="new">Empezar un presupuesto nuevo</button></div>`;
+  side.innerHTML = secHeader() + secItems() + secTotals() + secConditions() + secSettings();
   side.scrollTop = y;
   if (focus && $('#' + CSS.escape(focus))) $('#' + CSS.escape(focus)).focus();
   if (typeof renderTabs === 'function') renderTabs();
@@ -944,6 +970,7 @@ document.addEventListener('input', e => {
   if ('money' in el.dataset) v = parseNum(v);
   if (p.startsWith('S:')) setPath(APP.settings, p.slice(2), v); else setPath(B, p, v);
   if (p === 'num') B.autoNum = false;
+  if (!p.startsWith('S:')) B._dirty = true;
   if (p === 'phone') { const w = $('#waPrev'); if (w) { w.innerHTML = waPreview(B.phone); w.className = 'waprev' + (B.phone && !waNumber(B.phone) ? ' bad' : ''); } }
   if ('rerender' in el.dataset) renderForm(); else updateLive();
   save(); refresh();
@@ -966,19 +993,19 @@ document.addEventListener('keydown', e => {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act, i = +b.dataset.i;
-  const rr = () => { save(); renderForm(); refresh(); };
+  const rr = () => { B._dirty = true; save(); renderForm(); refresh(); };
   switch (a) {
     case 'new':
       if (B.items.length && !confirm('¿Empezar un presupuesto nuevo? El actual se borra (si lo descargaste, queda en “Descargados recientemente”).')) break;
       APP.budget = B = newBudget(); for (const k in openSearch) delete openSearch[k]; rr(); window.scrollTo(0, 0); $('#side').scrollTop = 0; suggestNext(); status('Vista previa del PDF. Se actualiza mientras editás.', ''); break;
     case 'srv-open': case 'srv-copy': {
-      if (B.items.length && !confirm(a === 'srv-open' ? '¿Abrir este presupuesto? Se reemplaza el que estás editando.' : '¿Usar este presupuesto como base de uno nuevo? Se reemplaza el que estás editando.')) break;
+      if (B.items.length && B._dirty && !confirm(a === 'srv-open' ? 'Tenés un presupuesto con cambios sin descargar. ¿Abrir este igual? Esos cambios se pierden.' : 'Tenés un presupuesto con cambios sin descargar. ¿Usar este como base igual? Esos cambios se pierden.')) break;
       srvGet({ action:'get', id:b.dataset.id }).then(d => {
         const nb = { ...newBudget(), ...d.budget };
         if (a === 'srv-open') { nb.serverId = d.id; nb.num = String(d.num); nb.autoNum = false; }
         else { nb.serverId = null; nb.autoNum = true; nb.date = today(); nb.crm = null; }
         APP.budget = B = nb; for (const k in openSearch) delete openSearch[k];
-        rr(); $('#side').scrollTop = 0; go('editor');
+        rr(); B._dirty = a === 'srv-copy'; save(); $('#side').scrollTop = 0; go('editor');
         if (a === 'srv-copy') suggestNext();
         status(a === 'srv-open' ? `Abriste el presupuesto N° ${B.num}. Si lo cambiás y lo volvés a descargar, se actualiza.` : 'Presupuesto nuevo armado a partir de uno guardado.', 'ok');
       }).catch(err => alert(err.message));
@@ -1134,10 +1161,13 @@ function crmLists(){
   return by;
 }
 function renderTabs(){
-  const t = $('#tabs'); if (!t || SERVER !== 'ok') return;
-  const n = crmLists().hoy.length;
-  t.innerHTML = `<button data-act="tab" data-t="crm" class="${TAB === 'crm' ? 'on' : ''}">Seguimiento ${n ? `<span class="badge">${n}</span>` : ''}</button>
-    <button data-act="tab" data-t="editor" class="${TAB === 'editor' ? 'on' : ''}">${B.serverId ? `Presupuesto N° ${esc(B.num)}` : 'Nuevo presupuesto'}</button>`;
+  const t = $('#tabs'); if (!t) return;
+  t.hidden = false;
+  const n = SERVER === 'ok' ? crmLists().hoy.length : 0;
+  t.innerHTML = (SERVER === 'ok' ? `<button data-act="tab" data-t="crm" class="${TAB === 'crm' ? 'on' : ''}">Seguimiento ${n ? `<span class="badge">${n}</span>` : ''}</button>` : '')
+    + `<button data-act="new-budget" class="newbtn">+ Nuevo presupuesto</button>`
+    + (TAB === 'editor' && SERVER === 'ok' ? `<span class="editing">${B.serverId ? `Editando el presupuesto N° ${esc(B.num)}${B.client ? ' · ' + esc(B.client) : ''}` : (B.client || B.items.length) ? `Presupuesto nuevo${B.client ? ' · ' + esc(B.client) : ''}` : 'Presupuesto nuevo'}</span>` : '');
+  if (SERVER !== 'ok') return;
   $('#meBox').innerHTML = `<button class="mebtn" data-act="who" title="Cambiar de vendedora">${APP.me ? 'Soy ' + esc(APP.me) : '¿Quién sos?'} ▾</button>`;
 }
 function go(tab){
@@ -1450,6 +1480,7 @@ document.addEventListener('click', e => {
 
 renderForm();
 renderPreview();
+renderTabs();
 serverInit();
 </script>
 </body>
