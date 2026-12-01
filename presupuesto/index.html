@@ -310,6 +310,12 @@
   .calc .wauth input{font-size:16px;padding:10px;border:1.5px solid var(--field);border-radius:7px;flex:1;min-width:160px}
   .calc .err{color:var(--err);font-size:15px;margin-top:8px}
   .calc .okm{color:var(--ok);font-size:15px;margin-top:8px}
+  .calc .crow2.end span{margin-right:auto;margin-top:0}
+  .calc .csearch{margin-bottom:12px;max-width:460px}
+  .calc .clist td{font-size:15px;vertical-align:top}
+  .calc .clist tr.cur td{background:#F8F4EE}
+  .calc .cacts{white-space:nowrap;text-align:right}
+  .calc .cacts .btn{min-height:40px;padding:8px 16px}
   @media (max-width:760px){ .calc .pr{grid-template-columns:1fr 1fr 1fr} .calc .pr.ph{display:none} }
   @media (max-width:900px){
     .editor{grid-template-columns:1fr;height:auto}
@@ -889,7 +895,7 @@ function secItems(){
       return `<div class="item">
         <div class="ihead"><strong id="t-${it.id}">${itemTitle(it, i)}</strong>
           <div class="acts">${i > 0 ? `<button class="tbtn" data-act="move" data-i="${i}" data-d="-1">↑ Subir</button>` : ''}${i < B.items.length - 1 ? `<button class="tbtn" data-act="move" data-i="${i}" data-d="1">↓ Bajar</button>` : ''}
-          <button class="tbtn" data-act="dup" data-i="${i}">Duplicar</button><button class="tbtn danger" data-act="del" data-i="${i}">Quitar</button></div></div>
+          ${it.calc ? `<button class="tbtn" data-act="item-calc" data-i="${i}">Ver cálculo</button>` : ''}<button class="tbtn" data-act="dup" data-i="${i}">Duplicar</button><button class="tbtn danger" data-act="del" data-i="${i}">Quitar</button></div></div>
         ${fArea('Descripción', `items.${i}.desc`, it.desc, 2)}
         <div class="row2">
           <div class="f" style="flex:.6"><label>Cant.</label><input type="number" step="any" min="0" data-path="items.${i}.qty" data-num value="${esc(it.qty)}"></div>
@@ -1233,7 +1239,7 @@ function go(tab){
   if (SERVER !== 'ok' && tab === 'crm') tab = 'editor';
   TAB = tab; $('#pageEditor').hidden = tab !== 'editor'; $('#pageCrm').hidden = tab !== 'crm'; $('#pageCalc').hidden = tab !== 'calc';
   if (tab === 'crm') { renderCrm(); loadList(); }
-  if (tab === 'calc') { renderCalc(); loadWoods(); }
+  if (tab === 'calc') { renderCalc(); loadWoods(); loadCalcs(); }
   renderTabs();
 }
 function setupTabs(){
@@ -1581,10 +1587,12 @@ function renderCalc(){
   const woodOpts = sel => `<option value="">Elegir madera…</option>` + (WOODS.woods || []).map(w => `<option ${w.name === sel ? 'selected' : ''} value="${esc(w.name)}">${esc(w.name)} · ${pesos(woodPrice(w))} el pie</option>`).join('');
   const costRow = (key, label) => `<label class="cf"><span>${label}</span>${cin('costs.' + key, CK.costs[key], '$ 0', 'money')}</label>`;
   el.innerHTML = `<div class="crm-wrap calc">
-    <div class="crm-head"><h1>Calculadora</h1></div>
+    <div class="crm-head"><h1>Calculadora</h1>
+      ${CK.id ? `<p>Editando un cálculo guardado${CK.savedAt ? ' el ' + fmtTs(CK.savedAt) : ''}${CK.by ? ' por ' + esc(CK.by) : ''}.</p>` : ''}</div>
 
     <div class="csec"><h2><span class="step">1</span>Producto</h2>
       <label class="cf wide"><span>Descripción</span><input class="cin" type="text" data-c="desc" value="${esc(CK.desc)}" placeholder="Ej.: Mesa ratona tipo Fernanda 1.25 x 0.40"></label>
+      <label class="cf wide"><span>Cliente (opcional)</span><input class="cin" type="text" data-c="client" value="${esc(CK.client || '')}" placeholder="Nombre del cliente"></label>
       <div class="seg">${['Mueble', 'Tapizado'].map(t => `<button data-act="c-tipo" data-t="${t}" class="${CK.tipo === t ? 'on' : ''}">${t}</button>`).join('')}</div>
     </div>
 
@@ -1630,13 +1638,20 @@ function renderCalc(){
           <label class="cf wide"><span>Carpintería</span>${cin(`options.${i}.carp`, o.carp, '$ 0', 'money')}</label>
           <div class="obrk" id="ob-${i}">${optBreak(r, R)}</div>
           <div class="osug"><span>Precio sugerido (con IVA)</span><b id="os-${i}">${o.wood ? pesos(r.sug) : '—'}</b></div>
-          <button class="btn dark obtn" data-act="c-pass" data-i="${i}" ${o.wood ? '' : 'disabled'}>Pasar al presupuesto</button>
+          <button class="btn dark obtn" data-act="c-pass" data-i="${i}" ${o.wood ? '' : 'disabled'}>${linkedItem() ? 'Actualizar en el presupuesto' : 'Pasar al presupuesto'}</button>
         </div>`; }).join('')}
         ${CK.options.length < 4 ? `<button class="opt add" data-act="c-add-opt">+ Comparar con otra madera</button>` : ''}
       </div>
     </div>
 
-    <div class="crow2 end"><button class="btn ghost" data-act="c-new">Empezar un cálculo nuevo</button></div>
+    <div class="crow2 end">${calcMsg ? `<span class="${calcMsgErr ? 'err' : 'okm'}">${esc(calcMsg)}</span>` : ''}
+      <button class="btn dark" data-act="c-save">${CK.id ? 'Guardar cambios' : 'Guardar cálculo'}</button>
+      <button class="btn ghost" data-act="c-new">Empezar un cálculo nuevo</button></div>
+
+    <div class="csec"><h2>Cálculos guardados</h2>
+      <input class="cin csearch" type="text" id="calcQ" value="${esc(calcQ)}" placeholder="Buscar por producto, cliente o vendedora">
+      <div id="calcRows">${calcRowsHTML()}</div>
+    </div>
 
     <details class="csec woods" ${calcWoodsOpen ? 'open' : ''} id="woodsBox"><summary>Precios de las maderas</summary>${woodsHTML()}</details>
   </div>`;
@@ -1712,16 +1727,81 @@ async function saveWoods(){
   calcWoodsEdit = null; calcWoodMsg = ''; renderCalc();
 }
 
+/* ----- Cálculos guardados ----- */
+const fmtTs = ms => { const d = new Date(ms); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
+let calcList = null, calcQ = '', calcMsg = '', calcMsgErr = false, calcShowAll = false;
+const linkedItem = () => CK.itemId ? B.items.find(it => it.id === CK.itemId) : null;
+const calcSummary = () => { const R = calcAll(); return R.opts.filter(r => r.wood).map(r => ({ wood:r.wood, sug:Math.round(r.sug) })); };
+const cleanCalc = c => { const o = JSON.parse(JSON.stringify(c)); delete o._dirty; delete o.sum; return o; };
+async function loadCalcs(){
+  if (SERVER !== 'ok') { calcList = APP.calcsLocal || []; return; }
+  try { const d = await srvGet({ action:'calcs' }); calcList = d.items || []; } catch(_) { if (!calcList) calcList = []; }
+  const r = $('#calcRows'); if (r) r.innerHTML = calcRowsHTML();
+}
+function calcRowsHTML(){
+  if (!calcList) return '<p class="muted">Cargando…</p>';
+  const q = norm(calcQ);
+  const all = calcList.filter(c => !q || norm(`${c.desc} ${c.client} ${c.by} ${c.budgetNum}`).includes(q));
+  if (!all.length) return `<p class="muted">${q ? 'No hay cálculos con esa búsqueda.' : 'Todavía no hay cálculos guardados.'}</p>`;
+  const list = calcShowAll || q ? all : all.slice(0, 15);
+  return `<table class="wt clist"><tr><th>Fecha</th><th>Producto</th><th>Cliente</th><th>Hecho por</th><th>Precio sugerido</th><th></th></tr>
+    ${list.map(c => `<tr class="${c.id === CK.id ? 'cur' : ''}"><td>${c.savedAt ? fmtTs(c.savedAt) : ''}</td>
+      <td><b>${esc(c.desc || 'Sin descripción')}</b>${c.budgetNum ? `<br><span class="muted">Presupuesto N° ${esc(c.budgetNum)}</span>` : ''}</td>
+      <td>${esc(c.client || '')}</td><td>${esc(c.by || '')}</td>
+      <td>${(c.sum || []).map(s => `${esc(s.wood)}: <b>${pesos(s.sug)}</b>`).join('<br>') || '—'}</td>
+      <td class="cacts"><button class="btn ghost" data-act="c-open" data-id="${esc(c.id)}">Abrir</button>
+        <button class="tbtn" data-act="c-copy" data-id="${esc(c.id)}">Copiar</button>
+        <button class="tbtn danger" data-act="c-del" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join('')}</table>
+    ${all.length > list.length ? `<div class="crow2"><button class="btn ghost" data-act="c-all">Ver todos (${all.length})</button></div>` : ''}`;
+}
+async function saveCalc(quiet){
+  if (!CK.client && linkedItem() && B.client) CK.client = B.client;
+  const rec = { ...cleanCalc(CK), by:CK.by || APP.me || '', sum:calcSummary() };
+  if (SERVER === 'ok') {
+    try {
+      const r = await srv('calcsave', { calc:rec });
+      CK.id = r.calc.id; CK.savedAt = r.calc.savedAt; CK.by = r.calc.by;
+      calcList = [r.calc, ...(calcList || []).filter(c => c.id !== r.calc.id)];
+    } catch(e) { calcMsg = 'No se pudo guardar: ' + e.message; calcMsgErr = true; if (!quiet) renderCalc(); return false; }
+  } else {
+    CK.id = CK.id || 'c' + Date.now().toString(36); CK.savedAt = Date.now(); CK.by = rec.by;
+    const loc = { ...rec, id:CK.id, savedAt:CK.savedAt };
+    APP.calcsLocal = [loc, ...(APP.calcsLocal || []).filter(c => c.id !== CK.id)].slice(0, 300); calcList = APP.calcsLocal;
+  }
+  CK._dirty = false; save();
+  if (!quiet) { calcMsg = 'Cálculo guardado.'; calcMsgErr = false; renderCalc(); }
+  return true;
+}
+function openCalc(rec, copy){
+  if (CK._dirty && !confirm('El cálculo que tenés abierto tiene cambios sin guardar. ¿Abrir este igual? Esos cambios se pierden.')) return false;
+  const c = { ...newCalc(), ...cleanCalc(rec) };
+  delete c.savedAt;
+  if (copy) { c.id = null; c.itemId = null; c.budgetNum = ''; c.by = ''; c.desc = (c.desc || '') + ' (copia)'; c._dirty = true; }
+  else c.savedAt = rec.savedAt;
+  APP.calc = CK = c; calcMsg = copy ? 'Copia lista. Cambiá lo que necesites y guardala.' : ''; calcMsgErr = false; save();
+  return true;
+}
+
 function passToBudget(i, where){
   const R = calcAll(), r = R.opts[i]; if (!r || !r.wood) return;
   if (where === 'new') { APP.budget = B = newBudget(); for (const k in openSearch) delete openSearch[k]; suggestNext(); }
   const desc = [CK.desc.trim() || 'Mueble a medida', 'en ' + r.wood].join(' ');
-  const snap = JSON.parse(JSON.stringify({ ...CK, chosen:i, pies:r2(R.pies), madera:Math.round(r.madera), costo:Math.round(r.base), sugerido:Math.round(r.sug), precioPie:r.pp, at:isoNow() }));
-  B.items.push(newItem({ desc, unit:Math.round(r.sug), status:'A fabricar', calc:snap }));
+  const upd = where === 'update' ? linkedItem() : null;
+  if (!upd) CK.itemId = 'i' + Math.random().toString(36).slice(2, 9);
+  CK.budgetNum = B.num || ''; if (!CK.client && B.client) CK.client = B.client;
+  const snap = () => JSON.parse(JSON.stringify({ ...cleanCalc(CK), chosen:i, pies:r2(R.pies), madera:Math.round(r.madera), costo:Math.round(r.base), sugerido:Math.round(r.sug), precioPie:r.pp, at:isoNow() }));
+  let it;
+  if (upd) {
+    if (!upd.calc || upd.desc === upd.calc.autoDesc) upd.desc = desc;
+    upd.unit = Math.round(r.sug); it = upd;
+  } else { it = newItem({ id:CK.itemId, desc, unit:Math.round(r.sug), status:'A fabricar' }); B.items.push(it); }
+  it.calc = { ...snap(), autoDesc:desc };
   B._dirty = true; saveNow(); renderForm(); refresh(); go('editor');
-  status(`Agregado: ${desc} · ${pesos(r.sug)}. Podés cambiar el precio en el presupuesto.`, 'ok');
+  status(`${upd ? 'Actualizado' : 'Agregado'}: ${desc} · ${pesos(r.sug)}. Podés cambiar el precio en el presupuesto.`, 'ok');
+  saveCalc(true).then(ok => { if (ok && it.calc) { it.calc.id = CK.id; saveNow(); } });
 }
 function askPass(i){
+  if (linkedItem()) return passToBudget(i, 'update');
   if (!B.items.length) return passToBudget(i, 'cur');
   const who = B.client ? ` de <b>${esc(B.client)}</b>` : '';
   const m = $('#newModal');
@@ -1737,9 +1817,10 @@ function askPass(i){
 document.addEventListener('input', e => {
   const el = e.target;
   if (el.dataset && el.dataset.c) {
-    setPath(CK, el.dataset.c, el.value); save();
+    setPath(CK, el.dataset.c, el.value); CK._dirty = true; calcMsg = ''; save();
     if ('re' in el.dataset) renderCalc(); else updateCalcLive();
   }
+  if (el.id === 'calcQ') { calcQ = el.value; const r = $('#calcRows'); if (r) r.innerHTML = calcRowsHTML(); }
   if (el.dataset && el.dataset.w && calcWoodsEdit) {
     setPath(calcWoodsEdit, el.dataset.w, el.type === 'checkbox' ? el.checked : el.value);
     if (el.type === 'checkbox') renderCalc();
@@ -1750,6 +1831,15 @@ document.addEventListener('change', e => {
   const w = (el.dataset && el.dataset.w) || '';
   if (calcWoodsEdit && (w.endsWith('priceUsd') || w === 'dolar.rate')) renderCalc();
 });
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act="item-calc"]'); if (!b) return;
+  const it = B.items[+b.dataset.i]; if (!it || !it.calc) return;
+  const fresh = it.calc.id && (calcList || []).find(c => c.id === it.calc.id);
+  const rec = { ...(fresh || it.calc), itemId:it.id };
+  delete rec.chosen; delete rec.pies; delete rec.madera; delete rec.costo; delete rec.sugerido; delete rec.precioPie; delete rec.at; delete rec.autoDesc;
+  if (!openCalc(rec, false)) return;
+  go('calc'); $('#pageCalc').scrollTop = 0;
+});
 document.addEventListener('toggle', e => { if (e.target.id === 'woodsBox') calcWoodsOpen = e.target.open; }, true);
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act]'); if (!b) return;
@@ -1757,7 +1847,7 @@ document.addEventListener('click', e => {
   if (!a.startsWith('c-')) return;
   switch (a) {
     case 'c-tipo': CK.tipo = b.dataset.t; if (CK.tipo === 'Tapizado' && !CK.cloths.length) CK.cloths.push(newCloth()); break;
-    case 'c-add-piece': CK.pieces.push(newPiece()); break;
+    case 'c-add-piece': CK.pieces.push(newPiece()); CK._dirty = true; break;
     case 'c-del-piece': CK.pieces.splice(i, 1); if (!CK.pieces.length) CK.pieces.push(newPiece()); break;
     case 'c-add-cloth': CK.cloths.push(newCloth()); break;
     case 'c-del-cloth': CK.cloths.splice(i, 1); break;
@@ -1766,13 +1856,24 @@ document.addEventListener('click', e => {
     case 'c-pass': askPass(i); return;
     case 'c-pass-to': $('#newModal').hidden = true; passToBudget(i, b.dataset.w); return;
     case 'c-pass-cancel': $('#newModal').hidden = true; return;
-    case 'c-new': if (!confirm('¿Borrar este cálculo y empezar uno nuevo?')) return; APP.calc = CK = newCalc(); break;
+    case 'c-new': if (CK._dirty && !confirm('El cálculo tiene cambios sin guardar. ¿Empezar uno nuevo igual?')) return; APP.calc = CK = newCalc(); calcMsg = ''; $('#pageCalc').scrollTop = 0; break;
+    case 'c-save': saveCalc(); return;
+    case 'c-open': case 'c-copy': { const rec = (calcList || []).find(c => c.id === b.dataset.id); if (!rec) return;
+      if (!openCalc(rec, a === 'c-copy')) return; renderCalc(); $('#pageCalc').scrollTop = 0; return; }
+    case 'c-del': { const rec = (calcList || []).find(c => c.id === b.dataset.id); if (!rec) return;
+      if (!confirm(`¿Borrar el cálculo "${rec.desc || 'sin descripción'}"? No se puede deshacer.`)) return;
+      calcList = calcList.filter(c => c.id !== rec.id);
+      if (SERVER === 'ok') srv('calcdel', { id:rec.id }).catch(e => alert(e.message)); else { APP.calcsLocal = calcList; }
+      if (CK.id === rec.id) { CK.id = null; CK.savedAt = null; }
+      break; }
+    case 'c-all': calcShowAll = true; break;
     case 'c-woods-edit': calcWoodsEdit = JSON.parse(JSON.stringify({ woods:WOODS.woods || [], dolar:{ rate:(WOODS.dolar || {}).rate || '' } })); calcWoodMsg = ''; calcWoodsOpen = true; break;
     case 'c-woods-cancel': calcWoodsEdit = null; calcWoodMsg = ''; break;
     case 'c-wood-add': calcWoodsEdit.woods.push({ name:'', price:'', usd:false, priceUsd:null }); break;
     case 'c-wood-del': calcWoodsEdit.woods.splice(i, 1); break;
     case 'c-woods-save': saveWoods(); return;
   }
+  if (/^c-(tipo|add-|del-)/.test(a) && a !== 'c-del') CK._dirty = true;
   save(); renderCalc();
 });
 
