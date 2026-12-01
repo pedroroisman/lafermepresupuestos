@@ -65,3 +65,38 @@ Después de cambiarlas hay que volver a publicar (*Deployments → … → Redep
 4. **Descargar PDF** baja el archivo con el nombre "Presupuesto N° - Cliente.pdf".
 
 Las condiciones, descuentos y sucursales se pueden guardar como predeterminados. Los últimos 20 presupuestos descargados quedan en "Descargados recientemente" (en ese navegador).
+
+## Archivo central de presupuestos
+
+`api/budgets.js` guarda todos los presupuestos (datos, PDF y fotos subidas) para que se vean desde cualquier computadora, y asigna la numeración sin repetir.
+Necesita dos servicios conectados al proyecto en Vercel (Storage):
+
+- **Upstash Redis** (desde el Marketplace): datos y numeración. Crea las variables `KV_REST_API_URL` y `KV_REST_API_TOKEN`.
+- **Vercel Blob** (privado): PDFs y fotos. Crea la variable `BLOB_READ_WRITE_TOKEN`.
+
+Sin esos servicios la herramienta funciona igual, guardando solo en cada computadora.
+
+## Seguimiento (CRM)
+
+Con el archivo central conectado, la herramienta abre en **Seguimiento**:
+
+- Cada presupuesto descargado queda "Enviado", asignado a la vendedora que lo hizo y con un recordatorio para dentro de 2 días (configurable).
+- **Para hoy** muestra los clientes a contactar hoy o atrasados. El botón **WhatsApp** abre la conversación con un mensaje ya escrito y editable; después se elige cuándo volver a escribir.
+- Estados: Enviado, En seguimiento, Vendido, Perdido (con motivo). Cada contacto queda en el historial.
+- Vendedoras, días del primer recordatorio y textos de los mensajes se editan en Configuración.
+
+## Postventa y resumen
+
+- Al marcar **Vendido** se pide la fecha de entrega. La herramienta recuerda escribirle al cliente al día siguiente ("¿llegó todo bien?") y a los 30 días ("¿cómo quedó?").
+- **Resumen del mes** (en Seguimiento, protegido con las variables `RESUMEN_USER` y `RESUMEN_PASSWORD`): presupuestos enviados, ventas, monto vendido, % de cierre, motivos de pérdida y detalle por vendedora.
+
+## Calculadora (reemplaza la de AppSheet)
+
+Pestaña **Calculadora**: se cargan las piezas (largo, ancho, espesor, cantidad), los otros costos y hasta 4 maderas para comparar.
+
+- Pies de cada pieza = largo (m) × ancho (m) × espesor (pulg) × 10,764 × cantidad × 1,1 (10% de desperdicio).
+- Costo de madera = total de pies × precio del pie.
+- Mueble: carpintería + madera + lustre + vidriería + herrería + tapizado + otros. Tapizado: carpintería + madera + tapicería + tela + otros.
+- Precio sugerido = (costo − tela) × mark-up × 1,21 + tela.
+- **Pasar al presupuesto** agrega el producto con el precio sugerido (y guarda el cálculo dentro del presupuesto).
+- **Precios de las maderas**: lista compartida por todas las computadoras. Para cambiarla se piden `RESUMEN_USER` / `RESUMEN_PASSWORD`. Las maderas marcadas en dólares se calculan con el "Dólar hoy".
