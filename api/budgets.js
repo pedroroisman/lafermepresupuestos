@@ -11,11 +11,13 @@
 //   POST /api/budgets?action=pdf               → guarda el PDF de un presupuesto
 //   POST /api/budgets?action=setnext           → cambia el próximo número
 //   POST /api/budgets?action=stats             → resumen del mes (pide RESUMEN_USER / RESUMEN_PASSWORD)
+//   GET  /api/budgets?action=woods             → lista de maderas y precio por pie (calculadora)
+//   POST /api/budgets?action=woods             → guarda la lista de maderas (pide RESUMEN_USER / RESUMEN_PASSWORD)
 //   POST /api/budgets?action=crm               → seguimiento: estado, próximo contacto, contactos, WhatsApp, notas
 
 const START = 1700;
 const P = 'lf:pres:';
-const KEY = { counter: P + 'counter', idx: P + 'idx', sum: P + 'sum', rec: id => P + 'b:' + id };
+const KEY = { counter: P + 'counter', idx: P + 'idx', sum: P + 'sum', rec: id => P + 'b:' + id, woods: P + 'woods' };
 
 // ---------- Configuración (busca las variables aunque tengan otro prefijo) ----------
 function envFind(...patterns) {
@@ -163,6 +165,11 @@ module.exports = async (req, res) => {
         return res.status(200).send(f.buffer);
       }
 
+      if (action === 'woods') {
+        const raw = await redis(['GET', KEY.woods]);
+        return res.status(200).json(raw ? JSON.parse(raw) : { woods: null });
+      }
+
       if (action === 'file') {
         const u = String(q.u || '');
         if (!isBlobUrl(u)) return res.status(403).send('No permitido');
@@ -278,6 +285,28 @@ module.exports = async (req, res) => {
         }
         const month = /^\d{4}-\d{2}$/.test(body.month || '') ? body.month : new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 7);
         return res.status(200).json(await monthStats(month));
+      }
+
+      if (action === 'woods') {
+        const user = process.env.RESUMEN_USER || 'admin', pass = process.env.RESUMEN_PASSWORD;
+        if (!pass) return res.status(503).json({ error: 'Falta configurar RESUMEN_PASSWORD en Vercel (Environment Variables).' });
+        if (!safeEqual(body.user, user) || !safeEqual(body.password, pass)) {
+          await new Promise(r => setTimeout(r, 900));
+          return res.status(401).json({ error: 'Usuario o contraseña incorrectos.' });
+        }
+        const num = v => { const n = Number(v); return isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null; };
+        const woods = (Array.isArray(body.woods) ? body.woods : []).slice(0, 80).map(w => ({
+          name: String(w.name || '').trim().slice(0, 60),
+          price: num(w.price) || 0,
+          usd: w.usd === true,
+          priceUsd: num(w.priceUsd),
+          date: /^\d{4}-\d{2}-\d{2}$/.test(w.date || '') ? w.date : '',
+        })).filter(w => w.name);
+        if (!woods.length) return res.status(400).json({ error: 'La lista de maderas está vacía.' });
+        const d = body.dolar || {};
+        const data = { woods, dolar: { rate: num(d.rate), date: /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') ? d.date : '' }, updatedAt: Date.now() };
+        await redis(['SET', KEY.woods, JSON.stringify(data)]);
+        return res.status(200).json(data);
       }
 
       if (action === 'setnext') {
