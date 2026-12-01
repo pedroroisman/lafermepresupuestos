@@ -100,3 +100,5 @@ Pestaña **Calculadora**: se cargan las piezas (largo, ancho, espesor, cantidad)
 - Precio sugerido = (costo − tela) × mark-up × 1,21 + tela.
 - **Pasar al presupuesto** agrega el producto con el precio sugerido (y guarda el cálculo dentro del presupuesto).
 - **Precios de las maderas**: lista compartida por todas las computadoras. Para cambiarla se piden `RESUMEN_USER` / `RESUMEN_PASSWORD`. Las maderas marcadas en dólares se calculan con el "Dólar hoy".
+- **Cálculos guardados**: tabla compartida (en Upstash, clave `lf:pres:calcs`) con fecha, producto, cliente, vendedora y precio sugerido. Cada cálculo se puede **Abrir** para editarlo, **Copiar** como base de otro o **Borrar**. Se guarda con el botón "Guardar cálculo" y también solo al pasarlo al presupuesto.
+- En el presupuesto, los productos que vienen de la calculadora tienen el botón **Ver cálculo**. Si se modifica, el botón pasa a "Actualizar en el presupuesto" y cambia el precio de ese mismo producto en vez de agregar otro.
