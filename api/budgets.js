@@ -13,11 +13,14 @@
 //   POST /api/budgets?action=stats             → resumen del mes (pide RESUMEN_USER / RESUMEN_PASSWORD)
 //   GET  /api/budgets?action=woods             → lista de maderas y precio por pie (calculadora)
 //   POST /api/budgets?action=woods             → guarda la lista de maderas (pide RESUMEN_USER / RESUMEN_PASSWORD)
+//   GET  /api/budgets?action=calcs             → cálculos guardados de la calculadora
+//   POST /api/budgets?action=calcsave          → guarda/actualiza un cálculo
+//   POST /api/budgets?action=calcdel           → borra un cálculo
 //   POST /api/budgets?action=crm               → seguimiento: estado, próximo contacto, contactos, WhatsApp, notas
 
 const START = 1700;
 const P = 'lf:pres:';
-const KEY = { counter: P + 'counter', idx: P + 'idx', sum: P + 'sum', rec: id => P + 'b:' + id, woods: P + 'woods' };
+const KEY = { counter: P + 'counter', idx: P + 'idx', sum: P + 'sum', rec: id => P + 'b:' + id, woods: P + 'woods', calcs: P + 'calcs' };
 
 // ---------- Configuración (busca las variables aunque tengan otro prefijo) ----------
 function envFind(...patterns) {
@@ -165,6 +168,14 @@ module.exports = async (req, res) => {
         return res.status(200).send(f.buffer);
       }
 
+      if (action === 'calcs') {
+        const all = await redis(['HGETALL', KEY.calcs]) || [];
+        const items = [];
+        for (let i = 1; i < all.length; i += 2) { try { items.push(JSON.parse(all[i])); } catch (_) {} }
+        items.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
+        return res.status(200).json({ items });
+      }
+
       if (action === 'woods') {
         const raw = await redis(['GET', KEY.woods]);
         return res.status(200).json(raw ? JSON.parse(raw) : { woods: null });
@@ -307,6 +318,22 @@ module.exports = async (req, res) => {
         const data = { woods, dolar: { rate: num(d.rate), date: /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') ? d.date : '' }, updatedAt: Date.now() };
         await redis(['SET', KEY.woods, JSON.stringify(data)]);
         return res.status(200).json(data);
+      }
+
+      if (action === 'calcsave') {
+        const c = body.calc || {};
+        const id = cleanId(c.id) || ('c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6));
+        const str = JSON.stringify({ ...c, id, savedAt: Date.now() });
+        if (str.length > 200000) return res.status(413).json({ error: 'El cálculo es demasiado grande.' });
+        await redis(['HSET', KEY.calcs, id, str]);
+        return res.status(200).json({ calc: JSON.parse(str) });
+      }
+
+      if (action === 'calcdel') {
+        const id = cleanId(body.id);
+        if (!id) return res.status(400).json({ error: 'Falta el cálculo.' });
+        await redis(['HDEL', KEY.calcs, id]);
+        return res.status(200).json({ ok: true });
       }
 
       if (action === 'setnext') {
