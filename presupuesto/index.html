@@ -151,7 +151,7 @@
   .tabs .badge{background:#C0392B;color:#fff;border-radius:999px;font:600 13px var(--sans);padding:1px 8px;min-width:22px;text-align:center}
   .tabs button.on .badge{background:#fff;color:var(--ink)}
   .tabs .newbtn{border:1.5px solid var(--ink);background:#fff;color:var(--ink);font-weight:600}
-  .tabs .newbtn:hover{background:var(--ink);color:#fff}
+  .tabs .newbtn:hover,.tabs .newbtn.on{background:var(--ink);color:#fff}
   .tabs .editing{align-self:center;font-size:14px;color:var(--label);margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:340px}
   .mebtn{border:1.5px solid var(--field);background:#fff;border-radius:999px;padding:7px 14px;font:500 15px var(--sans)}
   .mebtn:hover{border-color:var(--ink)}
@@ -311,6 +311,24 @@
   .calc .err{color:var(--err);font-size:15px;margin-top:8px}
   .calc .okm{color:var(--ok);font-size:15px;margin-top:8px}
   .calc .crow2.end span{margin-right:auto;margin-top:0}
+  .calc .ccard{background:#fff;border:1px solid #DDD5C8;border-radius:12px;padding:18px 20px;margin-bottom:14px}
+  .calc .ccard.cur{border-left:5px solid var(--oak)}
+  .calc .cc-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:14px}
+  .calc .cc-top h3{font:600 18px/1.35 var(--sans);margin-bottom:3px}
+  .calc .cc-body{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.6fr);gap:18px}
+  .calc .cc-left{border:1px solid #EAE3D8;border-radius:10px;padding:14px 16px}
+  .calc .kv{margin-bottom:10px}
+  .calc .kv span{display:block;font-size:13px;color:var(--label)}
+  .calc .kv b{font-weight:500;font-size:16px}
+  .calc .cc-opt{border-top:1px solid #EAE3D8;padding-top:10px;margin-top:4px}
+  .calc .cc-wood{font:600 15px var(--sans);margin-bottom:8px}
+  .calc .cc-brk{font-size:13px;color:var(--label);line-height:1.5;margin:-4px 0 10px}
+  .calc .cc-right{border:1px solid #EAE3D8;border-radius:10px;padding:14px 16px;overflow-x:auto}
+  .calc .cc-right h4{font:400 19px var(--serif);margin-bottom:8px}
+  .calc .cc-right h4 .cnt{font:600 12px var(--sans);background:#EEE9E1;border-radius:4px;padding:1px 6px;vertical-align:middle}
+  .calc .cc-right .wt td,.calc .cc-right .wt th{font-size:14px;white-space:nowrap}
+  .calc .cc-right .wt tr.tot td{font-weight:600;border-bottom:0}
+  @media (max-width:900px){ .calc .cc-body{grid-template-columns:1fr} }
   .calc .csearch{margin-bottom:12px;max-width:460px}
   .calc .clist td{font-size:15px;vertical-align:top}
   .calc .clist tr.cur td{background:#F8F4EE}
@@ -328,7 +346,7 @@
 </head>
 <body>
 <header class="bar">
-  <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254.933 42.0613" aria-label="La Ferme"> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 52.730469 13.566406 L 52.578125 13.566406 C 51.011719 17.761719 49.441406 22.007812 47.976562 26.105469 L 57.027344 26.105469 Z M 57.53125 40.109375 L 57.53125 38.644531 C 60.71875 38.238281 61.121094 37.785156 60.414062 35.761719 C 59.808594 33.890625 58.847656 31.261719 57.785156 28.378906 L 47.167969 28.378906 C 46.410156 30.503906 45.699219 32.578125 44.992188 34.648438 C 43.980469 37.734375 44.386719 38.238281 48.179688 38.644531 L 48.179688 40.109375 L 37.105469 40.109375 L 37.105469 38.644531 C 40.339844 38.1875 41.050781 37.835938 42.769531 33.4375 L 53.234375 6.992188 L 55.003906 6.488281 C 58.140625 15.183594 61.527344 24.691406 64.761719 33.4375 C 66.378906 37.835938 67.035156 38.289062 70.324219 38.644531 L 70.324219 40.109375 Z M 57.53125 40.109375 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 139.53125 32.070312 C 139.226562 33.839844 138.214844 38.542969 137.761719 40.109375 L 113.136719 40.109375 L 113.136719 38.644531 C 117.6875 38.289062 118.09375 37.933594 118.09375 33.738281 L 118.09375 13.769531 C 118.09375 9.21875 117.6875 9.066406 113.796875 8.710938 L 113.796875 7.246094 L 136.546875 7.246094 C 136.597656 8.410156 136.851562 11.898438 137.003906 14.578125 L 135.484375 14.832031 C 135.03125 12.757812 134.472656 11.542969 133.765625 10.484375 C 133.058594 9.421875 131.695312 9.066406 128.207031 9.066406 L 124.566406 9.066406 C 122.949219 9.066406 122.847656 9.21875 122.847656 10.734375 L 122.847656 22.109375 L 127.394531 22.109375 C 131.894531 22.109375 132.199219 21.707031 132.855469 18.316406 L 134.375 18.316406 L 134.375 28.078125 L 132.855469 28.078125 C 132.199219 24.488281 131.796875 24.183594 127.394531 24.183594 L 122.847656 24.183594 L 122.847656 33.539062 C 122.847656 35.964844 123.148438 37.078125 124.058594 37.683594 C 125.019531 38.289062 126.789062 38.289062 129.164062 38.289062 C 132.804688 38.289062 134.324219 37.882812 135.433594 36.621094 C 136.292969 35.558594 137.253906 33.839844 138.015625 31.816406 Z M 139.53125 32.070312 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 154.007812 24.082031 C 156.488281 24.082031 158.15625 23.675781 159.417969 22.667969 C 161.289062 21.148438 162.097656 19.128906 162.097656 16.398438 C 162.097656 10.9375 158.609375 8.914062 154.96875 8.914062 C 153.554688 8.914062 152.695312 9.117188 152.289062 9.421875 C 151.9375 9.722656 151.785156 10.28125 151.785156 11.59375 L 151.785156 24.082031 Z M 172.667969 40.515625 C 172.109375 40.515625 171.503906 40.515625 170.945312 40.464844 C 166.648438 40.210938 164.578125 39.046875 162.351562 35.8125 C 160.632812 33.386719 158.914062 30.300781 157.449219 27.824219 C 156.539062 26.359375 155.726562 25.75 153.25 25.75 L 151.785156 25.75 L 151.785156 33.6875 C 151.785156 37.988281 152.238281 38.339844 156.234375 38.644531 L 156.234375 40.109375 L 142.632812 40.109375 L 142.632812 38.644531 C 146.679688 38.339844 147.132812 37.988281 147.132812 33.6875 L 147.132812 13.515625 C 147.132812 9.269531 146.730469 9.015625 142.835938 8.710938 L 142.835938 7.246094 L 155.628906 7.246094 C 159.472656 7.246094 161.949219 7.703125 163.867188 8.964844 C 165.890625 10.28125 167.257812 12.554688 167.257812 15.589844 C 167.257812 19.988281 164.527344 22.617188 160.835938 24.234375 C 161.695312 25.800781 163.769531 29.1875 165.285156 31.464844 C 167.105469 34.195312 168.117188 35.507812 169.328125 36.824219 C 170.644531 38.238281 171.753906 38.796875 172.867188 39.148438 Z M 172.667969 40.515625 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 204.457031 40.109375 L 204.457031 38.644531 C 208.550781 38.238281 208.703125 37.933594 208.652344 32.675781 L 208.5 12.300781 L 208.296875 12.300781 L 196.164062 39.757812 L 195.101562 39.757812 L 183.929688 12.960938 L 183.828125 12.960938 L 183.070312 27.167969 C 182.867188 31.3125 182.867188 33.585938 182.96875 35.507812 C 183.070312 37.886719 184.234375 38.289062 187.621094 38.59375 L 187.621094 40.109375 L 175.738281 40.109375 L 175.738281 38.59375 C 178.671875 38.289062 179.632812 37.683594 179.984375 35.609375 C 180.289062 33.890625 180.59375 31.566406 180.996094 26.308594 L 181.707031 15.890625 C 182.160156 9.472656 181.855469 9.167969 177.304688 8.710938 L 177.304688 7.246094 L 186.054688 7.246094 L 197.226562 31.96875 L 208.652344 7.246094 L 217.5 7.246094 L 217.5 8.710938 C 213.101562 9.117188 212.796875 9.269531 212.949219 14.324219 L 213.40625 32.675781 C 213.558594 37.933594 213.710938 38.238281 218.058594 38.644531 L 218.058594 40.109375 Z M 204.457031 40.109375 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 248.304688 32.070312 C 248.003906 33.839844 246.992188 38.542969 246.535156 40.109375 L 221.914062 40.109375 L 221.914062 38.644531 C 226.464844 38.289062 226.867188 37.933594 226.867188 33.738281 L 226.867188 13.769531 C 226.867188 9.21875 226.464844 9.066406 222.570312 8.710938 L 222.570312 7.246094 L 245.324219 7.246094 C 245.375 8.410156 245.625 11.898438 245.777344 14.578125 L 244.261719 14.832031 C 243.804688 12.757812 243.25 11.542969 242.542969 10.484375 C 241.835938 9.421875 240.46875 9.066406 236.980469 9.066406 L 233.339844 9.066406 C 231.722656 9.066406 231.621094 9.21875 231.621094 10.734375 L 231.621094 22.109375 L 236.171875 22.109375 C 240.671875 22.109375 240.972656 21.707031 241.632812 18.316406 L 243.148438 18.316406 L 243.148438 28.078125 L 241.632812 28.078125 C 240.972656 24.488281 240.570312 24.183594 236.171875 24.183594 L 231.621094 24.183594 L 231.621094 33.539062 C 231.621094 35.964844 231.925781 37.078125 232.835938 37.683594 C 233.796875 38.289062 235.566406 38.289062 237.941406 38.289062 C 241.582031 38.289062 243.097656 37.882812 244.210938 36.621094 C 245.070312 35.558594 246.03125 33.839844 246.789062 31.816406 Z M 248.304688 32.070312 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 36.261719 30.574219 C 35.898438 32.457031 34.621094 38.226562 34.078125 40.109375 L 6.5625 40.109375 L 6.5625 38.410156 C 11.664062 38.042969 12.148438 37.617188 12.148438 32.457031 L 12.148438 8.160156 C 12.148438 2.996094 11.785156 2.695312 6.804688 2.328125 L 6.804688 0.628906 L 22.65625 0.628906 L 22.65625 2.328125 C 17.859375 2.695312 17.3125 2.9375 17.3125 8.160156 L 17.3125 32.152344 C 17.3125 35.433594 17.617188 36.648438 18.710938 37.253906 C 19.921875 37.921875 21.988281 38.042969 24.539062 38.042969 C 27.882812 38.042969 29.945312 37.742188 31.34375 36.160156 C 32.4375 34.945312 33.53125 33.003906 34.441406 30.210938 Z M 36.261719 30.574219 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 107.960938 9.800781 C 107.414062 7.371094 107.050781 6.15625 106.261719 4.941406 C 105.230469 3.242188 103.953125 2.691406 99.339844 2.691406 L 94.722656 2.691406 C 92.898438 2.691406 92.71875 2.875 92.71875 4.636719 L 92.71875 19.09375 L 98.972656 19.09375 C 104.5 19.09375 104.804688 18.546875 105.53125 14.597656 L 107.292969 14.597656 L 107.292969 26.320312 L 105.53125 26.320312 C 104.804688 22.128906 104.5 21.460938 98.972656 21.460938 L 92.71875 21.460938 L 92.71875 32.457031 C 92.71875 37.679688 93.203125 38.042969 98.730469 38.410156 L 98.730469 40.109375 L 82.210938 40.109375 L 82.210938 38.410156 C 87.066406 38.042969 87.554688 37.679688 87.554688 32.457031 L 87.554688 8.222656 C 87.554688 2.996094 87.066406 2.691406 82.390625 2.328125 L 82.390625 0.628906 L 109.117188 0.628906 C 109.175781 2.816406 109.480469 6.640625 109.722656 9.558594 Z M 107.960938 9.800781 "/> </svg><span class="crumb">Presupuestos</span></div>
+  <div class="brand"><svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 254.933 42.0613" aria-label="La Ferme"> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 52.730469 13.566406 L 52.578125 13.566406 C 51.011719 17.761719 49.441406 22.007812 47.976562 26.105469 L 57.027344 26.105469 Z M 57.53125 40.109375 L 57.53125 38.644531 C 60.71875 38.238281 61.121094 37.785156 60.414062 35.761719 C 59.808594 33.890625 58.847656 31.261719 57.785156 28.378906 L 47.167969 28.378906 C 46.410156 30.503906 45.699219 32.578125 44.992188 34.648438 C 43.980469 37.734375 44.386719 38.238281 48.179688 38.644531 L 48.179688 40.109375 L 37.105469 40.109375 L 37.105469 38.644531 C 40.339844 38.1875 41.050781 37.835938 42.769531 33.4375 L 53.234375 6.992188 L 55.003906 6.488281 C 58.140625 15.183594 61.527344 24.691406 64.761719 33.4375 C 66.378906 37.835938 67.035156 38.289062 70.324219 38.644531 L 70.324219 40.109375 Z M 57.53125 40.109375 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 139.53125 32.070312 C 139.226562 33.839844 138.214844 38.542969 137.761719 40.109375 L 113.136719 40.109375 L 113.136719 38.644531 C 117.6875 38.289062 118.09375 37.933594 118.09375 33.738281 L 118.09375 13.769531 C 118.09375 9.21875 117.6875 9.066406 113.796875 8.710938 L 113.796875 7.246094 L 136.546875 7.246094 C 136.597656 8.410156 136.851562 11.898438 137.003906 14.578125 L 135.484375 14.832031 C 135.03125 12.757812 134.472656 11.542969 133.765625 10.484375 C 133.058594 9.421875 131.695312 9.066406 128.207031 9.066406 L 124.566406 9.066406 C 122.949219 9.066406 122.847656 9.21875 122.847656 10.734375 L 122.847656 22.109375 L 127.394531 22.109375 C 131.894531 22.109375 132.199219 21.707031 132.855469 18.316406 L 134.375 18.316406 L 134.375 28.078125 L 132.855469 28.078125 C 132.199219 24.488281 131.796875 24.183594 127.394531 24.183594 L 122.847656 24.183594 L 122.847656 33.539062 C 122.847656 35.964844 123.148438 37.078125 124.058594 37.683594 C 125.019531 38.289062 126.789062 38.289062 129.164062 38.289062 C 132.804688 38.289062 134.324219 37.882812 135.433594 36.621094 C 136.292969 35.558594 137.253906 33.839844 138.015625 31.816406 Z M 139.53125 32.070312 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 154.007812 24.082031 C 156.488281 24.082031 158.15625 23.675781 159.417969 22.667969 C 161.289062 21.148438 162.097656 19.128906 162.097656 16.398438 C 162.097656 10.9375 158.609375 8.914062 154.96875 8.914062 C 153.554688 8.914062 152.695312 9.117188 152.289062 9.421875 C 151.9375 9.722656 151.785156 10.28125 151.785156 11.59375 L 151.785156 24.082031 Z M 172.667969 40.515625 C 172.109375 40.515625 171.503906 40.515625 170.945312 40.464844 C 166.648438 40.210938 164.578125 39.046875 162.351562 35.8125 C 160.632812 33.386719 158.914062 30.300781 157.449219 27.824219 C 156.539062 26.359375 155.726562 25.75 153.25 25.75 L 151.785156 25.75 L 151.785156 33.6875 C 151.785156 37.988281 152.238281 38.339844 156.234375 38.644531 L 156.234375 40.109375 L 142.632812 40.109375 L 142.632812 38.644531 C 146.679688 38.339844 147.132812 37.988281 147.132812 33.6875 L 147.132812 13.515625 C 147.132812 9.269531 146.730469 9.015625 142.835938 8.710938 L 142.835938 7.246094 L 155.628906 7.246094 C 159.472656 7.246094 161.949219 7.703125 163.867188 8.964844 C 165.890625 10.28125 167.257812 12.554688 167.257812 15.589844 C 167.257812 19.988281 164.527344 22.617188 160.835938 24.234375 C 161.695312 25.800781 163.769531 29.1875 165.285156 31.464844 C 167.105469 34.195312 168.117188 35.507812 169.328125 36.824219 C 170.644531 38.238281 171.753906 38.796875 172.867188 39.148438 Z M 172.667969 40.515625 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 204.457031 40.109375 L 204.457031 38.644531 C 208.550781 38.238281 208.703125 37.933594 208.652344 32.675781 L 208.5 12.300781 L 208.296875 12.300781 L 196.164062 39.757812 L 195.101562 39.757812 L 183.929688 12.960938 L 183.828125 12.960938 L 183.070312 27.167969 C 182.867188 31.3125 182.867188 33.585938 182.96875 35.507812 C 183.070312 37.886719 184.234375 38.289062 187.621094 38.59375 L 187.621094 40.109375 L 175.738281 40.109375 L 175.738281 38.59375 C 178.671875 38.289062 179.632812 37.683594 179.984375 35.609375 C 180.289062 33.890625 180.59375 31.566406 180.996094 26.308594 L 181.707031 15.890625 C 182.160156 9.472656 181.855469 9.167969 177.304688 8.710938 L 177.304688 7.246094 L 186.054688 7.246094 L 197.226562 31.96875 L 208.652344 7.246094 L 217.5 7.246094 L 217.5 8.710938 C 213.101562 9.117188 212.796875 9.269531 212.949219 14.324219 L 213.40625 32.675781 C 213.558594 37.933594 213.710938 38.238281 218.058594 38.644531 L 218.058594 40.109375 Z M 204.457031 40.109375 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 248.304688 32.070312 C 248.003906 33.839844 246.992188 38.542969 246.535156 40.109375 L 221.914062 40.109375 L 221.914062 38.644531 C 226.464844 38.289062 226.867188 37.933594 226.867188 33.738281 L 226.867188 13.769531 C 226.867188 9.21875 226.464844 9.066406 222.570312 8.710938 L 222.570312 7.246094 L 245.324219 7.246094 C 245.375 8.410156 245.625 11.898438 245.777344 14.578125 L 244.261719 14.832031 C 243.804688 12.757812 243.25 11.542969 242.542969 10.484375 C 241.835938 9.421875 240.46875 9.066406 236.980469 9.066406 L 233.339844 9.066406 C 231.722656 9.066406 231.621094 9.21875 231.621094 10.734375 L 231.621094 22.109375 L 236.171875 22.109375 C 240.671875 22.109375 240.972656 21.707031 241.632812 18.316406 L 243.148438 18.316406 L 243.148438 28.078125 L 241.632812 28.078125 C 240.972656 24.488281 240.570312 24.183594 236.171875 24.183594 L 231.621094 24.183594 L 231.621094 33.539062 C 231.621094 35.964844 231.925781 37.078125 232.835938 37.683594 C 233.796875 38.289062 235.566406 38.289062 237.941406 38.289062 C 241.582031 38.289062 243.097656 37.882812 244.210938 36.621094 C 245.070312 35.558594 246.03125 33.839844 246.789062 31.816406 Z M 248.304688 32.070312 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 36.261719 30.574219 C 35.898438 32.457031 34.621094 38.226562 34.078125 40.109375 L 6.5625 40.109375 L 6.5625 38.410156 C 11.664062 38.042969 12.148438 37.617188 12.148438 32.457031 L 12.148438 8.160156 C 12.148438 2.996094 11.785156 2.695312 6.804688 2.328125 L 6.804688 0.628906 L 22.65625 0.628906 L 22.65625 2.328125 C 17.859375 2.695312 17.3125 2.9375 17.3125 8.160156 L 17.3125 32.152344 C 17.3125 35.433594 17.617188 36.648438 18.710938 37.253906 C 19.921875 37.921875 21.988281 38.042969 24.539062 38.042969 C 27.882812 38.042969 29.945312 37.742188 31.34375 36.160156 C 32.4375 34.945312 33.53125 33.003906 34.441406 30.210938 Z M 36.261719 30.574219 "/> <path fill-rule="nonzero" fill="currentColor" fill-opacity="1" d="M 107.960938 9.800781 C 107.414062 7.371094 107.050781 6.15625 106.261719 4.941406 C 105.230469 3.242188 103.953125 2.691406 99.339844 2.691406 L 94.722656 2.691406 C 92.898438 2.691406 92.71875 2.875 92.71875 4.636719 L 92.71875 19.09375 L 98.972656 19.09375 C 104.5 19.09375 104.804688 18.546875 105.53125 14.597656 L 107.292969 14.597656 L 107.292969 26.320312 L 105.53125 26.320312 C 104.804688 22.128906 104.5 21.460938 98.972656 21.460938 L 92.71875 21.460938 L 92.71875 32.457031 C 92.71875 37.679688 93.203125 38.042969 98.730469 38.410156 L 98.730469 40.109375 L 82.210938 40.109375 L 82.210938 38.410156 C 87.066406 38.042969 87.554688 37.679688 87.554688 32.457031 L 87.554688 8.222656 C 87.554688 2.996094 87.066406 2.691406 82.390625 2.328125 L 82.390625 0.628906 L 109.117188 0.628906 C 109.175781 2.816406 109.480469 6.640625 109.722656 9.558594 Z M 107.960938 9.800781 "/> </svg></div>
   <nav class="tabs" id="tabs" hidden></nav>
   <div class="inline" id="meBox"></div>
 </header>
@@ -346,6 +364,7 @@
   </section>
 </div>
 <main class="page-crm" id="pageCrm" hidden></main>
+<main class="page-crm" id="pageCalcs" hidden></main>
 <main class="page-crm" id="pageCalc" hidden></main>
 <div class="modal" id="whoModal" hidden></div>
 <div class="modal" id="afterModal" hidden></div>
@@ -855,7 +874,7 @@ async function download(){
     const open = !B.crm || B.crm.status === 'enviado' || B.crm.status === 'seguimiento';
     if (SERVER === 'ok' && !warn && open) showAfter(wasSaved);
     if (SERVER === 'ok' && open && !warn) { status(`Presupuesto N° ${B.num} ${wasSaved ? 'actualizado' : 'guardado'}.`, 'ok'); loadList(); }
-    if (SERVER === 'ok' && !(open && !warn)) { warn ? status('El PDF se descargó, pero no se pudo guardar en el archivo central: ' + warn, 'err') : status(`Presupuesto N° ${B.num} guardado. Queda en Seguimiento para volver a escribirle el ${fmtDay(B.crm && B.crm.nextContact)}.`, 'ok'); loadList(); }
+    if (SERVER === 'ok' && !(open && !warn)) { warn ? status('El PDF se descargó, pero no se pudo guardar en el archivo central: ' + warn, 'err') : status(`Presupuesto N° ${B.num} guardado. Queda en Presupuestos para volver a escribirle el ${fmtDay(B.crm && B.crm.nextContact)}.`, 'ok'); loadList(); }
     // el próximo presupuesto sugiere el número siguiente
     const n = parseInt(String(B.num).replace(/\D/g, ''), 10);
     if (!isNaN(n) && n >= (+APP.settings.nextNum || 0)) APP.settings.nextNum = n + 1;
@@ -1228,18 +1247,20 @@ function renderTabs(){
   const t = $('#tabs'); if (!t) return;
   t.hidden = false;
   const n = SERVER === 'ok' ? crmLists().hoy.length : 0;
-  t.innerHTML = (SERVER === 'ok' ? `<button data-act="tab" data-t="crm" class="${TAB === 'crm' ? 'on' : ''}">Seguimiento ${n ? `<span class="badge">${n}</span>` : ''}</button>` : '')
-    + `<button data-act="tab" data-t="calc" class="${TAB === 'calc' ? 'on' : ''}">Calculadora</button>`
-    + `<button data-act="new-budget" class="newbtn">+ Nuevo presupuesto</button>`
+  t.innerHTML = (SERVER === 'ok' ? `<button data-act="tab" data-t="crm" class="${TAB === 'crm' ? 'on' : ''}">Presupuestos ${n ? `<span class="badge">${n}</span>` : ''}</button>` : '')
+    + `<button data-act="tab" data-t="calcs" class="${TAB === 'calcs' ? 'on' : ''}">Cálculos</button>`
+    + `<button data-act="new-budget" class="newbtn ${TAB === 'editor' ? 'on' : ''}">+ Nuevo presupuesto</button>`
+    + `<button data-act="new-calc" class="newbtn ${TAB === 'calc' ? 'on' : ''}">+ Nuevo cálculo</button>`
+    + (TAB === 'calc' ? `<span class="editing">${CK.id ? 'Editando el cálculo' + (CK.desc ? ' · ' + esc(CK.desc) : '') : 'Cálculo nuevo' + (CK.desc ? ' · ' + esc(CK.desc) : '')}</span>` : '')
     + (TAB === 'editor' && SERVER === 'ok' ? `<span class="editing">${B.serverId ? `Editando el presupuesto N° ${esc(B.num)}${B.client ? ' · ' + esc(B.client) : ''}` : (B.client || B.items.length) ? `Presupuesto nuevo${B.client ? ' · ' + esc(B.client) : ''}` : 'Presupuesto nuevo'}</span>` : '');
   if (SERVER !== 'ok') return;
   $('#meBox').innerHTML = `<button class="mebtn" data-act="who" title="Cambiar de vendedora">${APP.me ? 'Soy ' + esc(APP.me) : '¿Quién sos?'} ▾</button>`;
 }
 function go(tab){
   if (SERVER !== 'ok' && tab === 'crm') tab = 'editor';
-  TAB = tab; $('#pageEditor').hidden = tab !== 'editor'; $('#pageCrm').hidden = tab !== 'crm'; $('#pageCalc').hidden = tab !== 'calc';
+  TAB = tab; $('#pageEditor').hidden = tab !== 'editor'; $('#pageCrm').hidden = tab !== 'crm'; $('#pageCalc').hidden = tab !== 'calc'; $('#pageCalcs').hidden = tab !== 'calcs';
   if (tab === 'crm') { renderCrm(); loadList(); }
-  if (tab === 'calc') { renderCalc(); loadWoods(); loadCalcs(); }
+  if (tab === 'calc' || tab === 'calcs') { renderCalc(); loadWoods(); loadCalcs(); }
   renderTabs();
 }
 function setupTabs(){
@@ -1429,7 +1450,7 @@ function renderCrm(){
   const chips = [['hoy', 'Para hoy'], ['seguimiento', 'En seguimiento'], ['vendido', 'Vendidos'], ['perdido', 'Perdidos'], ['todos', 'Todos']];
   const isSum = crmFilter === 'resumen';
   el.innerHTML = `<div class="crm-wrap">
-    <div class="crm-head"><h1>${APP.me ? `Hola ${esc(APP.me)}` : 'Seguimiento'}</h1>
+    <div class="crm-head"><h1>${APP.me ? `Hola ${esc(APP.me)}` : 'Presupuestos'}</h1>
       <p>${n ? `Hoy tenés <b>${n} cliente${n > 1 ? 's' : ''}</b> para escribirle${n > 1 ? 's' : ''}.` : 'No tenés clientes pendientes para hoy.'}</p></div>
     <div class="crm-tools">
       <div class="chips">${chips.map(([k, l]) => `<button data-act="chip" data-k="${k}" class="${crmFilter === k ? 'on' : ''}">${l}<span class="n">${L[k].length}</span></button>`).join('')}
@@ -1555,14 +1576,14 @@ if (!APP.calc) APP.calc = newCalc();
 let CK = APP.calc;
 
 const piecePies = p => dec(p.l) * dec(p.a) * dec(p.e) * 10.764 * dec(p.n) * 1.1;
-function calcAll(){
-  const pies = CK.pieces.reduce((s, p) => s + r2(piecePies(p)), 0);
-  const tela = CK.tipo === 'Tapizado' ? CK.cloths.reduce((s, t) => s + dec(t.m) * parseNum(t.p), 0) : 0;
-  const k = CK.costs, mk = dec(CK.markup);
-  const extra = CK.tipo === 'Mueble'
+function calcAll(c = CK){
+  const pies = c.pieces.reduce((s, p) => s + r2(piecePies(p)), 0);
+  const tela = c.tipo === 'Tapizado' ? c.cloths.reduce((s, t) => s + dec(t.m) * parseNum(t.p), 0) : 0;
+  const k = c.costs, mk = dec(c.markup);
+  const extra = c.tipo === 'Mueble'
     ? parseNum(k.lustre) + parseNum(k.vidrieria) + parseNum(k.herreria) + parseNum(k.tapizado) + parseNum(k.otros)
     : parseNum(k.tapiceria) + tela + parseNum(k.otros);
-  const opts = CK.options.map(o => {
+  const opts = c.options.map(o => {
     const w = woodByName(o.wood), pp = woodPrice(w), madera = pies * pp, carp = parseNum(o.carp);
     const base = carp + madera + extra;
     return { wood:o.wood, w, pp, madera, carp, base, sug: (base - tela) * mk * 1.21 + tela };
@@ -1576,19 +1597,20 @@ async function loadWoods(){
   if (SERVER !== 'ok') return;
   try {
     const d = await srvGet({ action:'woods' });
-    if (d && Array.isArray(d.woods) && d.woods.length) { WOODS = { woods:d.woods, dolar:d.dolar || {} }; APP.woodsCache = WOODS; save(); if (TAB === 'calc') renderCalc(); }
+    if (d && Array.isArray(d.woods) && d.woods.length) { WOODS = { woods:d.woods, dolar:d.dolar || {} }; APP.woodsCache = WOODS; save(); if (TAB === 'calc' || TAB === 'calcs') renderCalc(); }
   } catch(_) {}
 }
 
 const cin = (path, val, ph, cls = '', mode = 'decimal') => `<input class="cin ${cls}" type="text" inputmode="${mode}" data-c="${path}" value="${esc(val)}" placeholder="${esc(ph || '')}">`;
-function renderCalc(){
+function renderCalc(){ renderCalcEditor(); renderCalcs(); }
+function renderCalcEditor(){
   const el = $('#pageCalc'); if (!el || el.hidden) return;
   const y = el.scrollTop, R = calcAll(), mueble = CK.tipo === 'Mueble';
   const woodOpts = sel => `<option value="">Elegir madera…</option>` + (WOODS.woods || []).map(w => `<option ${w.name === sel ? 'selected' : ''} value="${esc(w.name)}">${esc(w.name)} · ${pesos(woodPrice(w))} el pie</option>`).join('');
   const costRow = (key, label) => `<label class="cf"><span>${label}</span>${cin('costs.' + key, CK.costs[key], '$ 0', 'money')}</label>`;
   el.innerHTML = `<div class="crm-wrap calc">
-    <div class="crm-head"><h1>Calculadora</h1>
-      ${CK.id ? `<p>Editando un cálculo guardado${CK.savedAt ? ' el ' + fmtTs(CK.savedAt) : ''}${CK.by ? ' por ' + esc(CK.by) : ''}.</p>` : ''}</div>
+    <div class="crm-head"><h1>${CK.id ? 'Editando cálculo' : 'Cálculo nuevo'}</h1>
+      ${CK.id ? `<p>Guardado${CK.savedAt ? ' el ' + fmtTs(CK.savedAt) : ''}${CK.by ? ' por ' + esc(CK.by) : ''}.</p>` : ''}</div>
 
     <div class="csec"><h2><span class="step">1</span>Producto</h2>
       <label class="cf wide"><span>Descripción</span><input class="cin" type="text" data-c="desc" value="${esc(CK.desc)}" placeholder="Ej.: Mesa ratona tipo Fernanda 1.25 x 0.40"></label>
@@ -1645,18 +1667,42 @@ function renderCalc(){
     </div>
 
     <div class="crow2 end">${calcMsg ? `<span class="${calcMsgErr ? 'err' : 'okm'}">${esc(calcMsg)}</span>` : ''}
-      <button class="btn dark" data-act="c-save">${CK.id ? 'Guardar cambios' : 'Guardar cálculo'}</button>
-      <button class="btn ghost" data-act="c-new">Empezar un cálculo nuevo</button></div>
-
-    <div class="csec"><h2>Cálculos guardados</h2>
-      <input class="cin csearch" type="text" id="calcQ" value="${esc(calcQ)}" placeholder="Buscar por producto, cliente o vendedora">
-      <div id="calcRows">${calcRowsHTML()}</div>
-    </div>
-
+      <button class="btn dark" data-act="c-save">${CK.id ? 'Guardar cambios' : 'Guardar cálculo'}</button></div>
     <details class="csec woods" ${calcWoodsOpen ? 'open' : ''} id="woodsBox"><summary>Precios de las maderas</summary>${woodsHTML()}</details>
   </div>`;
   el.scrollTop = y;
 }
+function renderCalcs(){
+  const el = $('#pageCalcs'); if (!el || el.hidden) return;
+  const y = el.scrollTop;
+  el.innerHTML = `<div class="crm-wrap calc">
+    <div class="crm-head"><h1>Cálculos</h1></div>
+    <div class="crm-tools"><input class="crm-search" type="text" id="calcQ" value="${esc(calcQ)}" placeholder="Buscar por producto, cliente o vendedora">
+      <button class="btn dark" data-act="new-calc">+ Nuevo cálculo</button></div>
+    <div id="calcRows">${calcRowsHTML()}</div>
+  </div>`;
+  el.scrollTop = y;
+}
+function newCalcNow(){ APP.calc = CK = newCalc(); calcMsg = ''; save(); go('calc'); $('#pageCalc').scrollTop = 0; }
+function askNewCalc(){
+  if (!CK._dirty) return newCalcNow();
+  const m = $('#newModal');
+  m.innerHTML = `<div class="box"><h2>Tenés un cálculo empezado</h2>
+    <p>${CK.desc ? `El cálculo de <b>${esc(CK.desc)}</b>` : 'El cálculo abierto'} tiene cambios sin guardar.</p>
+    <div class="rowx" style="justify-content:center;flex-direction:column;align-items:stretch">
+      <button class="btn dark" data-act="nc-continue" style="font-size:17px;min-height:52px">Seguir con ese cálculo</button>
+      <button class="btn ghost" data-act="nc-save" style="font-size:17px;min-height:52px">Guardarlo y empezar uno nuevo</button>
+      <button class="btn ghost" data-act="nc-start" style="font-size:17px;min-height:52px">Empezar uno nuevo sin guardar</button></div></div>`;
+  m.hidden = false;
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'new-calc') askNewCalc();
+  if (a === 'nc-continue') { $('#newModal').hidden = true; go('calc'); }
+  if (a === 'nc-start') { $('#newModal').hidden = true; newCalcNow(); }
+  if (a === 'nc-save') { $('#newModal').hidden = true; if (await saveCalc(true)) newCalcNow(); else go('calc'); }
+});
 function optBreak(r, R){
   if (!r || !r.wood) return '<span class="muted">Elegí una madera para ver el precio.</span>';
   return `${fmt2(R.pies)} pies × ${pesos(r.pp)} = <b>${pesos(r.madera)}</b> de madera<br>Costo total: <b>${pesos(r.base)}</b>`;
@@ -1731,8 +1777,8 @@ async function saveWoods(){
 const fmtTs = ms => { const d = new Date(ms); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
 let calcList = null, calcQ = '', calcMsg = '', calcMsgErr = false, calcShowAll = false;
 const linkedItem = () => CK.itemId ? B.items.find(it => it.id === CK.itemId) : null;
-const calcSummary = () => { const R = calcAll(); return R.opts.filter(r => r.wood).map(r => ({ wood:r.wood, sug:Math.round(r.sug) })); };
-const cleanCalc = c => { const o = JSON.parse(JSON.stringify(c)); delete o._dirty; delete o.sum; return o; };
+const calcSummary = () => { const R = calcAll(); return R.opts.filter(r => r.wood).map(r => ({ wood:r.wood, pp:r.pp, madera:Math.round(r.madera), carp:Math.round(r.carp), base:Math.round(r.base), sug:Math.round(r.sug) })); };
+const cleanCalc = c => { const o = JSON.parse(JSON.stringify(c)); delete o._dirty; delete o._lbl; delete o.sum; return o; };
 async function loadCalcs(){
   if (SERVER !== 'ok') { calcList = APP.calcsLocal || []; return; }
   try { const d = await srvGet({ action:'calcs' }); calcList = d.items || []; } catch(_) { if (!calcList) calcList = []; }
@@ -1742,21 +1788,60 @@ function calcRowsHTML(){
   if (!calcList) return '<p class="muted">Cargando…</p>';
   const q = norm(calcQ);
   const all = calcList.filter(c => !q || norm(`${c.desc} ${c.client} ${c.by} ${c.budgetNum}`).includes(q));
-  if (!all.length) return `<p class="muted">${q ? 'No hay cálculos con esa búsqueda.' : 'Todavía no hay cálculos guardados.'}</p>`;
+  if (!all.length) return `<div class="crm-empty">${q ? 'No hay cálculos con esa búsqueda.' : 'Todavía no hay cálculos guardados.'}</div>`;
   const list = calcShowAll || q ? all : all.slice(0, 15);
-  return `<table class="wt clist"><tr><th>Fecha</th><th>Producto</th><th>Cliente</th><th>Hecho por</th><th>Precio sugerido</th><th></th></tr>
-    ${list.map(c => `<tr class="${c.id === CK.id ? 'cur' : ''}"><td>${c.savedAt ? fmtTs(c.savedAt) : ''}</td>
-      <td><b>${esc(c.desc || 'Sin descripción')}</b>${c.budgetNum ? `<br><span class="muted">Presupuesto N° ${esc(c.budgetNum)}</span>` : ''}</td>
-      <td>${esc(c.client || '')}</td><td>${esc(c.by || '')}</td>
-      <td>${(c.sum || []).map(s => `${esc(s.wood)}: <b>${pesos(s.sug)}</b>`).join('<br>') || '—'}</td>
-      <td class="cacts"><button class="btn ghost" data-act="c-open" data-id="${esc(c.id)}">Abrir</button>
+  return list.map(calcCardHTML).join('')
+    + (all.length > list.length ? `<div class="crow2"><button class="btn ghost" data-act="c-all">Ver todos (${all.length})</button></div>` : '');
+}
+function calcCardHTML(c){
+  const full = { ...newCalc(), ...c, costs:{ ...newCalc().costs, ...(c.costs || {}) } };
+  const R = calcAll(full);
+  const opts = (c.sum && c.sum.length && c.sum[0].base != null) ? c.sum
+    : R.opts.filter(r => r.wood).map(r => ({ wood:r.wood, pp:r.pp, madera:Math.round(r.madera), carp:Math.round(r.carp), base:Math.round(r.base), sug:Math.round(r.sug) }));
+  const pies = c.pies != null ? c.pies : r2(R.pies), mk = dec(full.markup);
+  const k = full.costs, mueble = full.tipo !== 'Tapizado';
+  const fixed = (mueble ? [['Lustre', k.lustre], ['Vidriería', k.vidrieria], ['Herrería', k.herreria], ['Tapizado', k.tapizado], ['Otros', k.otros]]
+                        : [['Tapicería', k.tapiceria], ['Tela', c.tela != null ? c.tela : R.tela], ['Otros', k.otros]])
+    .map(([l, v]) => [l, typeof v === 'number' ? v : parseNum(v)]).filter(x => x[1]);
+  const field = (l, v) => `<div class="kv"><span>${l}</span><b>${v}</b></div>`;
+  const pieces = (full.pieces || []).filter(p => p.name || dec(p.l) || dec(p.a));
+  return `<div class="ccard ${c.id === CK.id ? 'cur' : ''}">
+    <div class="cc-top">
+      <div><h3>${c.budgetNum ? `${esc(c.budgetNum)} — ` : ''}${esc(c.desc || 'Sin descripción')}${c.client ? ` — ${esc(c.client)}` : ''}</h3>
+        <div class="muted">${c.savedAt ? fmtTs(c.savedAt) : ''}${c.by ? ' · ' + esc(c.by) : ''} · ${mueble ? 'Mueble' : 'Tapizado'}</div></div>
+      <div class="cacts"><button class="btn ghost" data-act="c-open" data-id="${esc(c.id)}">Abrir</button>
         <button class="tbtn" data-act="c-copy" data-id="${esc(c.id)}">Copiar</button>
-        <button class="tbtn danger" data-act="c-del" data-id="${esc(c.id)}">Borrar</button></td></tr>`).join('')}</table>
-    ${all.length > list.length ? `<div class="crow2"><button class="btn ghost" data-act="c-all">Ver todos (${all.length})</button></div>` : ''}`;
+        <button class="tbtn danger" data-act="c-del" data-id="${esc(c.id)}">Borrar</button></div>
+    </div>
+    <div class="cc-body">
+      <div class="cc-left">
+        ${field('Fecha', c.savedAt ? fmtTs(c.savedAt) : '—')}
+        ${field('Num', c.budgetNum ? esc(c.budgetNum) : '—')}
+        ${field('Cliente', c.client ? esc(c.client) : '—')}
+        ${field('Descripción producto', esc(c.desc || '—'))}
+        ${opts.length ? opts.map(o => `<div class="cc-opt">
+          ${opts.length > 1 || o.wood ? `<div class="cc-wood">${esc(o.wood)}${o.pp ? ` <span class="muted">· ${pesos(o.pp)} el pie</span>` : ''}</div>` : ''}
+          ${field('Precio sugerido final (con IVA)', pesos(o.sug))}
+          ${field('Costo base', pesos(o.base))}
+          <div class="cc-brk">Carpintería ${pesos(o.carp || 0)} · Madera ${pesos(o.madera || 0)}${fixed.map(([l, v]) => ` · ${l} ${pesos(v)}`).join('')}</div>
+        </div>`).join('') : field('Precio sugerido final (con IVA)', '—')}
+        ${field('Mark-up', mk.toLocaleString('es-AR', { minimumFractionDigits:2, maximumFractionDigits:2 }))}
+      </div>
+      <div class="cc-right">
+        <h4>Piezas de madera <span class="cnt">${pieces.length}</span></h4>
+        ${pieces.length ? `<table class="wt"><tr><th>Pieza</th><th>Largo (m)</th><th>Ancho (m)</th><th>Espesor (pulg.)</th><th>Piezas</th><th>Pies</th></tr>
+          ${pieces.map(p => `<tr><td>${esc(p.name || '—')}</td><td>${fmt2(dec(p.l))}</td><td>${fmt2(dec(p.a))}</td><td>${fmt2(dec(p.e))}</td><td>${dec(p.n)}</td><td>${fmt2(piecePies(p))}</td></tr>`).join('')}
+          <tr class="tot"><td colspan="5">Total pies</td><td>${fmt2(pies)}</td></tr></table>` : '<p class="muted">Sin piezas cargadas.</p>'}
+        ${!mueble && (full.cloths || []).length ? `<h4>Telas</h4><table class="wt"><tr><th>Tela</th><th>Metros</th><th>Precio x m</th><th>Subtotal</th></tr>
+          ${full.cloths.map(x => `<tr><td>${esc(x.name || '—')}</td><td>${fmt2(dec(x.m))}</td><td>${pesos(parseNum(x.p))}</td><td>${pesos(dec(x.m) * parseNum(x.p))}</td></tr>`).join('')}</table>` : ''}
+      </div>
+    </div>
+  </div>`;
 }
 async function saveCalc(quiet){
   if (!CK.client && linkedItem() && B.client) CK.client = B.client;
-  const rec = { ...cleanCalc(CK), by:CK.by || APP.me || '', sum:calcSummary() };
+  const R0 = calcAll();
+  const rec = { ...cleanCalc(CK), by:CK.by || APP.me || '', sum:calcSummary(), pies:r2(R0.pies), tela:Math.round(R0.tela) };
   if (SERVER === 'ok') {
     try {
       const r = await srv('calcsave', { calc:rec });
@@ -1769,7 +1854,8 @@ async function saveCalc(quiet){
     APP.calcsLocal = [loc, ...(APP.calcsLocal || []).filter(c => c.id !== CK.id)].slice(0, 300); calcList = APP.calcsLocal;
   }
   CK._dirty = false; save();
-  if (!quiet) { calcMsg = 'Cálculo guardado.'; calcMsgErr = false; renderCalc(); }
+  if (!quiet) { calcMsg = 'Cálculo guardado. Lo encontrás en Cálculos.'; calcMsgErr = false; renderCalc(); }
+  renderTabs();
   return true;
 }
 function openCalc(rec, copy){
@@ -1819,6 +1905,7 @@ document.addEventListener('input', e => {
   if (el.dataset && el.dataset.c) {
     setPath(CK, el.dataset.c, el.value); CK._dirty = true; calcMsg = ''; save();
     if ('re' in el.dataset) renderCalc(); else updateCalcLive();
+    if (el.dataset.c === 'desc' && !CK._lbl) { CK._lbl = 1; setTimeout(() => { delete CK._lbl; renderTabs(); }, 500); }
   }
   if (el.id === 'calcQ') { calcQ = el.value; const r = $('#calcRows'); if (r) r.innerHTML = calcRowsHTML(); }
   if (el.dataset && el.dataset.w && calcWoodsEdit) {
@@ -1859,7 +1946,7 @@ document.addEventListener('click', e => {
     case 'c-new': if (CK._dirty && !confirm('El cálculo tiene cambios sin guardar. ¿Empezar uno nuevo igual?')) return; APP.calc = CK = newCalc(); calcMsg = ''; $('#pageCalc').scrollTop = 0; break;
     case 'c-save': saveCalc(); return;
     case 'c-open': case 'c-copy': { const rec = (calcList || []).find(c => c.id === b.dataset.id); if (!rec) return;
-      if (!openCalc(rec, a === 'c-copy')) return; renderCalc(); $('#pageCalc').scrollTop = 0; return; }
+      if (!openCalc(rec, a === 'c-copy')) return; go('calc'); $('#pageCalc').scrollTop = 0; return; }
     case 'c-del': { const rec = (calcList || []).find(c => c.id === b.dataset.id); if (!rec) return;
       if (!confirm(`¿Borrar el cálculo "${rec.desc || 'sin descripción'}"? No se puede deshacer.`)) return;
       calcList = calcList.filter(c => c.id !== rec.id);
