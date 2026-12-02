@@ -78,7 +78,7 @@ Sin esos servicios la herramienta funciona igual, guardando solo en cada computa
 
 ## Seguimiento (CRM)
 
-Con el archivo central conectado, la herramienta abre en **Seguimiento**:
+Con el archivo central conectado, la herramienta abre en la pestaña **Presupuestos** (seguimiento):
 
 - Cada presupuesto descargado queda "Enviado", asignado a la vendedora que lo hizo y con un recordatorio para dentro de 2 días (configurable).
 - **Para hoy** muestra los clientes a contactar hoy o atrasados. El botón **WhatsApp** abre la conversación con un mensaje ya escrito y editable; después se elige cuándo volver a escribir.
@@ -92,13 +92,13 @@ Con el archivo central conectado, la herramienta abre en **Seguimiento**:
 
 ## Calculadora (reemplaza la de AppSheet)
 
-Pestaña **Calculadora**: se cargan las piezas (largo, ancho, espesor, cantidad), los otros costos y hasta 4 maderas para comparar.
+Botón **+ Nuevo cálculo** (arriba): se cargan las piezas (largo, ancho, espesor, cantidad), los otros costos y hasta 4 maderas para comparar.
 
 - Pies de cada pieza = largo (m) × ancho (m) × espesor (pulg) × 10,764 × cantidad × 1,1 (10% de desperdicio).
 - Costo de madera = total de pies × precio del pie.
 - Mueble: carpintería + madera + lustre + vidriería + herrería + tapizado + otros. Tapizado: carpintería + madera + tapicería + tela + otros.
 - Precio sugerido = (costo − tela) × mark-up × 1,21 + tela.
 - **Pasar al presupuesto** agrega el producto con el precio sugerido (y guarda el cálculo dentro del presupuesto).
-- **Precios de las maderas**: lista compartida por todas las computadoras. Para cambiarla se piden `RESUMEN_USER` / `RESUMEN_PASSWORD`. Las maderas marcadas en dólares se calculan con el "Dólar hoy".
-- **Cálculos guardados**: tabla compartida (en Upstash, clave `lf:pres:calcs`) con fecha, producto, cliente, vendedora y precio sugerido. Cada cálculo se puede **Abrir** para editarlo, **Copiar** como base de otro o **Borrar**. Se guarda con el botón "Guardar cálculo" y también solo al pasarlo al presupuesto.
+- **Precios de las maderas** (al final de Nuevo cálculo): lista compartida por todas las computadoras. Para cambiarla se piden `RESUMEN_USER` / `RESUMEN_PASSWORD`. Las maderas marcadas en dólares se calculan con el "Dólar hoy".
+- Pestaña **Cálculos**: fichas compartidas (en Upstash, clave `lf:pres:calcs`) con fecha, N°, cliente, descripción, precio sugerido, costo base y desglose por madera, mark-up y piezas. Cada cálculo se puede **Abrir** para editarlo, **Copiar** como base de otro o **Borrar**. Se guarda con el botón "Guardar cálculo" y también solo al pasarlo al presupuesto.
 - En el presupuesto, los productos que vienen de la calculadora tienen el botón **Ver cálculo**. Si se modifica, el botón pasa a "Actualizar en el presupuesto" y cambia el precio de ese mismo producto en vez de agregar otro.
