@@ -315,26 +315,55 @@
   .calc .ccard.cur{border-left:5px solid var(--oak)}
   .calc .cc-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;margin-bottom:14px}
   .calc .cc-top h3{font:600 18px/1.35 var(--sans);margin-bottom:3px}
-  .calc .cc-body{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,1.6fr);gap:18px}
-  .calc .cc-left{border:1px solid #EAE3D8;border-radius:10px;padding:14px 16px}
+  .calc .cc-band{border:1px solid #EAE3D8;border-radius:10px;padding:14px 16px;margin-top:12px;overflow-x:auto}
+  .calc .cc-band h4{font:400 19px var(--serif);margin-bottom:10px}
+  .calc .cc-band h4 .muted{font:400 14px var(--sans)}
+  .calc .cc-band h4.sub{font-size:17px;margin-top:14px}
+  .calc .cc-band h4 .cnt{font:600 12px var(--sans);background:#EEE9E1;border-radius:4px;padding:1px 6px;vertical-align:middle}
+  .calc .cc-info{display:grid;grid-template-columns:110px 90px minmax(140px,1fr) minmax(200px,2fr);gap:18px}
+  .calc .cc-info .kv{margin-bottom:0}
   .calc .kv{margin-bottom:10px}
   .calc .kv span{display:block;font-size:13px;color:var(--label)}
   .calc .kv b{font-weight:500;font-size:16px}
-  .calc .cc-opt{border-top:1px solid #EAE3D8;padding-top:10px;margin-top:4px}
+  .calc .cc-band .wt td,.calc .cc-band .wt th{font-size:14px;white-space:nowrap}
+  .calc .cc-band .wt tr.tot td{font-weight:600;border-bottom:0}
+  .calc .cc-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+  .calc .cc-opt{background:#FAF7F2;border-radius:8px;padding:12px 14px}
   .calc .cc-wood{font:600 15px var(--sans);margin-bottom:8px}
-  .calc .cc-brk{font-size:13px;color:var(--label);line-height:1.5;margin:-4px 0 10px}
-  .calc .cc-right{border:1px solid #EAE3D8;border-radius:10px;padding:14px 16px;overflow-x:auto}
-  .calc .cc-right h4{font:400 19px var(--serif);margin-bottom:8px}
-  .calc .cc-right h4 .cnt{font:600 12px var(--sans);background:#EEE9E1;border-radius:4px;padding:1px 6px;vertical-align:middle}
-  .calc .cc-right .wt td,.calc .cc-right .wt th{font-size:14px;white-space:nowrap}
-  .calc .cc-right .wt tr.tot td{font-weight:600;border-bottom:0}
-  @media (max-width:900px){ .calc .cc-body{grid-template-columns:1fr} }
+  .calc .cc-brk{font-size:13px;color:var(--label);line-height:1.5}
+  .calc .ptable.lin .pr{grid-template-columns:minmax(160px,3fr) minmax(90px,1fr) minmax(80px,1fr) 90px auto}
+  .calc .mseg{margin-bottom:14px}
+  .calc .mseg button{font-size:16px;padding:11px 14px}
+  @media (max-width:900px){ .calc .cc-info{grid-template-columns:1fr 1fr} }
   .calc .csearch{margin-bottom:12px;max-width:460px}
   .calc .clist td{font-size:15px;vertical-align:top}
   .calc .clist tr.cur td{background:#F8F4EE}
   .calc .cacts{white-space:nowrap;text-align:right}
   .calc .cacts .btn{min-height:40px;padding:8px 16px}
   @media (max-width:760px){ .calc .pr{grid-template-columns:1fr 1fr 1fr} .calc .pr.ph{display:none} }
+  /* ===== Vista de tabla ===== */
+  .headrow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .viewtog{display:inline-flex;border:1.5px solid var(--field);border-radius:10px;overflow:hidden;background:#fff}
+  .viewtog button{border:0;background:none;font:600 15px var(--sans);padding:10px 18px;color:var(--label)}
+  .viewtog button.on{background:var(--ink);color:#fff}
+  .tfilters{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+  .tsel{font-size:15px;padding:10px 12px;border:1.5px solid var(--field);border-radius:8px;background:#fff;font-family:var(--sans);min-height:44px}
+  .tcount{font-size:15px;color:var(--label);margin-bottom:10px}
+  .tcount b{color:var(--ink)}
+  .tscroll{background:#fff;border:1px solid #DDD5C8;border-radius:12px;overflow-x:auto}
+  .dtable{width:100%;border-collapse:collapse;font-size:15px}
+  .dtable th{text-align:left;font-weight:600;font-size:13px;color:var(--label);padding:12px 12px;border-bottom:1px solid #E5DED2;white-space:nowrap;background:#FAF7F2;position:sticky;top:0}
+  .dtable th.sortable{cursor:pointer;user-select:none}
+  .dtable th.sortable:hover,.dtable th.on{color:var(--ink)}
+  .dtable td{padding:11px 12px;border-bottom:1px solid #F0EBE3;white-space:nowrap;vertical-align:top}
+  .dtable td.wrap{white-space:normal;min-width:200px;max-width:340px}
+  .dtable .r{text-align:right}
+  .dtable tbody tr:hover td{background:#FBF8F3}
+  .dtable td b{font-weight:600}
+  .dtable .muted{color:var(--label);font-size:13px}
+  .dtable .pill{margin-left:0}
+  .dtable .tbtn{border:1.5px solid var(--field);background:#fff;border-radius:6px;font:500 14px var(--sans);padding:7px 14px;min-height:38px;cursor:pointer}
+  .dtable .tbtn:hover{border-color:var(--ink)}
   @media (max-width:900px){
     .editor{grid-template-columns:1fr;height:auto}
     .resizer{display:none}
@@ -1450,18 +1479,130 @@ function renderCrm(){
   const chips = [['hoy', 'Para hoy'], ['seguimiento', 'En seguimiento'], ['vendido', 'Vendidos'], ['perdido', 'Perdidos'], ['todos', 'Todos']];
   const isSum = crmFilter === 'resumen';
   el.innerHTML = `<div class="crm-wrap">
-    <div class="crm-head"><h1>${APP.me ? `Hola ${esc(APP.me)}` : 'Presupuestos'}</h1>
-      <p>${n ? `Hoy tenés <b>${n} cliente${n > 1 ? 's' : ''}</b> para escribirle${n > 1 ? 's' : ''}.` : 'No tenés clientes pendientes para hoy.'}</p></div>
-    <div class="crm-tools">
+    <div class="crm-head"><div class="headrow"><h1>${APP.me ? `Hola ${esc(APP.me)}` : 'Presupuestos'}</h1>${viewTog('crm', crmView)}</div>
+      ${crmView === 'table' ? '<p>Todos los presupuestos, de todas las vendedoras.</p>' : `<p>${n ? `Hoy tenés <b>${n} cliente${n > 1 ? 's' : ''}</b> para escribirle${n > 1 ? 's' : ''}.` : 'No tenés clientes pendientes para hoy.'}</p>`}</div>
+    ${crmView === 'table' ? budgetTableHTML() : `<div class="crm-tools">
       <div class="chips">${chips.map(([k, l]) => `<button data-act="chip" data-k="${k}" class="${crmFilter === k ? 'on' : ''}">${l}<span class="n">${L[k].length}</span></button>`).join('')}
         <button data-act="chip" data-k="resumen" class="${isSum ? 'on' : ''}">📊 Resumen del mes</button></div>
       ${isSum ? '' : `<input class="crm-search" id="crmQ" value="${esc(crmQuery)}" placeholder="Buscar cliente, número o producto">
       ${APP.me ? `<label class="tog"><input type="checkbox" id="crmMine" ${crmMine ? 'checked' : ''}> Solo mis clientes</label>` : ''}`}
     </div>
-    ${isSum ? summaryHTML() : list.length ? list.map(rowHTML).join('') : `<div class="crm-empty">${q ? 'No hay resultados para esa búsqueda.' : crmFilter === 'hoy' ? '¡Todo al día! No hay clientes para escribirle hoy.' : 'No hay presupuestos en esta lista.'}</div>`}
+    ${isSum ? summaryHTML() : list.length ? list.map(rowHTML).join('') : `<div class="crm-empty">${q ? 'No hay resultados para esa búsqueda.' : crmFilter === 'hoy' ? '¡Todo al día! No hay clientes para escribirle hoy.' : 'No hay presupuestos en esta lista.'}</div>`}`}
   </div>`;
   el.scrollTop = y;
 }
+
+/* ----- Vista de tabla: todos los presupuestos y cálculos, sin filtrar por vendedora ----- */
+let crmView = APP.crmView || 'cards', calcView = APP.calcView || 'cards';
+const TF = { q:'', seller:'', status:'', month:'', sort:'date', dir:-1 };
+const CF = { seller:'', month:'', metodo:'', sort:'date', dir:-1 };
+const MESES_C = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+const ymOf = ts => { if (!ts) return ''; const d = new Date(+ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`; };
+const ymLabel = ym => { const [y, m] = ym.split('-'); return `${MESES_C[+m - 1]} ${y}`; };
+const viewTog = (which, cur) => `<div class="viewtog">${[['cards', 'Tarjetas'], ['table', 'Tabla']].map(([k, l]) => `<button data-act="view" data-w="${which}" data-v="${k}" class="${cur === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+const sel = (id, cur, opts) => `<select class="tsel" id="${id}">${opts.map(([v, l]) => `<option value="${esc(v)}" ${v === cur ? 'selected' : ''}>${esc(l)}</option>`).join('')}</select>`;
+const th = (F, key, label, act, cls = '') => `<th class="${cls} sortable ${F.sort === key ? 'on' : ''}" data-act="${act}" data-k="${key}">${label}${F.sort === key ? (F.dir < 0 ? ' ▼' : ' ▲') : ''}</th>`;
+const cmp = (a, b) => typeof a === 'number' && typeof b === 'number' ? a - b : String(a ?? '').localeCompare(String(b ?? ''), 'es', { numeric:true });
+
+function budgetRows(){
+  const q = norm(TF.q);
+  const all = (serverList || []).map(normSum);
+  let rows = all.filter(x => (!TF.seller || (TF.seller === '-' ? !x.owner : x.owner === TF.seller))
+    && (!TF.status || x.status === TF.status) && (!TF.month || ymOf(x.createdAt || x.savedAt) === TF.month)
+    && (!q || norm(`${x.num} ${x.client} ${x.firstItem} ${x.notes} ${x.phone} ${x.owner}`).includes(q)));
+  const key = { date:x => x.createdAt || x.savedAt || 0, num:x => +x.num || 0, client:x => x.client, item:x => x.firstItem, owner:x => x.owner, total:x => +x.total || 0, status:x => STATUS[x.status] || x.status, next:x => x.nextContact || '9999' }[TF.sort] || (x => 0);
+  rows.sort((a, b) => cmp(key(a), key(b)) * TF.dir);
+  return { all, rows };
+}
+function budgetTableHTML(){
+  const { all, rows } = budgetRows();
+  const sellers = [...new Set([...(APP.settings.sellers || []), ...all.map(x => x.owner).filter(Boolean)])];
+  const months = [...new Set(all.map(x => ymOf(x.createdAt || x.savedAt)).filter(Boolean))].sort().reverse();
+  const total = rows.reduce((s, x) => s + (+x.total || 0), 0);
+  return `<div class="tfilters">
+      <input class="crm-search" id="tblQ" value="${esc(TF.q)}" placeholder="Buscar cliente, número o producto">
+      ${sel('tfSeller', TF.seller, [['', 'Todas las vendedoras'], ...sellers.map(s => [s, s]), ['-', 'Sin asignar']])}
+      ${sel('tfStatus', TF.status, [['', 'Todos los estados'], ...Object.entries(STATUS)])}
+      ${sel('tfMonth', TF.month, [['', 'Todos los meses'], ...months.map(m => [m, ymLabel(m)])])}
+    </div>
+    <div id="tblWrap">${budgetTableBody(rows, total)}</div>`;
+}
+function budgetTableBody(rows, total){
+  if (rows === undefined) { const r = budgetRows(); rows = r.rows; total = rows.reduce((s, x) => s + (+x.total || 0), 0); }
+  return `<p class="tcount"><b>${rows.length}</b> presupuesto${rows.length === 1 ? '' : 's'} · total ${money(total)}</p>
+    ${rows.length ? `<div class="tscroll"><table class="dtable"><thead><tr>
+      ${th(TF, 'num', 'N°', 'tsort')}${th(TF, 'date', 'Fecha', 'tsort')}${th(TF, 'client', 'Cliente', 'tsort')}${th(TF, 'item', 'Producto', 'tsort')}
+      ${th(TF, 'owner', 'Vendedora', 'tsort')}${th(TF, 'total', 'Total', 'tsort', 'r')}${th(TF, 'status', 'Estado', 'tsort')}${th(TF, 'next', 'Próximo contacto', 'tsort')}<th></th></tr></thead>
+      <tbody>${rows.map(x => `<tr>
+        <td>${esc(x.num)}</td><td>${esc(x.date || '')}</td><td><b>${esc(x.client || 'Sin cliente')}</b></td>
+        <td class="wrap">${esc(x.firstItem ? shortItem(x.firstItem) : '')}${x.items > 1 ? ` <span class="muted">y ${x.items - 1} más</span>` : ''}</td>
+        <td>${esc(x.owner || '—')}</td><td class="r">${x.total ? money(x.total) : ''}</td>
+        <td><span class="pill ${x.status}">${STATUS[x.status] || x.status}</span></td>
+        <td>${x.nextContact && (isOpen(x) || isPost(x)) ? fmtDay(x.nextContact) : '—'}</td>
+        <td><button class="tbtn" data-act="srv-open" data-id="${esc(x.id)}">Abrir</button></td></tr>`).join('')}</tbody></table></div>`
+      : '<div class="crm-empty">No hay presupuestos con esos filtros.</div>'}`;
+}
+
+function calcRowsAll(){
+  const q = norm(calcQ), list = calcList || [];
+  let rows = list.filter(c => (!CF.seller || (CF.seller === '-' ? !c.by : c.by === CF.seller))
+    && (!CF.month || ymOf(c.savedAt) === CF.month) && (!CF.metodo || (c.metodo || 'pie') === CF.metodo)
+    && (!q || norm(`${c.desc} ${c.client} ${c.by} ${c.budgetNum}`).includes(q)));
+  const best = c => ((c.sum || [])[0] || {});
+  const key = { date:c => c.savedAt || 0, num:c => +c.budgetNum || 0, client:c => c.client, desc:c => c.desc, by:c => c.by, wood:c => best(c).wood, base:c => +best(c).base || 0, sug:c => +best(c).sug || 0 }[CF.sort] || (c => 0);
+  rows.sort((a, b) => cmp(key(a), key(b)) * CF.dir);
+  return { all:list, rows };
+}
+function calcTableHTML(){
+  const { all, rows } = calcRowsAll();
+  const sellers = [...new Set([...(APP.settings.sellers || []), ...all.map(c => c.by).filter(Boolean)])];
+  const months = [...new Set(all.map(c => ymOf(c.savedAt)).filter(Boolean))].sort().reverse();
+  const fx = `<div class="tfilters">
+      ${sel('cfSeller', CF.seller, [['', 'Todas las vendedoras'], ...sellers.map(s => [s, s]), ['-', 'Sin vendedora']])}
+      ${sel('cfMonth', CF.month, [['', 'Todos los meses'], ...months.map(m => [m, ymLabel(m)])])}
+      ${sel('cfMetodo', CF.metodo, [['', 'Por pie y por metro'], ['pie', 'Solo por pie'], ['metro', 'Solo por metro lineal']])}
+    </div>`;
+  if (!calcList) return fx + '<p class="muted">Cargando…</p>';
+  return fx + `<p class="tcount"><b>${rows.length}</b> cálculo${rows.length === 1 ? '' : 's'}</p>
+    ${rows.length ? `<div class="tscroll"><table class="dtable"><thead><tr>
+      ${th(CF, 'date', 'Fecha', 'csort')}${th(CF, 'num', 'N°', 'csort')}${th(CF, 'client', 'Cliente', 'csort')}${th(CF, 'desc', 'Producto', 'csort')}
+      ${th(CF, 'by', 'Hecho por', 'csort')}${th(CF, 'wood', 'Madera', 'csort')}${th(CF, 'base', 'Costo base', 'csort', 'r')}${th(CF, 'sug', 'Precio sugerido', 'csort', 'r')}<th></th></tr></thead>
+      <tbody>${rows.map(c => { const s = c.sum || []; return `<tr>
+        <td>${c.savedAt ? fmtTs(c.savedAt) : ''}</td><td>${esc(c.budgetNum || '—')}</td><td>${esc(c.client || '—')}</td>
+        <td class="wrap"><b>${esc(c.desc || 'Sin descripción')}</b>${(c.metodo || 'pie') === 'metro' ? ' <span class="muted">· por metro</span>' : ''}</td>
+        <td>${esc(c.by || '—')}</td>
+        <td>${s.map(o => esc(o.wood)).join('<br>') || '—'}</td>
+        <td class="r">${s.map(o => o.base != null ? pesos(o.base) : '—').join('<br>') || '—'}</td>
+        <td class="r"><b>${s.map(o => pesos(o.sug)).join('<br>') || '—'}</b></td>
+        <td><button class="tbtn" data-act="c-open" data-id="${esc(c.id)}">Abrir</button></td></tr>`; }).join('')}</tbody></table></div>`
+      : '<div class="crm-empty">No hay cálculos con esos filtros.</div>'}`;
+}
+document.addEventListener('change', e => {
+  const id = e.target.id, v = e.target.value;
+  const map = { tfSeller:[TF, 'seller'], tfStatus:[TF, 'status'], tfMonth:[TF, 'month'], cfSeller:[CF, 'seller'], cfMonth:[CF, 'month'], cfMetodo:[CF, 'metodo'] };
+  if (!map[id]) return;
+  map[id][0][map[id][1]] = v;
+  if (id.startsWith('tf')) { const w = $('#tblWrap'); if (w) w.innerHTML = budgetTableBody(); }
+  else { const r = $('#calcRows'); if (r) r.innerHTML = calcRowsHTML(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.id === 'tblQ') { TF.q = e.target.value; const w = $('#tblWrap'); if (w) w.innerHTML = budgetTableBody(); }
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if (!b) return;
+  const a = b.dataset.act;
+  if (a === 'view') {
+    if (b.dataset.w === 'crm') { crmView = b.dataset.v; APP.crmView = crmView; save(); renderCrm(); if (crmView === 'table') loadList(); }
+    else { calcView = b.dataset.v; APP.calcView = calcView; save(); renderCalcs(); }
+  }
+  if (a === 'tsort' || a === 'csort') {
+    const F = a === 'tsort' ? TF : CF, k = b.dataset.k;
+    if (F.sort === k) F.dir = -F.dir; else { F.sort = k; F.dir = (k === 'date' || k === 'total' || k === 'base' || k === 'sug' || k === 'num') ? -1 : 1; }
+    if (a === 'tsort') { const w = $('#tblWrap'); if (w) w.innerHTML = budgetTableBody(); }
+    else { const r = $('#calcRows'); if (r) r.innerHTML = calcRowsHTML(); }
+  }
+});
+
 function postAdvance(x, note){
   const id = x.id;
   if (x.stage === 'post1') {
@@ -1560,6 +1701,7 @@ const DEFAULT_WOODS = () => [
 ].map(([name, price, date, usd]) => ({ name, price, date, usd:!!usd, priceUsd:null }));
 let WOODS = APP.woodsCache || { woods:DEFAULT_WOODS(), dolar:{ rate:null, date:'' } };
 const woodPrice = w => !w ? 0 : (w.usd && +w.priceUsd > 0 && +(WOODS.dolar || {}).rate > 0) ? w.priceUsd * WOODS.dolar.rate : (+w.price || 0);
+const woodPriceM = w => (w && +w.priceM > 0) ? +w.priceM : 0;
 const woodByName = n => (WOODS.woods || []).find(w => w.name === n);
 const dec = s => { const n = parseFloat(String(s ?? '').replace(',', '.').replace(/[^\d.\-]/g, '')); return isNaN(n) ? 0 : n; };
 const r2 = n => Math.round(n * 100) / 100;
@@ -1568,23 +1710,28 @@ const pesos = n => '$ ' + Math.round(n).toLocaleString('es-AR');
 const isoNow = () => { const d = new Date(Date.now() - 3 * 3600e3); return d.toISOString().slice(0, 10); };
 const fmtIso = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${+m[3]}/${+m[2]}/${m[1]}` : ''; };
 
-const newPiece = () => ({ id:'p' + Math.random().toString(36).slice(2, 8), name:'', l:'', a:'', e:'', n:'1' });
+const newPiece = () => ({ id:'p' + Math.random().toString(36).slice(2, 8), name:'', l:'', a:'', e:'', lc:'', n:'1' });
 const newCloth = () => ({ id:'t' + Math.random().toString(36).slice(2, 8), name:'', m:'', p:'' });
-const newCalc = () => ({ desc:'', tipo:'Mueble', pieces:[newPiece()], cloths:[], options:[{ wood:'', carp:'' }],
+const newCalc = () => ({ desc:'', tipo:'Mueble', metodo:'pie', pieces:[newPiece()], cloths:[], options:[{ wood:'', carp:'' }],
   costs:{ lustre:'', vidrieria:'', herreria:'', tapizado:'', tapiceria:'', otros:'' }, markup:'3' });
 if (!APP.calc) APP.calc = newCalc();
 let CK = APP.calc;
 
 const piecePies = p => dec(p.l) * dec(p.a) * dec(p.e) * 10.764 * dec(p.n) * 1.1;
+// Metro lineal: largo en cm → metros × piezas × 1,1 (10% de desperdicio)
+const pieceMts = p => dec(p.lc) / 100 * dec(p.n) * 1.1;
+const isMetro = c => (c || CK).metodo === 'metro';
+const pieceQty = (p, c) => isMetro(c) ? pieceMts(p) : piecePies(p);
+const qtyUnit = c => isMetro(c) ? 'metros' : 'pies';
 function calcAll(c = CK){
-  const pies = c.pieces.reduce((s, p) => s + r2(piecePies(p)), 0);
+  const pies = c.pieces.reduce((s, p) => s + r2(pieceQty(p, c)), 0);   // pies o metros lineales, según el método
   const tela = c.tipo === 'Tapizado' ? c.cloths.reduce((s, t) => s + dec(t.m) * parseNum(t.p), 0) : 0;
   const k = c.costs, mk = dec(c.markup);
   const extra = c.tipo === 'Mueble'
     ? parseNum(k.lustre) + parseNum(k.vidrieria) + parseNum(k.herreria) + parseNum(k.tapizado) + parseNum(k.otros)
     : parseNum(k.tapiceria) + tela + parseNum(k.otros);
   const opts = c.options.map(o => {
-    const w = woodByName(o.wood), pp = woodPrice(w), madera = pies * pp, carp = parseNum(o.carp);
+    const w = woodByName(o.wood), pp = isMetro(c) ? woodPriceM(w) : woodPrice(w), madera = pies * pp, carp = parseNum(o.carp);
     const base = carp + madera + extra;
     return { wood:o.wood, w, pp, madera, carp, base, sug: (base - tela) * mk * 1.21 + tela };
   });
@@ -1606,7 +1753,9 @@ function renderCalc(){ renderCalcEditor(); renderCalcs(); }
 function renderCalcEditor(){
   const el = $('#pageCalc'); if (!el || el.hidden) return;
   const y = el.scrollTop, R = calcAll(), mueble = CK.tipo === 'Mueble';
-  const woodOpts = sel => `<option value="">Elegir madera…</option>` + (WOODS.woods || []).map(w => `<option ${w.name === sel ? 'selected' : ''} value="${esc(w.name)}">${esc(w.name)} · ${pesos(woodPrice(w))} el pie</option>`).join('');
+  const woodOpts = sel => `<option value="">Elegir madera…</option>` + (WOODS.woods || []).map(w => isMetro()
+    ? `<option ${w.name === sel ? 'selected' : ''} ${woodPriceM(w) ? '' : 'disabled'} value="${esc(w.name)}">${esc(w.name)} · ${woodPriceM(w) ? pesos(woodPriceM(w)) + ' el metro' : 'sin precio por metro'}</option>`
+    : `<option ${w.name === sel ? 'selected' : ''} value="${esc(w.name)}">${esc(w.name)} · ${pesos(woodPrice(w))} el pie</option>`).join('');
   const costRow = (key, label) => `<label class="cf"><span>${label}</span>${cin('costs.' + key, CK.costs[key], '$ 0', 'money')}</label>`;
   el.innerHTML = `<div class="crm-wrap calc">
     <div class="crm-head"><h1>${CK.id ? 'Editando cálculo' : 'Cálculo nuevo'}</h1>
@@ -1619,16 +1768,19 @@ function renderCalcEditor(){
     </div>
 
     <div class="csec"><h2><span class="step">2</span>Piezas de madera</h2>
-      <div class="ptable">
-        <div class="pr ph"><span>Pieza</span><span>Largo (m)</span><span>Ancho (m)</span><span>Espesor (pulgadas)</span><span>Cantidad</span><span>Pies</span><span></span></div>
+      <div class="seg mseg">${[['pie', 'Por pie (pulgadas)'], ['metro', 'Por metro lineal']].map(([k, l]) => `<button data-act="c-metodo" data-m="${k}" class="${(CK.metodo || 'pie') === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+      <div class="ptable ${isMetro() ? 'lin' : ''}">
+        ${isMetro()
+          ? `<div class="pr ph"><span>Pieza</span><span>Largo (cm)</span><span>Cantidad</span><span>Metros</span><span></span></div>`
+          : `<div class="pr ph"><span>Pieza</span><span>Largo (m)</span><span>Ancho (m)</span><span>Espesor (pulgadas)</span><span>Cantidad</span><span>Pies</span><span></span></div>`}
         ${CK.pieces.map((p, i) => `<div class="pr">
           <input class="cin" type="text" data-c="pieces.${i}.name" value="${esc(p.name)}" placeholder="Ej.: Tapa">
-          ${cin(`pieces.${i}.l`, p.l, '0,00')}${cin(`pieces.${i}.a`, p.a, '0,00')}${cin(`pieces.${i}.e`, p.e, '0')}${cin(`pieces.${i}.n`, p.n, '1', '', 'numeric')}
-          <b id="pp-${i}">${fmt2(piecePies(p))}</b>
+          ${isMetro() ? cin(`pieces.${i}.lc`, p.lc, '0') : cin(`pieces.${i}.l`, p.l, '0,00') + cin(`pieces.${i}.a`, p.a, '0,00') + cin(`pieces.${i}.e`, p.e, '0')}${cin(`pieces.${i}.n`, p.n, '1', '', 'numeric')}
+          <b id="pp-${i}">${fmt2(pieceQty(p))}</b>
           <button class="tbtn danger" data-act="c-del-piece" data-i="${i}">Quitar</button></div>`).join('')}
       </div>
       <div class="crow2"><button class="btn ghost" data-act="c-add-piece">+ Agregar pieza</button>
-        <div class="ctot">Total: <b id="cPies">${fmt2(R.pies)}</b> pies</div></div>
+        <div class="ctot">Total: <b id="cPies">${fmt2(R.pies)}</b> ${qtyUnit()}</div></div>
     </div>
 
     ${mueble ? '' : `<div class="csec"><h2><span class="step">·</span>Telas</h2>
@@ -1676,7 +1828,7 @@ function renderCalcs(){
   const el = $('#pageCalcs'); if (!el || el.hidden) return;
   const y = el.scrollTop;
   el.innerHTML = `<div class="crm-wrap calc">
-    <div class="crm-head"><h1>Cálculos</h1></div>
+    <div class="crm-head"><div class="headrow"><h1>Cálculos</h1>${viewTog('calc', calcView)}</div>${calcView === 'table' ? '<p>Todos los cálculos, de todas las vendedoras.</p>' : ''}</div>
     <div class="crm-tools"><input class="crm-search" type="text" id="calcQ" value="${esc(calcQ)}" placeholder="Buscar por producto, cliente o vendedora">
       <button class="btn dark" data-act="new-calc">+ Nuevo cálculo</button></div>
     <div id="calcRows">${calcRowsHTML()}</div>
@@ -1705,11 +1857,12 @@ document.addEventListener('click', async e => {
 });
 function optBreak(r, R){
   if (!r || !r.wood) return '<span class="muted">Elegí una madera para ver el precio.</span>';
-  return `${fmt2(R.pies)} pies × ${pesos(r.pp)} = <b>${pesos(r.madera)}</b> de madera<br>Costo total: <b>${pesos(r.base)}</b>`;
+  if (!r.pp) return `<span class="err">Esta madera no tiene precio por ${isMetro() ? 'metro' : 'pie'}. Cargalo en Precios de las maderas.</span>`;
+  return `${fmt2(R.pies)} ${qtyUnit()} × ${pesos(r.pp)} = <b>${pesos(r.madera)}</b> de madera<br>Costo total: <b>${pesos(r.base)}</b>`;
 }
 function updateCalcLive(){
   const R = calcAll();
-  CK.pieces.forEach((p, i) => { const e = $('#pp-' + i); if (e) e.textContent = fmt2(piecePies(p)); });
+  CK.pieces.forEach((p, i) => { const e = $('#pp-' + i); if (e) e.textContent = fmt2(pieceQty(p)); });
   CK.cloths.forEach((t, i) => { const e = $('#ct-' + i); if (e) e.textContent = pesos(dec(t.m) * parseNum(t.p)); });
   const p = $('#cPies'); if (p) p.textContent = fmt2(R.pies);
   const t = $('#cTela'); if (t) t.textContent = pesos(R.tela);
@@ -1718,8 +1871,8 @@ function updateCalcLive(){
 function woodsHTML(){
   const d = WOODS.dolar || {};
   if (!calcWoodsEdit) {
-    return `<table class="wt"><tr><th>Madera</th><th>Precio por pie</th><th>Actualizado</th></tr>
-      ${(WOODS.woods || []).map(w => `<tr><td>${esc(w.name)}</td><td>${pesos(woodPrice(w))}${w.usd ? ` <span class="muted">(US$ ${w.priceUsd ? fmt2(w.priceUsd) : '—'})</span>` : ''}</td><td>${fmtIso(w.date)}</td></tr>`).join('')}</table>
+    return `<table class="wt"><tr><th>Madera</th><th>Precio por pie</th><th>Precio por metro lineal</th><th>Actualizado</th></tr>
+      ${(WOODS.woods || []).map(w => `<tr><td>${esc(w.name)}</td><td>${pesos(woodPrice(w))}${w.usd ? ` <span class="muted">(US$ ${w.priceUsd ? fmt2(w.priceUsd) : '—'})</span>` : ''}</td><td>${woodPriceM(w) ? pesos(woodPriceM(w)) : '<span class="muted">—</span>'}</td><td>${fmtIso(w.date)}</td></tr>`).join('')}</table>
       ${(WOODS.woods || []).some(w => w.usd) ? `<p class="muted">Dólar: ${d.rate ? pesos(d.rate) + (d.date ? ' · ' + fmtIso(d.date) : '') : 'sin cargar'}</p>` : ''}
       <div class="crow2"><button class="btn ghost" data-act="c-woods-edit">Cambiar precios</button></div>`;
   }
@@ -1729,11 +1882,12 @@ function woodsHTML(){
     <div class="wgrid">
       <label class="cf"><span>Dólar hoy ($)</span><input class="cin" type="text" inputmode="decimal" data-w="dolar.rate" value="${esc(E.dolar.rate || '')}" placeholder="$ 0"></label>
     </div>
-    <table class="wt edit"><tr><th>Madera</th><th>Precio por pie ($)</th><th>En dólares</th><th></th></tr>
+    <table class="wt edit"><tr><th>Madera</th><th>Precio por pie ($)</th><th>En dólares</th><th>Precio por metro lineal ($)</th><th></th></tr>
       ${E.woods.map((w, i) => `<tr>
         <td><input class="cin" type="text" data-w="woods.${i}.name" value="${esc(w.name)}"></td>
         <td>${w.usd ? `<span class="muted">${pesos(woodPriceE(w))}</span>` : `<input class="cin" type="text" inputmode="decimal" data-w="woods.${i}.price" value="${esc(w.price)}">`}</td>
         <td><label class="tog"><input type="checkbox" data-w="woods.${i}.usd" ${w.usd ? 'checked' : ''}> US$</label>${w.usd ? `<input class="cin usd" type="text" inputmode="decimal" data-w="woods.${i}.priceUsd" value="${esc(w.priceUsd || '')}" placeholder="US$ por pie">` : ''}</td>
+        <td><input class="cin" type="text" inputmode="decimal" data-w="woods.${i}.priceM" value="${esc(w.priceM || '')}" placeholder="Opcional"></td>
         <td><button class="tbtn danger" data-act="c-wood-del" data-i="${i}">Quitar</button></td></tr>`).join('')}
     </table>
     <div class="crow2"><button class="btn ghost" data-act="c-wood-add">+ Agregar madera</button></div>
@@ -1748,8 +1902,9 @@ async function saveWoods(){
   const woods = E.woods.filter(w => String(w.name).trim()).map(w => {
     const o = old[w.name.trim()], priceUsd = w.usd ? (parseNum(w.priceUsd) || null) : null;
     const price = w.usd && priceUsd && rate ? r2(priceUsd * rate) : parseNum(w.price);
-    const changed = !o || o.price !== price || !!o.usd !== !!w.usd || (o.priceUsd || null) !== priceUsd;
-    return { name:w.name.trim(), price, usd:!!w.usd, priceUsd, date: changed ? isoNow() : (o.date || '') };
+    const priceM = parseNum(w.priceM) || null;
+    const changed = !o || o.price !== price || !!o.usd !== !!w.usd || (o.priceUsd || null) !== priceUsd || (o.priceM || null) !== priceM;
+    return { name:w.name.trim(), price, usd:!!w.usd, priceUsd, priceM, date: changed ? isoNow() : (o.date || '') };
   });
   if (!woods.length) { calcWoodMsg = 'La lista no puede quedar vacía.'; calcWoodErr = true; renderCalc(); return; }
   const data = { woods, dolar:{ rate, date: rate !== oldRate ? isoNow() : ((WOODS.dolar || {}).date || '') } };
@@ -1777,7 +1932,7 @@ async function saveWoods(){
 const fmtTs = ms => { const d = new Date(ms); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
 let calcList = null, calcQ = '', calcMsg = '', calcMsgErr = false, calcShowAll = false;
 const linkedItem = () => CK.itemId ? B.items.find(it => it.id === CK.itemId) : null;
-const calcSummary = () => { const R = calcAll(); return R.opts.filter(r => r.wood).map(r => ({ wood:r.wood, pp:r.pp, madera:Math.round(r.madera), carp:Math.round(r.carp), base:Math.round(r.base), sug:Math.round(r.sug) })); };
+const calcSummary = () => { const R = calcAll(); return R.opts.filter(r => r.wood).map(r => ({ wood:r.wood, pp:r.pp, unit:isMetro() ? 'metro' : 'pie', madera:Math.round(r.madera), carp:Math.round(r.carp), base:Math.round(r.base), sug:Math.round(r.sug) })); };
 const cleanCalc = c => { const o = JSON.parse(JSON.stringify(c)); delete o._dirty; delete o._lbl; delete o.sum; return o; };
 async function loadCalcs(){
   if (SERVER !== 'ok') { calcList = APP.calcsLocal || []; return; }
@@ -1785,6 +1940,7 @@ async function loadCalcs(){
   const r = $('#calcRows'); if (r) r.innerHTML = calcRowsHTML();
 }
 function calcRowsHTML(){
+  if (calcView === 'table') return calcTableHTML();
   if (!calcList) return '<p class="muted">Cargando…</p>';
   const q = norm(calcQ);
   const all = calcList.filter(c => !q || norm(`${c.desc} ${c.client} ${c.by} ${c.budgetNum}`).includes(q));
@@ -1794,8 +1950,8 @@ function calcRowsHTML(){
     + (all.length > list.length ? `<div class="crow2"><button class="btn ghost" data-act="c-all">Ver todos (${all.length})</button></div>` : '');
 }
 function calcCardHTML(c){
-  const full = { ...newCalc(), ...c, costs:{ ...newCalc().costs, ...(c.costs || {}) } };
-  const R = calcAll(full);
+  const full = { ...newCalc(), metodo:'pie', ...c, costs:{ ...newCalc().costs, ...(c.costs || {}) } };
+  const R = calcAll(full), metro = isMetro(full);
   const opts = (c.sum && c.sum.length && c.sum[0].base != null) ? c.sum
     : R.opts.filter(r => r.wood).map(r => ({ wood:r.wood, pp:r.pp, madera:Math.round(r.madera), carp:Math.round(r.carp), base:Math.round(r.base), sug:Math.round(r.sug) }));
   const pies = c.pies != null ? c.pies : r2(R.pies), mk = dec(full.markup);
@@ -1804,37 +1960,45 @@ function calcCardHTML(c){
                         : [['Tapicería', k.tapiceria], ['Tela', c.tela != null ? c.tela : R.tela], ['Otros', k.otros]])
     .map(([l, v]) => [l, typeof v === 'number' ? v : parseNum(v)]).filter(x => x[1]);
   const field = (l, v) => `<div class="kv"><span>${l}</span><b>${v}</b></div>`;
-  const pieces = (full.pieces || []).filter(p => p.name || dec(p.l) || dec(p.a));
+  const pieces = (full.pieces || []).filter(p => p.name || dec(p.l) || dec(p.a) || dec(p.lc));
+  const mkTxt = mk.toLocaleString('es-AR', { minimumFractionDigits:2, maximumFractionDigits:2 });
   return `<div class="ccard ${c.id === CK.id ? 'cur' : ''}">
     <div class="cc-top">
       <div><h3>${c.budgetNum ? `${esc(c.budgetNum)} — ` : ''}${esc(c.desc || 'Sin descripción')}${c.client ? ` — ${esc(c.client)}` : ''}</h3>
-        <div class="muted">${c.savedAt ? fmtTs(c.savedAt) : ''}${c.by ? ' · ' + esc(c.by) : ''} · ${mueble ? 'Mueble' : 'Tapizado'}</div></div>
+        <div class="muted">${c.savedAt ? fmtTs(c.savedAt) : ''}${c.by ? ' · ' + esc(c.by) : ''} · ${mueble ? 'Mueble' : 'Tapizado'} · ${metro ? 'por metro lineal' : 'por pie'}</div></div>
       <div class="cacts"><button class="btn ghost" data-act="c-open" data-id="${esc(c.id)}">Abrir</button>
         <button class="tbtn" data-act="c-copy" data-id="${esc(c.id)}">Copiar</button>
         <button class="tbtn danger" data-act="c-del" data-id="${esc(c.id)}">Borrar</button></div>
     </div>
-    <div class="cc-body">
-      <div class="cc-left">
+    <div class="cc-band">
+      <h4>Información general</h4>
+      <div class="cc-info">
         ${field('Fecha', c.savedAt ? fmtTs(c.savedAt) : '—')}
         ${field('Num', c.budgetNum ? esc(c.budgetNum) : '—')}
         ${field('Cliente', c.client ? esc(c.client) : '—')}
         ${field('Descripción producto', esc(c.desc || '—'))}
-        ${opts.length ? opts.map(o => `<div class="cc-opt">
-          ${opts.length > 1 || o.wood ? `<div class="cc-wood">${esc(o.wood)}${o.pp ? ` <span class="muted">· ${pesos(o.pp)} el pie</span>` : ''}</div>` : ''}
-          ${field('Precio sugerido final (con IVA)', pesos(o.sug))}
-          ${field('Costo base', pesos(o.base))}
-          <div class="cc-brk">Carpintería ${pesos(o.carp || 0)} · Madera ${pesos(o.madera || 0)}${fixed.map(([l, v]) => ` · ${l} ${pesos(v)}`).join('')}</div>
-        </div>`).join('') : field('Precio sugerido final (con IVA)', '—')}
-        ${field('Mark-up', mk.toLocaleString('es-AR', { minimumFractionDigits:2, maximumFractionDigits:2 }))}
       </div>
-      <div class="cc-right">
-        <h4>Piezas de madera <span class="cnt">${pieces.length}</span></h4>
-        ${pieces.length ? `<table class="wt"><tr><th>Pieza</th><th>Largo (m)</th><th>Ancho (m)</th><th>Espesor (pulg.)</th><th>Piezas</th><th>Pies</th></tr>
+    </div>
+    <div class="cc-band">
+      <h4>Piezas de madera <span class="cnt">${pieces.length}</span></h4>
+      ${!pieces.length ? '<p class="muted">Sin piezas cargadas.</p>' : metro
+        ? `<table class="wt"><tr><th>Pieza</th><th>Largo (cm)</th><th>Piezas</th><th>Metros</th></tr>
+          ${pieces.map(p => `<tr><td>${esc(p.name || '—')}</td><td>${fmt2(dec(p.lc))}</td><td>${dec(p.n)}</td><td>${fmt2(pieceMts(p))}</td></tr>`).join('')}
+          <tr class="tot"><td colspan="3">Total metros (con 10% de desperdicio)</td><td>${fmt2(pies)}</td></tr></table>`
+        : `<table class="wt"><tr><th>Pieza</th><th>Largo (m)</th><th>Ancho (m)</th><th>Espesor (pulg.)</th><th>Piezas</th><th>Pies</th></tr>
           ${pieces.map(p => `<tr><td>${esc(p.name || '—')}</td><td>${fmt2(dec(p.l))}</td><td>${fmt2(dec(p.a))}</td><td>${fmt2(dec(p.e))}</td><td>${dec(p.n)}</td><td>${fmt2(piecePies(p))}</td></tr>`).join('')}
-          <tr class="tot"><td colspan="5">Total pies</td><td>${fmt2(pies)}</td></tr></table>` : '<p class="muted">Sin piezas cargadas.</p>'}
-        ${!mueble && (full.cloths || []).length ? `<h4>Telas</h4><table class="wt"><tr><th>Tela</th><th>Metros</th><th>Precio x m</th><th>Subtotal</th></tr>
-          ${full.cloths.map(x => `<tr><td>${esc(x.name || '—')}</td><td>${fmt2(dec(x.m))}</td><td>${pesos(parseNum(x.p))}</td><td>${pesos(dec(x.m) * parseNum(x.p))}</td></tr>`).join('')}</table>` : ''}
-      </div>
+          <tr class="tot"><td colspan="5">Total pies</td><td>${fmt2(pies)}</td></tr></table>`}
+      ${!mueble && (full.cloths || []).length ? `<h4 class="sub">Telas</h4><table class="wt"><tr><th>Tela</th><th>Metros</th><th>Precio x m</th><th>Subtotal</th></tr>
+        ${full.cloths.map(x => `<tr><td>${esc(x.name || '—')}</td><td>${fmt2(dec(x.m))}</td><td>${pesos(parseNum(x.p))}</td><td>${pesos(dec(x.m) * parseNum(x.p))}</td></tr>`).join('')}</table>` : ''}
+    </div>
+    <div class="cc-band">
+      <h4>Resumen de cálculos <span class="muted">· Mark-up ${mkTxt}</span></h4>
+      ${opts.length ? `<div class="cc-opts">${opts.map(o => `<div class="cc-opt">
+        <div class="cc-wood">${esc(o.wood)}${o.pp ? ` <span class="muted">· ${pesos(o.pp)} el ${(o.unit || (metro ? 'metro' : 'pie'))}</span>` : ''}</div>
+        ${field('Precio sugerido final (con IVA)', pesos(o.sug))}
+        ${field('Costo base', pesos(o.base))}
+        <div class="cc-brk">Carpintería ${pesos(o.carp || 0)} · Madera ${pesos(o.madera || 0)}${fixed.map(([l, v]) => ` · ${l} ${pesos(v)}`).join('')}</div>
+      </div>`).join('')}</div>` : '<p class="muted">Sin madera elegida.</p>'}
     </div>
   </div>`;
 }
@@ -1933,6 +2097,7 @@ document.addEventListener('click', e => {
   const a = b.dataset.act, i = +b.dataset.i;
   if (!a.startsWith('c-')) return;
   switch (a) {
+    case 'c-metodo': CK.metodo = b.dataset.m; CK.options.forEach(o => { const w = woodByName(o.wood); if (CK.metodo === 'metro' && w && !woodPriceM(w)) o.wood = ''; }); break;
     case 'c-tipo': CK.tipo = b.dataset.t; if (CK.tipo === 'Tapizado' && !CK.cloths.length) CK.cloths.push(newCloth()); break;
     case 'c-add-piece': CK.pieces.push(newPiece()); CK._dirty = true; break;
     case 'c-del-piece': CK.pieces.splice(i, 1); if (!CK.pieces.length) CK.pieces.push(newPiece()); break;
@@ -1956,11 +2121,11 @@ document.addEventListener('click', e => {
     case 'c-all': calcShowAll = true; break;
     case 'c-woods-edit': calcWoodsEdit = JSON.parse(JSON.stringify({ woods:WOODS.woods || [], dolar:{ rate:(WOODS.dolar || {}).rate || '' } })); calcWoodMsg = ''; calcWoodsOpen = true; break;
     case 'c-woods-cancel': calcWoodsEdit = null; calcWoodMsg = ''; break;
-    case 'c-wood-add': calcWoodsEdit.woods.push({ name:'', price:'', usd:false, priceUsd:null }); break;
+    case 'c-wood-add': calcWoodsEdit.woods.push({ name:'', price:'', usd:false, priceUsd:null, priceM:null }); break;
     case 'c-wood-del': calcWoodsEdit.woods.splice(i, 1); break;
     case 'c-woods-save': saveWoods(); return;
   }
-  if (/^c-(tipo|add-|del-)/.test(a) && a !== 'c-del') CK._dirty = true;
+  if (/^c-(tipo|metodo|add-|del-)/.test(a) && a !== 'c-del') CK._dirty = true;
   save(); renderCalc();
 });
 
