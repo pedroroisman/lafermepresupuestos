@@ -1,0 +1,77 @@
+.shell { min-height: 100vh; display: flex; }
+
+.side {
+  flex: 0 0 232px;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 24px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.brand { display: flex; flex-direction: column; gap: 10px; padding: 0 10px 20px; }
+.business { font-size: 14px; color: #b9b6ae; display: flex; align-items: center; gap: 8px; }
+.business img { width: 24px; height: 24px; object-fit: contain; border-radius: 4px; background: var(--white); }
+.link {
+  color: var(--paper);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  padding: 12px;
+  border-radius: 10px;
+  min-height: 46px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background-color 120ms;
+}
+.link:hover { background: #2a2a2e; }
+.active, .active:hover { background: var(--paper); color: var(--ink); font-weight: 700; }
+.bottom { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
+.signout {
+  composes: link;
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  color: #b9b6ae;
+}
+.switch { margin: 0 10px 8px; }
+.switch select { width: 100%; min-height: 40px; border-radius: 8px; border: 1px solid #45443f; background: #2a2a2e; color: var(--paper); font: inherit; padding: 0 8px; }
+
+.main { flex: 1 1 0; min-width: 0; padding: 40px 48px 64px; }
+
+.tabs { display: none; }
+
+@media (max-width: 760px) {
+  .side { display: none; }
+  .main { padding: 24px 16px 104px; }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--white);
+    border-top: 1px solid var(--line);
+    padding: 6px 4px calc(10px + env(safe-area-inset-bottom));
+    z-index: 10;
+  }
+  .tab {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 12px;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .tabActive { color: var(--ink); font-weight: 700; }
+}
