@@ -16,6 +16,7 @@
 //   GET  /api/budgets?action=calcs             → cálculos guardados de la calculadora
 //   POST /api/budgets?action=calcsave          → guarda/actualiza un cálculo
 //   POST /api/budgets?action=calcdel           → borra un cálculo
+//   POST /api/budgets?action=delete            → borra un presupuesto (datos, PDF y fotos subidas)
 //   POST /api/budgets?action=crm               → seguimiento: estado, próximo contacto, contactos, WhatsApp, notas
 
 const START = 1700;
@@ -311,6 +312,7 @@ module.exports = async (req, res) => {
           price: num(w.price) || 0,
           usd: w.usd === true,
           priceUsd: num(w.priceUsd),
+          priceM: num(w.priceM),
           date: /^\d{4}-\d{2}-\d{2}$/.test(w.date || '') ? w.date : '',
         })).filter(w => w.name);
         if (!woods.length) return res.status(400).json({ error: 'La lista de maderas está vacía.' });
@@ -318,6 +320,21 @@ module.exports = async (req, res) => {
         const data = { woods, dolar: { rate: num(d.rate), date: /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') ? d.date : '' }, updatedAt: Date.now() };
         await redis(['SET', KEY.woods, JSON.stringify(data)]);
         return res.status(200).json(data);
+      }
+
+      if (action === 'delete') {
+        const id = cleanId(body.id);
+        if (!id) return res.status(400).json({ error: 'Falta el presupuesto.' });
+        const raw = await redis(['GET', KEY.rec(id)]);
+        if (raw) {
+          const r = JSON.parse(raw);
+          const files = [r.pdfUrl, ...((r.budget && r.budget.items) || []).map(it => it.photo && it.photo.upload)]
+            .filter(u => u && /blob\.vercel-storage\.com|\/api\/budgets\?action=file/.test(u))
+            .map(u => { const m = String(u).match(/[?&]u=([^&]+)/); return m ? decodeURIComponent(m[1]) : u; });
+          for (const u of files) { try { await blob().del(u, { token: blobToken() }); } catch (_) { /* si no se puede borrar el archivo, sigue */ } }
+        }
+        await pipeline([['DEL', KEY.rec(id)], ['HDEL', KEY.sum, id], ['ZREM', KEY.idx, id]]);
+        return res.status(200).json({ ok: true });
       }
 
       if (action === 'calcsave') {
