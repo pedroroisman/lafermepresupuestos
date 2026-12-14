@@ -10,7 +10,7 @@
 //   POST /api/budgets?action=save              → guarda/actualiza los datos (y asigna número)
 //   POST /api/budgets?action=pdf               → guarda el PDF de un presupuesto
 //   POST /api/budgets?action=setnext           → cambia el próximo número
-//   POST /api/budgets?action=stats             → resumen del mes (pide RESUMEN_USER / RESUMEN_PASSWORD)
+//   POST /api/budgets?action=stats             → resumen del mes
 //   GET  /api/budgets?action=woods             → lista de maderas y precio por pie (calculadora)
 //   POST /api/budgets?action=woods             → guarda la lista de maderas (pide RESUMEN_USER / RESUMEN_PASSWORD)
 //   GET  /api/budgets?action=calcs             → cálculos guardados de la calculadora
@@ -288,13 +288,7 @@ module.exports = async (req, res) => {
         return res.status(200).json({ summary: summaryOf(rec), crm: c, phone: b.phone || '', clientNotes: b.clientNotes || '' });
       }
 
-      if (action === 'stats') {
-        const user = process.env.RESUMEN_USER || 'admin', pass = process.env.RESUMEN_PASSWORD;
-        if (!pass) return res.status(503).json({ error: 'Falta configurar RESUMEN_PASSWORD en Vercel (Environment Variables).' });
-        if (!safeEqual(body.user, user) || !safeEqual(body.password, pass)) {
-          await new Promise(r => setTimeout(r, 900));   // frena intentos al azar
-          return res.status(401).json({ error: 'Usuario o contraseña incorrectos.' });
-        }
+      if (action === 'stats') {   // abierto a todos los usuarios de la herramienta (ya protegida por APP_PASSWORD)
         const month = /^\d{4}-\d{2}$/.test(body.month || '') ? body.month : new Date(Date.now() - 3 * 3600e3).toISOString().slice(0, 7);
         return res.status(200).json(await monthStats(month));
       }
