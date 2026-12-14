@@ -88,7 +88,7 @@ Con el archivo central conectado, la herramienta abre en la pestaña **Presupues
 ## Postventa y resumen
 
 - Al marcar **Vendido** se pide la fecha de entrega. La herramienta recuerda escribirle al cliente al día siguiente ("¿llegó todo bien?") y a los 30 días ("¿cómo quedó?").
-- **Resumen del mes** (en Seguimiento, protegido con las variables `RESUMEN_USER` y `RESUMEN_PASSWORD`): presupuestos enviados, ventas, monto vendido, % de cierre, motivos de pérdida y detalle por vendedora.
+- **Resumen del mes** (en Presupuestos, abierto a todos los usuarios): presupuestos enviados, ventas, monto vendido, % de cierre, motivos de pérdida y detalle por vendedora.
 
 ## Calculadora (reemplaza la de AppSheet)
 
@@ -106,3 +106,6 @@ Botón **+ Nuevo cálculo** (arriba): se cargan las piezas (largo, ancho, espeso
 - **Vista de tabla** (botones Tarjetas / Tabla en Presupuestos y en Cálculos): muestra todos, de todas las vendedoras, con filtros por vendedora, estado, mes y método, buscador, orden por columna y total.
 - **Son opciones: no sumar** (en Totales y seña): para presupuestos con varias opciones de las que el cliente elige una. El PDF muestra el precio de cada opción sin subtotal, descuentos ni seña; en el seguimiento se toma como monto la opción más barata.
 - **Borrar presupuestos**: desde la vista de tabla (botón Borrar) o desde "Más opciones" en las tarjetas. Borra los datos, el PDF y las fotos subidas, para todas las computadoras.
+- **Otros costos libres** en la calculadora: se agregan tantos como haga falta, con nombre propio o eligiendo de la lista (Vidriería, Herrería, Tapizado, Tapicería, Flete, Colocación, Embalaje). Arranca solo con Lustre. Los cálculos viejos se convierten solos.
+- **Comentarios del cálculo**: sección 5 de la calculadora; se ven en la ficha y entran en la búsqueda.
+- **Varias opciones al presupuesto**: cada opción de madera tiene su botón "Agregar al presupuesto" o "Actualizar", y con 2 o más opciones aparece "Agregar las N opciones al presupuesto", que además marca "Son opciones: no sumar".
