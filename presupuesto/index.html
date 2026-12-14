@@ -336,6 +336,15 @@
   .calc .cc-brk{font-size:13px;color:var(--label);line-height:1.5}
   .calc .ptable.lin .pr{grid-template-columns:minmax(160px,3fr) minmax(90px,1fr) minmax(80px,1fr) 90px auto}
   .calc .mseg{margin-bottom:14px}
+  .calc .xr{display:grid;grid-template-columns:minmax(160px,2fr) minmax(120px,1fr) auto;gap:8px;align-items:center;margin-bottom:8px}
+  .calc .xadd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+  .calc .xadd span{font-size:15px;color:var(--label);margin-right:2px}
+  .calc .chipb{border:1.5px solid var(--field);background:#fff;border-radius:999px;padding:8px 14px;font:500 15px var(--sans)}
+  .calc .chipb:hover{border-color:var(--ink)}
+  .calc .chipb.other{border-style:dashed}
+  .calc .cnotes-in{width:100%;min-height:90px;resize:vertical;line-height:1.45}
+  .calc .passall{width:100%;margin-top:14px;font-size:17px;min-height:54px}
+  .calc .cc-notes{font-size:15px;white-space:pre-wrap;line-height:1.5}
   .calc .mseg button{font-size:16px;padding:11px 14px}
   @media (max-width:900px){ .calc .cc-info{grid-template-columns:1fr 1fr} }
   .calc .csearch{margin-bottom:12px;max-width:460px}
@@ -1429,20 +1438,11 @@ async function loadStats(auth){
   statsBusy = false; renderCrm();
 }
 function summaryHTML(){
-  if (!statsAuth) {
-    return `<div class="sum-box" style="max-width:460px;margin:24px auto;text-align:center;padding:28px">
-      <h3 style="font-size:20px">🔒 El resumen es privado</h3>
-      <p class="hint" style="margin:0 0 16px">Ingresá usuario y contraseña para verlo.</p>
-      <input class="crm-search" id="stU" placeholder="Usuario" autocomplete="username" style="width:100%;margin-bottom:10px">
-      <input class="crm-search" id="stP" type="password" placeholder="Contraseña" autocomplete="current-password" style="width:100%;margin-bottom:14px">
-      <button class="btn dark" data-act="st-login" style="width:100%;font-size:17px;min-height:50px;border-radius:9px" ${statsBusy ? 'disabled' : ''}>${statsBusy ? 'Verificando…' : 'Ver resumen'}</button>
-      ${statsErr ? `<p class="msg err" style="margin-top:12px">${esc(statsErr)}</p>` : ''}</div>`;
-  }
   const key = sumKey(), [y, mm] = key.split('-').map(Number), m = mm - 1, D = statsData[key];
   const nav = `<div class="sum-nav"><button class="btn ghost" data-act="sum-prev">‹ Mes anterior</button><h2>${MESES[m][0].toUpperCase() + MESES[m].slice(1)} ${y}</h2>
-      <div class="inline"><button class="btn ghost" data-act="sum-next" ${sumMonth >= 0 ? 'disabled' : ''}>Mes siguiente ›</button><button class="btn ghost" data-act="st-logout" title="Cerrar el resumen">🔒 Cerrar</button></div></div>`;
+      <div class="inline"><button class="btn ghost" data-act="sum-next" ${sumMonth >= 0 ? 'disabled' : ''}>Mes siguiente ›</button></div></div>`;
   if (!D) {
-    if (!statsBusy && !statsErr) setTimeout(() => loadStats(statsAuth), 0);
+    if (!statsBusy && !statsErr) setTimeout(() => loadStats(statsAuth || {}), 0);
     return `<div class="sum">${nav}<div class="crm-empty">${statsErr ? esc(statsErr) : 'Cargando…'}</div></div>`;
   }
   const pct = D.sent ? Math.round(D.cohortSold * 100 / D.sent) : 0, w = n => D.sent ? n * 100 / D.sent : 0;
@@ -1558,7 +1558,7 @@ function calcRowsAll(){
   const q = norm(calcQ), list = calcList || [];
   let rows = list.filter(c => (!CF.seller || (CF.seller === '-' ? !c.by : c.by === CF.seller))
     && (!CF.month || ymOf(c.savedAt) === CF.month) && (!CF.metodo || (c.metodo || 'pie') === CF.metodo)
-    && (!q || norm(`${c.desc} ${c.client} ${c.by} ${c.budgetNum}`).includes(q)));
+    && (!q || norm(`${c.desc} ${c.client} ${c.by} ${c.budgetNum} ${c.notes || ''}`).includes(q)));
   const best = c => ((c.sum || [])[0] || {});
   const key = { date:c => c.savedAt || 0, num:c => +c.budgetNum || 0, client:c => c.client, desc:c => c.desc, by:c => c.by, wood:c => best(c).wood, base:c => +best(c).base || 0, sug:c => +best(c).sug || 0 }[CF.sort] || (c => 0);
   rows.sort((a, b) => cmp(key(a), key(b)) * CF.dir);
@@ -1736,8 +1736,26 @@ const fmtIso = s => { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})$
 const newPiece = () => ({ id:'p' + Math.random().toString(36).slice(2, 8), name:'', l:'', a:'', e:'', lc:'', n:'1' });
 const newCloth = () => ({ id:'t' + Math.random().toString(36).slice(2, 8), name:'', m:'', p:'' });
 const newCalc = () => ({ desc:'', tipo:'Mueble', metodo:'pie', pieces:[newPiece()], cloths:[], options:[{ wood:'', carp:'' }],
-  costs:{ lustre:'', vidrieria:'', herreria:'', tapizado:'', tapiceria:'', otros:'' }, markup:'3' });
+  extras:[{ name:'Lustre', amount:'' }], notes:'', itemIds:{}, markup:'3' });
+// Otros costos: lista libre {name, amount}. Los cálculos viejos traen "costs" con campos fijos y se convierten.
+const EXTRA_SUGGEST = ['Vidriería', 'Herrería', 'Tapizado', 'Tapicería', 'Flete', 'Colocación', 'Embalaje'];
+const LEGACY_COSTS = { Mueble:[['lustre', 'Lustre'], ['vidrieria', 'Vidriería'], ['herreria', 'Herrería'], ['tapizado', 'Tapizado'], ['otros', 'Otros']], Tapizado:[['tapiceria', 'Tapicería'], ['otros', 'Otros']] };
+function extrasOf(c){
+  if (Array.isArray(c.extras)) return c.extras;
+  const k = c.costs || {};
+  const list = (LEGACY_COSTS[c.tipo] || LEGACY_COSTS.Mueble).filter(([key]) => parseNum(k[key])).map(([key, name]) => ({ name, amount:String(k[key]) }));
+  return list.length ? list : [{ name:'Lustre', amount:'' }];
+}
+function migrateCalc(c){
+  if (!Array.isArray(c.extras)) c.extras = extrasOf(c);
+  delete c.costs;
+  if (!c.itemIds || typeof c.itemIds !== 'object') c.itemIds = {};
+  if (c.itemId) { if (!Object.keys(c.itemIds).length) c.itemIds[c.chosen != null ? c.chosen : 0] = c.itemId; delete c.itemId; }
+  if (c.notes == null) c.notes = '';
+  return c;
+}
 if (!APP.calc) APP.calc = newCalc();
+migrateCalc(APP.calc);
 let CK = APP.calc;
 
 const piecePies = p => dec(p.l) * dec(p.a) * dec(p.e) * 10.764 * dec(p.n) * 1.1;
@@ -1749,10 +1767,8 @@ const qtyUnit = c => isMetro(c) ? 'metros' : 'pies';
 function calcAll(c = CK){
   const pies = c.pieces.reduce((s, p) => s + r2(pieceQty(p, c)), 0);   // pies o metros lineales, según el método
   const tela = c.tipo === 'Tapizado' ? c.cloths.reduce((s, t) => s + dec(t.m) * parseNum(t.p), 0) : 0;
-  const k = c.costs, mk = dec(c.markup);
-  const extra = c.tipo === 'Mueble'
-    ? parseNum(k.lustre) + parseNum(k.vidrieria) + parseNum(k.herreria) + parseNum(k.tapizado) + parseNum(k.otros)
-    : parseNum(k.tapiceria) + tela + parseNum(k.otros);
+  const mk = dec(c.markup);
+  const extra = extrasOf(c).reduce((s, e) => s + parseNum(e.amount), 0) + tela;
   const opts = c.options.map(o => {
     const w = woodByName(o.wood), pp = isMetro(c) ? woodPriceM(w) : woodPrice(w), madera = pies * pp, carp = parseNum(o.carp);
     const base = carp + madera + extra;
@@ -1779,7 +1795,6 @@ function renderCalcEditor(){
   const woodOpts = sel => `<option value="">Elegir madera…</option>` + (WOODS.woods || []).map(w => isMetro()
     ? `<option ${w.name === sel ? 'selected' : ''} ${woodPriceM(w) ? '' : 'disabled'} value="${esc(w.name)}">${esc(w.name)} · ${woodPriceM(w) ? pesos(woodPriceM(w)) + ' el metro' : 'sin precio por metro'}</option>`
     : `<option ${w.name === sel ? 'selected' : ''} value="${esc(w.name)}">${esc(w.name)} · ${pesos(woodPrice(w))} el pie</option>`).join('');
-  const costRow = (key, label) => `<label class="cf"><span>${label}</span>${cin('costs.' + key, CK.costs[key], '$ 0', 'money')}</label>`;
   el.innerHTML = `<div class="crm-wrap calc">
     <div class="crm-head"><h1>${CK.id ? 'Editando cálculo' : 'Cálculo nuevo'}</h1>
       ${CK.id ? `<p>Guardado${CK.savedAt ? ' el ' + fmtTs(CK.savedAt) : ''}${CK.by ? ' por ' + esc(CK.by) : ''}.</p>` : ''}</div>
@@ -1820,11 +1835,16 @@ function renderCalcEditor(){
     </div>`}
 
     <div class="csec"><h2><span class="step">3</span>Otros costos</h2>
-      <div class="cgrid">
-        ${mueble ? costRow('lustre', 'Lustre') + costRow('vidrieria', 'Vidriería') + costRow('herreria', 'Herrería') + costRow('tapizado', 'Tapizado') + costRow('otros', 'Otros')
-                 : costRow('tapiceria', 'Tapicería') + costRow('otros', 'Otros')}
-        <label class="cf"><span>Mark-up</span>${cin('markup', CK.markup, '3')}</label>
+      <div class="xlist">
+        ${CK.extras.map((e, i) => `<div class="xr">
+          <input class="cin" type="text" data-c="extras.${i}.name" value="${esc(e.name)}" placeholder="Nombre del costo">
+          ${cin(`extras.${i}.amount`, e.amount, '$ 0', 'money')}
+          <button class="tbtn danger" data-act="c-del-extra" data-i="${i}">Quitar</button></div>`).join('')}
       </div>
+      <div class="xadd"><span>Agregar:</span>
+        ${EXTRA_SUGGEST.filter(n => !CK.extras.some(e => norm(e.name) === norm(n))).map(n => `<button class="chipb" data-act="c-add-extra" data-n="${esc(n)}">+ ${esc(n)}</button>`).join('')}
+        <button class="chipb other" data-act="c-add-extra" data-n="">+ Otro costo (escribir nombre)</button></div>
+      <div class="cgrid" style="margin-top:16px"><label class="cf"><span>Mark-up</span>${cin('markup', CK.markup, '3')}</label></div>
     </div>
 
     <div class="csec"><h2><span class="step">4</span>Madera y precio</h2>
@@ -1835,10 +1855,15 @@ function renderCalcEditor(){
           <label class="cf wide"><span>Carpintería</span>${cin(`options.${i}.carp`, o.carp, '$ 0', 'money')}</label>
           <div class="obrk" id="ob-${i}">${optBreak(r, R)}</div>
           <div class="osug"><span>Precio sugerido (con IVA)</span><b id="os-${i}">${o.wood ? pesos(r.sug) : '—'}</b></div>
-          <button class="btn dark obtn" data-act="c-pass" data-i="${i}" ${o.wood ? '' : 'disabled'}>${linkedItem() ? 'Actualizar en el presupuesto' : 'Pasar al presupuesto'}</button>
+          <button class="btn dark obtn" data-act="c-pass" data-i="${i}" ${o.wood ? '' : 'disabled'}>${linkedFor(i) ? 'Actualizar en el presupuesto' : 'Agregar al presupuesto'}</button>
         </div>`; }).join('')}
         ${CK.options.length < 4 ? `<button class="opt add" data-act="c-add-opt">+ Comparar con otra madera</button>` : ''}
       </div>
+      ${CK.options.filter(o => o.wood).length > 1 ? `<button class="btn dark passall" data-act="c-pass-all">${CK.options.some((_, k) => linkedFor(k)) ? 'Agregar o actualizar todas las opciones en el presupuesto' : `Agregar las ${CK.options.filter(o => o.wood).length} opciones al presupuesto`}</button>` : ''}
+    </div>
+
+    <div class="csec"><h2><span class="step">5</span>Comentarios del cálculo</h2>
+      <textarea class="cin cnotes-in" data-c="notes" rows="3" placeholder="Aclaraciones para quien lea el cálculo">${esc(CK.notes || '')}</textarea>
     </div>
 
     <div class="crow2 end">${calcMsg ? `<span class="${calcMsgErr ? 'err' : 'okm'}">${esc(calcMsg)}</span>` : ''}
@@ -1954,7 +1979,8 @@ async function saveWoods(){
 /* ----- Cálculos guardados ----- */
 const fmtTs = ms => { const d = new Date(ms); return `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`; };
 let calcList = null, calcQ = '', calcMsg = '', calcMsgErr = false, calcShowAll = false;
-const linkedItem = () => CK.itemId ? B.items.find(it => it.id === CK.itemId) : null;
+const linkedFor = i => { const id = (CK.itemIds || {})[i]; return id ? B.items.find(it => it.id === id) : null; };
+const linkedItem = () => CK.options.map((_, i) => linkedFor(i)).find(Boolean) || null;
 const calcSummary = () => { const R = calcAll(); return R.opts.filter(r => r.wood).map(r => ({ wood:r.wood, pp:r.pp, unit:isMetro() ? 'metro' : 'pie', madera:Math.round(r.madera), carp:Math.round(r.carp), base:Math.round(r.base), sug:Math.round(r.sug) })); };
 const cleanCalc = c => { const o = JSON.parse(JSON.stringify(c)); delete o._dirty; delete o._lbl; delete o.sum; return o; };
 async function loadCalcs(){
@@ -1966,22 +1992,20 @@ function calcRowsHTML(){
   if (calcView === 'table') return calcTableHTML();
   if (!calcList) return '<p class="muted">Cargando…</p>';
   const q = norm(calcQ);
-  const all = calcList.filter(c => !q || norm(`${c.desc} ${c.client} ${c.by} ${c.budgetNum}`).includes(q));
+  const all = calcList.filter(c => !q || norm(`${c.desc} ${c.client} ${c.by} ${c.budgetNum} ${c.notes || ''}`).includes(q));
   if (!all.length) return `<div class="crm-empty">${q ? 'No hay cálculos con esa búsqueda.' : 'Todavía no hay cálculos guardados.'}</div>`;
   const list = calcShowAll || q ? all : all.slice(0, 15);
   return list.map(calcCardHTML).join('')
     + (all.length > list.length ? `<div class="crow2"><button class="btn ghost" data-act="c-all">Ver todos (${all.length})</button></div>` : '');
 }
 function calcCardHTML(c){
-  const full = { ...newCalc(), metodo:'pie', ...c, costs:{ ...newCalc().costs, ...(c.costs || {}) } };
+  const full = { ...newCalc(), metodo:'pie', ...c, extras:extrasOf(c) };
   const R = calcAll(full), metro = isMetro(full);
   const opts = (c.sum && c.sum.length && c.sum[0].base != null) ? c.sum
     : R.opts.filter(r => r.wood).map(r => ({ wood:r.wood, pp:r.pp, madera:Math.round(r.madera), carp:Math.round(r.carp), base:Math.round(r.base), sug:Math.round(r.sug) }));
   const pies = c.pies != null ? c.pies : r2(R.pies), mk = dec(full.markup);
-  const k = full.costs, mueble = full.tipo !== 'Tapizado';
-  const fixed = (mueble ? [['Lustre', k.lustre], ['Vidriería', k.vidrieria], ['Herrería', k.herreria], ['Tapizado', k.tapizado], ['Otros', k.otros]]
-                        : [['Tapicería', k.tapiceria], ['Tela', c.tela != null ? c.tela : R.tela], ['Otros', k.otros]])
-    .map(([l, v]) => [l, typeof v === 'number' ? v : parseNum(v)]).filter(x => x[1]);
+  const mueble = full.tipo !== 'Tapizado';
+  const fixed = [...full.extras.map(e => [e.name || 'Otro costo', parseNum(e.amount)]), ...(mueble ? [] : [['Tela', c.tela != null ? c.tela : R.tela]])].filter(x => x[1]);
   const field = (l, v) => `<div class="kv"><span>${l}</span><b>${v}</b></div>`;
   const pieces = (full.pieces || []).filter(p => p.name || dec(p.l) || dec(p.a) || dec(p.lc));
   const mkTxt = mk.toLocaleString('es-AR', { minimumFractionDigits:2, maximumFractionDigits:2 });
@@ -2014,6 +2038,7 @@ function calcCardHTML(c){
       ${!mueble && (full.cloths || []).length ? `<h4 class="sub">Telas</h4><table class="wt"><tr><th>Tela</th><th>Metros</th><th>Precio x m</th><th>Subtotal</th></tr>
         ${full.cloths.map(x => `<tr><td>${esc(x.name || '—')}</td><td>${fmt2(dec(x.m))}</td><td>${pesos(parseNum(x.p))}</td><td>${pesos(dec(x.m) * parseNum(x.p))}</td></tr>`).join('')}</table>` : ''}
     </div>
+    ${String(full.notes || '').trim() ? `<div class="cc-band"><h4>Comentarios</h4><p class="cc-notes">${esc(full.notes)}</p></div>` : ''}
     <div class="cc-band">
       <h4>Resumen de cálculos <span class="muted">· Mark-up ${mkTxt}</span></h4>
       ${opts.length ? `<div class="cc-opts">${opts.map(o => `<div class="cc-opt">
@@ -2047,42 +2072,53 @@ async function saveCalc(quiet){
 }
 function openCalc(rec, copy){
   if (CK._dirty && !confirm('El cálculo que tenés abierto tiene cambios sin guardar. ¿Abrir este igual? Esos cambios se pierden.')) return false;
-  const c = { ...newCalc(), ...cleanCalc(rec) };
+  const c = migrateCalc({ ...newCalc(), ...cleanCalc(rec), extras:extrasOf(rec), itemIds:{ ...(rec.itemIds || {}) } });
+  if (rec.itemId && !Object.keys(c.itemIds).length) c.itemIds[rec.chosen != null ? rec.chosen : 0] = rec.itemId;
   delete c.savedAt;
-  if (copy) { c.id = null; c.itemId = null; c.budgetNum = ''; c.by = ''; c.desc = (c.desc || '') + ' (copia)'; c._dirty = true; }
+  if (copy) { c.id = null; c.itemIds = {}; c.budgetNum = ''; c.by = ''; c.desc = (c.desc || '') + ' (copia)'; c._dirty = true; }
   else c.savedAt = rec.savedAt;
   APP.calc = CK = c; calcMsg = copy ? 'Copia lista. Cambiá lo que necesites y guardala.' : ''; calcMsgErr = false; save();
   return true;
 }
 
-function passToBudget(i, where){
-  const R = calcAll(), r = R.opts[i]; if (!r || !r.wood) return;
-  if (where === 'new') { APP.budget = B = newBudget(); for (const k in openSearch) delete openSearch[k]; suggestNext(); }
-  const desc = [CK.desc.trim() || 'Mueble a medida', 'en ' + r.wood].join(' ');
-  const upd = where === 'update' ? linkedItem() : null;
-  if (!upd) CK.itemId = 'i' + Math.random().toString(36).slice(2, 9);
+function passToBudget(list, where){
+  const R = calcAll();
+  list = list.filter(i => R.opts[i] && R.opts[i].wood);
+  if (!list.length) return;
+  if (where === 'new') { APP.budget = B = newBudget(); for (const k in openSearch) delete openSearch[k]; suggestNext(); CK.itemIds = {}; }
+  CK.itemIds = CK.itemIds || {};
   CK.budgetNum = B.num || ''; if (!CK.client && B.client) CK.client = B.client;
-  const snap = () => JSON.parse(JSON.stringify({ ...cleanCalc(CK), chosen:i, pies:r2(R.pies), madera:Math.round(r.madera), costo:Math.round(r.base), sugerido:Math.round(r.sug), precioPie:r.pp, at:isoNow() }));
-  let it;
-  if (upd) {
-    if (!upd.calc || upd.desc === upd.calc.autoDesc) upd.desc = desc;
-    upd.unit = Math.round(r.sug); it = upd;
-  } else { it = newItem({ id:CK.itemId, desc, unit:Math.round(r.sug), status:'A fabricar' }); B.items.push(it); }
-  it.calc = { ...snap(), autoDesc:desc };
+  const done = [];
+  let added = 0;
+  for (const i of list) {
+    const r = R.opts[i], desc = [CK.desc.trim() || 'Mueble a medida', 'en ' + r.wood].join(' ');
+    let it = linkedFor(i);
+    if (it) { if (!it.calc || it.desc === it.calc.autoDesc) it.desc = desc; it.unit = Math.round(r.sug); }
+    else { it = newItem({ desc, unit:Math.round(r.sug), status:'A fabricar' }); B.items.push(it); CK.itemIds[i] = it.id; added++; }
+    it.calc = { ...JSON.parse(JSON.stringify({ ...cleanCalc(CK), chosen:i, pies:r2(R.pies), madera:Math.round(r.madera), costo:Math.round(r.base), sugerido:Math.round(r.sug), precioPie:r.pp, at:isoNow() })), autoDesc:desc };
+    done.push(it);
+  }
+  const opciones = list.length > 1 || B.items.filter(x => x.calc && done.some(d => d.calc.id && d.calc.id === x.calc.id)).length > 1;
+  if (list.length > 1 && !B.noTotals) B.noTotals = true;
   B._dirty = true; saveNow(); renderForm(); refresh(); go('editor');
-  status(`${upd ? 'Actualizado' : 'Agregado'}: ${desc} · ${pesos(r.sug)}. Podés cambiar el precio en el presupuesto.`, 'ok');
-  saveCalc(true).then(ok => { if (ok && it.calc) { it.calc.id = CK.id; saveNow(); } });
+  status(list.length > 1
+    ? `${list.length} opciones en el presupuesto (${list.map(i => R.opts[i].wood).join(', ')}). Quedó marcado "Son opciones: no sumar".`
+    : `${added ? 'Agregado' : 'Actualizado'}: ${done[0].desc} · ${pesos(done[0].unit)}. Podés cambiar el precio en el presupuesto.`, 'ok');
+  saveCalc(true).then(ok => { if (ok) { done.forEach(it => { it.calc.id = CK.id; }); saveNow(); } });
 }
-function askPass(i){
-  if (linkedItem()) return passToBudget(i, 'update');
-  if (!B.items.length) return passToBudget(i, 'cur');
+function askPass(list){
+  const R = calcAll(); list = list.filter(i => R.opts[i] && R.opts[i].wood);
+  if (!list.length) return;
+  // si alguna opción ya está en el presupuesto abierto, se trabaja sobre ese mismo presupuesto
+  if (list.some(i => linkedFor(i)) || linkedItem() || !B.items.length) return passToBudget(list, 'cur');
   const who = B.client ? ` de <b>${esc(B.client)}</b>` : '';
+  const n = list.length, L = list.join(',');
   const m = $('#newModal');
-  m.innerHTML = `<div class="box"><h2>¿A qué presupuesto lo agregás?</h2>
+  m.innerHTML = `<div class="box"><h2>¿A qué presupuesto ${n > 1 ? 'las agregás' : 'lo agregás'}?</h2>
     <p>Ya hay un presupuesto abierto${who}${B.serverId ? ` (N° ${esc(B.num)})` : ''} con ${B.items.length} producto${B.items.length > 1 ? 's' : ''}.</p>
     <div class="rowx" style="justify-content:center;flex-direction:column;align-items:stretch">
-      <button class="btn dark" data-act="c-pass-to" data-w="cur" data-i="${i}" style="font-size:17px;min-height:52px">Agregarlo a ese presupuesto</button>
-      <button class="btn ghost" data-act="c-pass-to" data-w="new" data-i="${i}" style="font-size:17px;min-height:52px">Empezar un presupuesto nuevo${B._dirty && !B.serverId ? ' (se borra el anterior)' : ''}</button></div>
+      <button class="btn dark" data-act="c-pass-to" data-w="cur" data-l="${L}" style="font-size:17px;min-height:52px">${n > 1 ? 'Agregarlas' : 'Agregarlo'} a ese presupuesto</button>
+      <button class="btn ghost" data-act="c-pass-to" data-w="new" data-l="${L}" style="font-size:17px;min-height:52px">Empezar un presupuesto nuevo${B._dirty && !B.serverId ? ' (se borra el anterior)' : ''}</button></div>
     <button class="skip" data-act="c-pass-cancel">Cancelar</button></div>`;
   m.hidden = false;
 }
@@ -2109,7 +2145,10 @@ document.addEventListener('click', e => {
   const b = e.target.closest('[data-act="item-calc"]'); if (!b) return;
   const it = B.items[+b.dataset.i]; if (!it || !it.calc) return;
   const fresh = it.calc.id && (calcList || []).find(c => c.id === it.calc.id);
-  const rec = { ...(fresh || it.calc), itemId:it.id };
+  const itemIds = {};
+  B.items.forEach(x => { if (x.calc && (x === it || (it.calc.id && x.calc.id === it.calc.id))) itemIds[x.calc.chosen || 0] = x.id; });
+  const rec = { ...(fresh || it.calc), itemIds };
+  delete rec.itemId;
   delete rec.chosen; delete rec.pies; delete rec.madera; delete rec.costo; delete rec.sugerido; delete rec.precioPie; delete rec.at; delete rec.autoDesc;
   if (!openCalc(rec, false)) return;
   go('calc'); $('#pageCalc').scrollTop = 0;
@@ -2126,10 +2165,13 @@ document.addEventListener('click', e => {
     case 'c-del-piece': CK.pieces.splice(i, 1); if (!CK.pieces.length) CK.pieces.push(newPiece()); break;
     case 'c-add-cloth': CK.cloths.push(newCloth()); break;
     case 'c-del-cloth': CK.cloths.splice(i, 1); break;
+    case 'c-add-extra': CK.extras.push({ name:b.dataset.n, amount:'' }); setTimeout(() => { const el = $(`[data-c="extras.${CK.extras.length - 1}.${b.dataset.n ? 'amount' : 'name'}"]`); if (el) el.focus(); }, 0); break;
+    case 'c-del-extra': CK.extras.splice(i, 1); break;
     case 'c-add-opt': CK.options.push({ wood:'', carp:(CK.options[0] || {}).carp || '' }); break;
-    case 'c-del-opt': CK.options.splice(i, 1); break;
-    case 'c-pass': askPass(i); return;
-    case 'c-pass-to': $('#newModal').hidden = true; passToBudget(i, b.dataset.w); return;
+    case 'c-del-opt': { CK.options.splice(i, 1); const m = {}; Object.entries(CK.itemIds || {}).forEach(([k, v]) => { k = +k; if (k < i) m[k] = v; else if (k > i) m[k - 1] = v; }); CK.itemIds = m; break; }
+    case 'c-pass': askPass([i]); return;
+    case 'c-pass-all': askPass(CK.options.map((_, k) => k)); return;
+    case 'c-pass-to': $('#newModal').hidden = true; passToBudget(String(b.dataset.l).split(',').map(Number), b.dataset.w); return;
     case 'c-pass-cancel': $('#newModal').hidden = true; return;
     case 'c-new': if (CK._dirty && !confirm('El cálculo tiene cambios sin guardar. ¿Empezar uno nuevo igual?')) return; APP.calc = CK = newCalc(); calcMsg = ''; $('#pageCalc').scrollTop = 0; break;
     case 'c-save': saveCalc(); return;
