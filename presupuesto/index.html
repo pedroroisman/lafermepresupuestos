@@ -240,6 +240,7 @@
   .modal .ok{font:600 17px var(--sans);color:var(--ok);margin-bottom:6px}
   .modal .big{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
   .modal .big button{font:600 18px var(--sans);padding:16px;border-radius:10px;border:1.5px solid var(--field);background:#fff}
+  .modal .big button.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
   .modal .big button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
   .modal .rowx{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:6px}
   .modal .rowx input{font-size:17px;padding:12px;border:1.5px solid var(--field);border-radius:8px;flex:1;min-width:180px;font-family:var(--sans)}
@@ -445,7 +446,7 @@ const DEFAULT_SETTINGS = () => ({
   tagline:'Muebles, diseño y decoración',
   nextNum:1700,
   sellers:['Vanesa', 'Cecilia', 'Nora', 'Milagros', 'Rosario'],
-  followDays:2,
+  followDays:7,
   sendTemplate:'Hola {nombre}, ¿cómo estás? Soy {vendedora}, de La Ferme. Te paso el presupuesto N° {numero}. Cualquier duda, escribime.',
   postTemplates:[
     { name:'¿Llegó todo bien?', text:'Hola {nombre}, ¿cómo estás? Soy {vendedora}, de La Ferme. Queríamos saber si llegó todo bien con {producto}. Cualquier cosa que necesites, acá estamos.' },
@@ -484,6 +485,7 @@ const lineNet = it => lineGross(it) * (1 - Math.min(100, Math.max(0, +it.disc ||
 let APP = { settings:null, budget:null, history:[] };
 try { const j = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); if (j) APP = { ...APP, ...j }; } catch(_) {}
 APP.settings = { ...DEFAULT_SETTINGS(), ...(APP.settings || {}) };
+if (!APP.settings.followV2) { if (+APP.settings.followDays === 2) APP.settings.followDays = 7; APP.settings.followV2 = true; }
 if (!APP.budget) APP.budget = newBudget();
 // Nombres de vendedoras: pasa los apodos anteriores a los nombres completos
 const RENAME = { Mili:'Milagros', Vane:'Vanesa', Nori:'Nora', Ceci:'Cecilia', Rochi:'Rosario' };
@@ -903,7 +905,7 @@ async function download(){
     // 1) Guarda los datos en el archivo central (asigna el número definitivo si es nuevo)
     if (SERVER === 'ok') {
       try {
-        if (!B.crm) B.crm = { status:'enviado', owner:APP.me || '', sentAt:isoToday(), nextContact:isoAdd(+APP.settings.followDays || 2), contacts:[], updatedAt:Date.now() };
+        if (!B.crm) B.crm = { status:'enviado', owner:APP.me || '', sentAt:isoToday(), nextContact:isoAdd(followDays()), contacts:[], updatedAt:Date.now() };
         const r = await srv('save', { id:B.serverId, autoNum:!B.serverId && B.autoNum !== false, total:(B.noTotals ? (calc().lines.some(l => l.total > 0) ? Math.min(...calc().lines.map(l => l.total).filter(n => n > 0)) : 0) : calc().subtotal), budget:JSON.parse(JSON.stringify(B)) });
         B.serverId = r.id; B.num = String(r.num); B.autoNum = false; B.items = r.budget.items; if (r.budget.crm) B.crm = r.budget.crm; saveNow(); renderForm();
       } catch(e) { warn = e.message; }
@@ -1064,7 +1066,7 @@ function secSettings(){
     <div style="margin-top:12px"><div class="f"><label>Próximo número de presupuesto</label><input type="number" step="1" min="1" id="nextNumIn" data-path="S:nextNum" data-num value="${esc(st.nextNum || 1700)}"></div>
     <h3 style="font:600 16px var(--sans);margin:16px 0 10px">Seguimiento</h3>
     <div class="f"><label>Vendedoras (separadas por coma)</label><input type="text" id="sellersIn" value="${esc((st.sellers || []).join(', '))}"></div>
-    <div class="f"><label>Días hasta el primer recordatorio</label><input type="number" step="1" min="0" data-path="S:followDays" data-num value="${esc(st.followDays ?? 2)}"></div>
+    <div class="f"><label>Días hasta cada recordatorio</label><input type="number" step="1" min="0" data-path="S:followDays" data-num value="${esc(st.followDays ?? 7)}"></div>
     <p class="help" style="margin-bottom:8px">Mensajes de WhatsApp. Podés usar {nombre}, {numero}, {producto} y {vendedora}.</p>
     ${(st.postTemplates || []).map((t, k) => `<div class="f"><label>Postventa: ${esc(t.name)}</label><textarea rows="3" data-path="S:postTemplates.${k}.text">${esc(t.text)}</textarea></div>`).join('')}
     <div class="f"><label>Mensaje para mandar el presupuesto</label><textarea rows="3" data-path="S:sendTemplate">${esc(st.sendTemplate || '')}</textarea></div>
@@ -1201,10 +1203,10 @@ function showAfter(resend){
     <h2 style="text-align:left;margin-top:18px">¿Cuándo le volvemos a escribir${afterFor.name ? ' a ' + esc(afterFor.name) : ''}?</h2>
     <div class="big">
       <button data-act="after" data-d="1">Mañana</button><button data-act="after" data-d="2">En 2 días</button>
-      <button data-act="after" data-d="7">En 1 semana</button><button data-act="after" data-d="15">En 15 días</button>
+      <button data-act="after" data-d="7" class="on">En 1 semana</button><button data-act="after" data-d="15">En 15 días</button>
     </div>
     <div class="rowx"><input type="date" id="afDate" min="${isoToday()}"><button class="btn ghost" data-act="after-date">Elegir esta fecha</button></div>
-    <button class="skip" data-act="after-skip">${resend ? 'No cambiar el recordatorio' : 'No hace falta volver a escribirle'}</button>
+    <button class="skip" data-act="after-skip">${resend ? 'No cambiar el recordatorio' : `Listo, recordármelo en ${followDays()} días`}</button>
   </div>`;
   m.hidden = false;
 }
@@ -1219,7 +1221,7 @@ async function afterSave(iso){
   if (phone && !(f.sent && phone === B.phone)) { payload.phone = phone; B.phone = phone; save(); }
   if (!Object.keys(payload.patch).length && !phone) return;
   const r = await crmUpdate(f.id, payload);
-  if (r) status(iso ? `Listo: te lo vamos a recordar el ${fmtDay(iso)}.` : iso === '' ? 'Listo: no vamos a recordarlo.' : 'Listo.', 'ok');
+  if (r) status(iso ? `Listo: te lo vamos a recordar el ${fmtDay(iso)}.` : 'Listo.', 'ok');
 }
 function afterWhatsApp(){
   const f = afterFor; if (!f) return;
@@ -1240,7 +1242,10 @@ document.addEventListener('click', e => {
   if (a === 'after-wa') afterWhatsApp();
   if (a === 'after') afterSave(isoAdd(+b.dataset.d));
   if (a === 'after-date') { const v = ($('#afDate') || {}).value; if (!v) { alert('Elegí una fecha en el calendario.'); return; } afterSave(v); }
-  if (a === 'after-skip') { if (afterFor && afterFor.resend && !($('#afPhone') || {}).value) { $('#afterModal').hidden = true; return; } afterSave(afterFor && afterFor.resend ? undefined : ''); }
+  if (a === 'after-skip') {
+    const x = afterFor && sumById(afterFor.id), keep = afterFor && afterFor.resend && x && x.nextContact && x.status !== 'perdido' && x.status !== 'vendido';
+    afterSave(keep ? undefined : isoAdd(followDays()));
+  }
 });
 
 /* =========================================================
@@ -1278,7 +1283,8 @@ function fillTpl(t, x){
 const normSum = x => { const y = { status:'enviado', nextContact:'', owner:'', contacts:0, phone:'', notes:'', firstItem:'', ...x }; y.owner = fullName(y.owner); return y; };
 const isOpen = x => x.status === 'enviado' || x.status === 'seguimiento';
 const isPost = x => x.status === 'vendido' && (x.stage === 'post1' || x.stage === 'post2');
-const isDue = x => (isOpen(x) || isPost(x)) && x.nextContact && daysFrom(x.nextContact) <= 0;
+const followDays = () => Math.max(1, +APP.settings.followDays || 7);
+const isDue = x => (isOpen(x) && (!x.nextContact || daysFrom(x.nextContact) <= 0)) || (isPost(x) && x.nextContact && daysFrom(x.nextContact) <= 0);
 const isoFrom = (iso, n) => { const [y, m, d] = iso.split('-').map(Number); const t = new Date(y, m - 1, d); t.setDate(t.getDate() + n); return isoOf(t); };
 const laterOf = (a, b) => (a > b ? a : b);
 
@@ -1338,7 +1344,7 @@ function dueHTML(x){
     return `<div class="due">Vendido 🎉 · falta anotar la fecha de entrega</div>`;
   }
   if (x.status === 'perdido') return `<div class="due">Perdido${x.lostReason ? ': ' + esc(x.lostReason) : ''}</div>`;
-  if (!x.nextContact) return `<div class="due">Sin fecha para volver a escribirle.</div>`;
+  if (!x.nextContact) return `<div class="due late"><b>Sin fecha de seguimiento</b> · elegí cuándo volver a escribirle, o marcalo como vendido o perdido</div>`;
   const d = daysFrom(x.nextContact);
   if (d < 0) return `<div class="due late"><b>Atrasado ${-d} día${d === -1 ? '' : 's'}</b> · había que escribirle el ${fmtDay(x.nextContact)}</div>`;
   if (d === 0) return `<div class="due today"><b>Escribirle hoy</b></div>`;
@@ -1365,11 +1371,11 @@ function panelHTML(x){
       <div class="row"><button class="btn wa" data-act="wa-send" data-id="${x.id}">Abrir WhatsApp</button><button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cancelar</button></div></div>`;
   }
   if (u.mode === 'next') {
-    return `<div class="crm-panel"><h3>${u.sent ? '¡Listo! ¿Cuándo le volvemos a escribir?' : '¿Cuándo le volvemos a escribir?'}</h3>
+    return `<div class="crm-panel"><h3>${u.auto ? `¡Listo! Te lo recordamos el ${fmtDay(u.auto)}. ¿Preferís otra fecha?` : '¿Cuándo le volvemos a escribir?'}</h3>
       <div class="row"><button class="btn ghost" data-act="next" data-id="${x.id}" data-d="2">En 2 días</button><button class="btn ghost" data-act="next" data-id="${x.id}" data-d="7">En 1 semana</button>
         <button class="btn ghost" data-act="next" data-id="${x.id}" data-d="15">En 15 días</button>
         <input type="date" id="nd-${x.id}" min="${isoToday()}" style="width:auto"><button class="btn ghost" data-act="next-date" data-id="${x.id}">Guardar fecha</button></div>
-      <div class="row"><button class="btn ghost" data-act="next" data-id="${x.id}" data-d="none">No volver a recordar</button><button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cerrar</button></div></div>`;
+      <div class="row"><button class="btn ghost" data-act="crm-close" data-id="${x.id}">${u.auto ? `Dejar el ${fmtDay(u.auto)}` : 'Cerrar'}</button><button class="btn ghost" data-act="sold" data-id="${x.id}">Se vendió</button><button class="btn ghost" data-act="lost" data-id="${x.id}">No avanzó</button></div></div>`;
   }
   if (u.mode === 'lost') {
     return `<div class="crm-panel"><h3>¿Por qué no avanzó?</h3><div class="row">${LOST.map(l => `<button class="btn ghost" data-act="lost-set" data-id="${x.id}" data-r="${esc(l)}">${esc(l)}</button>`).join('')}
@@ -1483,7 +1489,10 @@ function renderCrm(){
   if (!serverList) { el.innerHTML = `<div class="crm-wrap"><div class="crm-empty">${serverMsg ? esc(serverMsg) : 'Cargando…'}</div></div>`; return; }
   const L = crmLists();
   const q = norm(crmQuery);
-  let list = (L[crmFilter] || L.todos).filter(x => !q || norm(`${x.num} ${x.client} ${x.firstItem} ${x.notes} ${x.phone}`).includes(q));
+  const base = L[crmFilter] || L.todos;
+  // una tarjeta con el panel abierto sigue a la vista aunque ya no corresponda a la lista (ej.: recién agendada)
+  const keep = L.todos.filter(x => crmUI[x.id] && !base.some(y => y.id === x.id));
+  let list = [...base, ...keep].filter(x => !q || norm(`${x.num} ${x.client} ${x.firstItem} ${x.notes} ${x.phone}`).includes(q));
   if (crmFilter === 'hoy' || crmFilter === 'seguimiento') list.sort((a, b) => (a.nextContact || '9999').localeCompare(b.nextContact || '9999'));
   else list.sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0));
   const n = L.hoy.length;
@@ -1673,12 +1682,12 @@ document.addEventListener('click', e => {
       if (!n) { alert('Falta el WhatsApp del cliente.'); break; }
       window.open(`https://wa.me/${n}?text=${encodeURIComponent(text)}`, '_blank');
       if (u.post) { postAdvance(x, 'WhatsApp de postventa: ' + text.slice(0, 140) + (text.length > 140 ? '…' : '')); break; }
-      crmUI[id] = { mode:'next', sent:true };
-      crmUpdate(id, { patch:{ status:'seguimiento' }, contact:{ kind:'whatsapp', by:APP.me || '', note:'WhatsApp: ' + text.slice(0, 160) + (text.length > 160 ? '…' : '') } });
+      crmUI[id] = { mode:'next', sent:true, auto:isoAdd(followDays()) };
+      crmUpdate(id, { patch:{ status:'seguimiento', nextContact:isoAdd(followDays()) }, contact:{ kind:'whatsapp', by:APP.me || '', note:'WhatsApp: ' + text.slice(0, 160) + (text.length > 160 ? '…' : '') } });
       break; }
     case 'remind': crmUI[id] = { mode:'next' }; renderCrm(); break;
     case 'next': { const d = b.dataset.d; delete crmUI[id];
-      crmUpdate(id, { patch:{ nextContact:d === 'none' ? '' : isoAdd(+d), ...(isPost(sumById(id)) ? {} : { status:'seguimiento' }) } }); break; }
+      crmUpdate(id, { patch:{ nextContact:isoAdd(+d || followDays()), ...(isPost(sumById(id)) ? {} : { status:'seguimiento' }) } }); break; }
     case 'next-date': { const v = ($('#nd-' + id) || {}).value; if (!v) { alert('Elegí una fecha.'); break; } delete crmUI[id];
       crmUpdate(id, { patch:{ nextContact:v, ...(isPost(sumById(id)) ? {} : { status:'seguimiento' }) } }); break; }
     case 'sold': crmUI[id] = { mode:'sold' }; renderCrm(); break;
@@ -1695,7 +1704,7 @@ document.addEventListener('click', e => {
     case 'post-done': postAdvance(sumById(id), 'Postventa hecha (sin WhatsApp)'); break;
     case 'lost': crmUI[id] = { mode:'lost' }; renderCrm(); break;
     case 'lost-set': delete crmUI[id]; crmUpdate(id, { patch:{ status:'perdido', lostReason:b.dataset.r, nextContact:'', lostAt:isoToday() }, contact:{ kind:'estado', by:APP.me || '', note:'Perdido: ' + b.dataset.r } }); break;
-    case 'reopen': crmUI[id] = { mode:'next' }; crmUpdate(id, { patch:{ status:'seguimiento', lostReason:'', stage:'', soldAt:'', lostAt:'' }, contact:{ kind:'estado', by:APP.me || '', note:'Volvió a seguimiento' } }); break;
+    case 'reopen': crmUI[id] = { mode:'next', sent:true, auto:isoAdd(followDays()) }; crmUpdate(id, { patch:{ status:'seguimiento', lostReason:'', stage:'', soldAt:'', lostAt:'', nextContact:isoAdd(followDays()) }, contact:{ kind:'estado', by:APP.me || '', note:'Volvió a seguimiento' } }); break;
     case 'more': crmUI[id] = { mode:'more', detail:null }; renderCrm();
       srvGet({ action:'get', id }).then(d => { if (crmUI[id] && crmUI[id].mode === 'more') { const c = (d.budget && d.budget.crm) || {}; crmUI[id].detail = { phone:d.budget.phone || '', clientNotes:d.budget.clientNotes || '', contacts:c.contacts || [] }; renderCrm(); } }).catch(() => {});
       break;
