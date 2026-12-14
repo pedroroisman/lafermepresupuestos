@@ -125,6 +125,9 @@
   .side .tbtn.danger:hover{border-color:var(--err)}
   .side .th{width:72px;height:72px}
   .side .ltotal{font-size:17px;padding:10px 0}
+  .side .segx{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+  .side .segx button{flex:1;min-width:160px;font:600 15px var(--sans);padding:12px;border-radius:9px;border:1.5px solid var(--field);background:#fff}
+  .side .segx button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
   .side .summary{font-size:16px;line-height:1.8;padding:14px 16px;background:#F4EFE7;border-radius:8px}
   .side .cond{grid-template-columns:140px 1fr auto;gap:8px;margin-bottom:10px}
   .side .totals .trow{grid-template-columns:auto 1fr 84px auto;gap:10px;margin-bottom:10px}
@@ -364,6 +367,10 @@
   .dtable .pill{margin-left:0}
   .dtable .tbtn{border:1.5px solid var(--field);background:#fff;border-radius:6px;font:500 14px var(--sans);padding:7px 14px;min-height:38px;cursor:pointer}
   .dtable .tbtn:hover{border-color:var(--ink)}
+  .dtable .tbtn.danger{color:var(--err);margin-left:6px}
+  .dtable .tbtn.danger:hover{border-color:var(--err)}
+  .dtable td.acts2{white-space:nowrap}
+  .btn.danger-btn{color:var(--err);margin-left:auto}
   @media (max-width:900px){
     .editor{grid-template-columns:1fr;height:auto}
     .resizer{display:none}
@@ -776,11 +783,11 @@ async function buildPDF(){
     },
   });
 
-  // ---------- Totales ----------
-  const trows = [[K.discounts.length ? 'Subtotal' : 'Total', money(K.subtotal)]];
-  K.discounts.forEach(d => trows.push([`${d.label} (${d.pct}%)`, money(d.total)]));
-  if (K.deposit) trows.push([B.deposit.mode === 'fixed' ? 'Seña' : `Seña ${B.deposit.pct}%`, money(K.deposit)]);
-  doc.autoTable({
+  // ---------- Totales (se omiten si los productos son opciones) ----------
+  const trows = B.noTotals ? [] : [[K.discounts.length ? 'Subtotal' : 'Total', money(K.subtotal)]];
+  if (!B.noTotals) K.discounts.forEach(d => trows.push([`${d.label} (${d.pct}%)`, money(d.total)]));
+  if (!B.noTotals && K.deposit) trows.push([B.deposit.mode === 'fixed' ? 'Seña' : `Seña ${B.deposit.pct}%`, money(K.deposit)]);
+  if (trows.length) doc.autoTable({
     startY:doc.lastAutoTable.finalY + 3, margin:{ left:W - M - 104, right:M, top:22, bottom:20 }, body:trows, theme:'plain', rowPageBreak:'avoid',
     styles:{ font:SANS, fontSize:9, textColor:C.ink, cellPadding:{ top:1.5, bottom:1.5, left:2, right:2 } },
     columnStyles:{ 0:{ cellWidth:72, textColor:C.muted }, 1:{ halign:'right', fontStyle:'bold' } },
@@ -888,7 +895,7 @@ async function download(){
     if (SERVER === 'ok') {
       try {
         if (!B.crm) B.crm = { status:'enviado', owner:APP.me || '', sentAt:isoToday(), nextContact:isoAdd(+APP.settings.followDays || 2), contacts:[], updatedAt:Date.now() };
-        const r = await srv('save', { id:B.serverId, autoNum:!B.serverId && B.autoNum !== false, total:calc().subtotal, budget:JSON.parse(JSON.stringify(B)) });
+        const r = await srv('save', { id:B.serverId, autoNum:!B.serverId && B.autoNum !== false, total:(B.noTotals ? (calc().lines.some(l => l.total > 0) ? Math.min(...calc().lines.map(l => l.total).filter(n => n > 0)) : 0) : calc().subtotal), budget:JSON.parse(JSON.stringify(B)) });
         B.serverId = r.id; B.num = String(r.num); B.autoNum = false; B.items = r.budget.items; if (r.budget.crm) B.crm = r.budget.crm; saveNow(); renderForm();
       } catch(e) { warn = e.message; }
     }
@@ -985,7 +992,10 @@ function updateLive(){
 }
 function secTotals(){
   const K = calc();
-  return `<div class="sec totals"><h3><span class="step">3</span>Totales y seña</h3>
+  const seg = `<div class="segx">${[['sum', 'Sumar los productos'], ['opt', 'Son opciones: no sumar']].map(([k, l]) => `<button data-act="totals-mode" data-m="${k}" class="${(B.noTotals ? 'opt' : 'sum') === k ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  if (B.noTotals) return `<div class="sec totals"><h3><span class="step">3</span>Totales y seña</h3>${seg}
+    <p class="help">El PDF muestra el precio de cada opción, sin subtotal, descuentos ni seña.</p></div>`;
+  return `<div class="sec totals"><h3><span class="step">3</span>Totales y seña</h3>${seg}
     <p class="help" style="margin-bottom:10px">Precios con descuento sobre el total, que se muestran debajo del subtotal:</p>
     ${B.discounts.map((d, i) => `<div class="trow">
       <input type="checkbox" data-path="discounts.${i}.on" ${d.on ? 'checked' : ''}>
@@ -1148,6 +1158,7 @@ document.addEventListener('click', e => {
     case 'pick': pickProduct(b.dataset.id, b.dataset.h); break;
     case 'upload': uploadFor = B.items[i].id; $('#file').value = ''; $('#file').click(); break;
     case 'nophoto': B.items[i].photo = null; rr(); break;
+    case 'totals-mode': B.noTotals = b.dataset.m === 'opt'; rr(); break;
     case 'disc-add': B.discounts.push({ on:true, label:'Nuevo descuento', pct:0 }); rr(); break;
     case 'disc-del': if (confirm(`¿Quitar el descuento "${B.discounts[i].label || ''}"?`)) { B.discounts.splice(i, 1); rr(); } break;
     case 'cond-add': B.conditions.push({ label:'', text:'' }); rr(); break;
@@ -1363,7 +1374,7 @@ function panelHTML(x){
         <div style="flex:1;min-width:200px"><h3>Atiende</h3><select id="ow-${x.id}" class="crm-search" style="min-width:0;width:100%">${['', ...(APP.settings.sellers || [])].map(n => `<option ${n === x.owner ? 'selected' : ''} value="${esc(n)}">${n ? esc(n) : 'Sin asignar'}</option>`).join('')}</select></div>
       </div>
       <h3 style="margin-top:12px">Notas del cliente</h3><textarea id="nt-${x.id}" style="min-height:80px">${esc(d ? d.clientNotes : x.notes)}</textarea>
-      <div class="row"><button class="btn dark" data-act="more-save" data-id="${x.id}">Guardar cambios</button><button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cerrar</button></div>
+      <div class="row"><button class="btn dark" data-act="more-save" data-id="${x.id}">Guardar cambios</button><button class="btn ghost" data-act="crm-close" data-id="${x.id}">Cerrar</button><button class="btn ghost danger-btn" data-act="bud-del" data-id="${x.id}">Borrar presupuesto</button></div>
       <h3 style="margin-top:16px">Historial</h3>
       <div class="hist-list">${!d ? '<div>Cargando…</div>' : (d.contacts || []).length ? d.contacts.slice().reverse().map(c => `<div>${esc(c.note || c.kind)}<br><span>${new Date(c.at).toLocaleString('es-AR', { dateStyle:'short', timeStyle:'short' })}${c.by ? ' · ' + esc(c.by) : ''}</span></div>`).join('') : '<div>Todavía no hay contactos registrados.</div>'}</div></div>`;
   }
@@ -1539,7 +1550,7 @@ function budgetTableBody(rows, total){
         <td>${esc(x.owner || '—')}</td><td class="r">${x.total ? money(x.total) : ''}</td>
         <td><span class="pill ${x.status}">${STATUS[x.status] || x.status}</span></td>
         <td>${x.nextContact && (isOpen(x) || isPost(x)) ? fmtDay(x.nextContact) : '—'}</td>
-        <td><button class="tbtn" data-act="srv-open" data-id="${esc(x.id)}">Abrir</button></td></tr>`).join('')}</tbody></table></div>`
+        <td class="acts2"><button class="tbtn" data-act="srv-open" data-id="${esc(x.id)}">Abrir</button><button class="tbtn danger" data-act="bud-del" data-id="${esc(x.id)}">Borrar</button></td></tr>`).join('')}</tbody></table></div>`
       : '<div class="crm-empty">No hay presupuestos con esos filtros.</div>'}`;
 }
 
@@ -1585,6 +1596,18 @@ document.addEventListener('change', e => {
   if (id.startsWith('tf')) { const w = $('#tblWrap'); if (w) w.innerHTML = budgetTableBody(); }
   else { const r = $('#calcRows'); if (r) r.innerHTML = calcRowsHTML(); }
 });
+async function deleteBudget(id){
+  const x = sumById(id);
+  if (!confirm(`¿Borrar el presupuesto N° ${x.num}${x.client ? ' de ' + x.client : ''}? Se borra para todas las computadoras y no se puede deshacer.`)) return;
+  try {
+    await srv('delete', { id });
+    serverList = (serverList || []).filter(s => s.id !== id); delete crmUI[id];
+    if (B.serverId === id) { B.serverId = null; B.crm = null; save(); }
+    if (crmView === 'table') { const w = $('#tblWrap'); if (w) w.innerHTML = budgetTableBody(); else renderCrm(); } else renderCrm();
+    renderTabs();
+  } catch(e) { alert(e.message); }
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-act="bud-del"]'); if (b) deleteBudget(b.dataset.id); });
 document.addEventListener('input', e => {
   if (e.target.id === 'tblQ') { TF.q = e.target.value; const w = $('#tblWrap'); if (w) w.innerHTML = budgetTableBody(); }
 });
